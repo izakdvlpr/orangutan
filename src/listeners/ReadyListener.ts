@@ -12,6 +12,6 @@ export default class MainListener {
   public event(): void {
     this.client.user!.setPresence({ activity: { name: 'Bot online :)' } });
     
-    console.log('Bot online :)');
+    console.log('[Client] Bot online :)');
   }
 }

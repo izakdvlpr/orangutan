@@ -1,5 +1,5 @@
 import Client from "@client";
-import { CommandContext, CommandOptions } from "@command";
+import { CommandContext, CommandOptions } from "./";
 
 export default class Command {
   public client: Client;
@@ -12,13 +12,13 @@ export default class Command {
     this.aliases = options.aliases;
   }
 
-  public process(command: any, context: CommandContext): void {
+  public process(command: any, context: CommandContext, { args } = context): void {
     try {
-      return command.command(context);
+      return command.command(context, args);
     } catch (error) {
       return console.log(new Error(error));
     }
   }
   
-  public command(context: CommandContext): void {}
+  public command(context: CommandContext, args: string[]): void {}
 }

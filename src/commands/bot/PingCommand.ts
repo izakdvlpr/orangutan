@@ -9,7 +9,7 @@ export default class PingCommand extends Command {
     });        
   }
 
-  command(ctx: CommandContext): void {      
+  command(ctx: CommandContext, args: string[]): void {      
     ctx.channel.send('Pong!')
   }
 }

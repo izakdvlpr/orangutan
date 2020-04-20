@@ -1,20 +1,20 @@
 import Client from "@client";
-import Discord from "discord.js";
+import { Message, TextChannel, DMChannel, NewsChannel, Guild, User, GuildMember } from "discord.js";
 
 interface options {
   client: Client,
-  message: Discord.Message,
+  message: Message,
   command: any,
   args: string[],
 }
 
 export default class CommandContext {
   public client: Client;
-  public message: Discord.Message;
-  public channel: Discord.TextChannel | Discord.DMChannel | Discord.NewsChannel;
-  public guild: Discord.Guild;
-  public author: Discord.User;
-  public member: Discord.GuildMember;
+  public message: Message;
+  public channel: TextChannel | DMChannel | NewsChannel;
+  public guild: Guild;
+  public author: User;
+  public member: GuildMember;
   public command: any;
   public args: string[];
 

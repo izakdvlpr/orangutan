@@ -1,32 +1,33 @@
-import Command from "./structures/cmd/Command";
+import { Command } from "./structures/cmd";
 
-import Discord from "discord.js";
-import Fs from "fs";
-import Dotenv from "dotenv";
+import { Client, Collection } from "discord.js";
+import { readdirSync } from "fs";
+import { config } from "dotenv";
 
-Dotenv.config();
+config();
 
-export default class Foxy extends Discord.Client {    
-  public commands: Discord.Collection<string, Command>;
-  public aliases: Discord.Collection<string, string>;
+export default class Foxy extends Client {    
+  public commands: Collection<string, Command>;
+  public aliases: Collection<string, string>;
   
   constructor(options = {}) {    
     super(options);    
                   
-    this.commands = new Discord.Collection();
-    this.aliases = new Discord.Collection();                 
+    this.commands = new Collection();
+    this.aliases = new Collection(); 
+                    
     this.inicializeCommands('commands');
     this.inicializeListeners('listeners');
   }  
   
   public async start(): Promise<void> {        
-    await super.login(process.env.DISCORD_TOKEN).then(() => console.log('Discord Websocket Connect!')).catch(e => console.error(e));
+    await super.login(process.env.DISCORD_TOKEN).then(() => console.log('[Discord] Discord Websocket Connect!')).catch(e => console.error(e));
   }
   
   private async inicializeCommands(dir: string): Promise<void> {
-    const folders = Fs.readdirSync(`${__dirname}/${dir}`);            
+    const folders = readdirSync(`${__dirname}/${dir}`);            
     folders.forEach(folder => {            
-      const files = Fs.readdirSync(`${__dirname}/${dir}/${folder}`);                  
+      const files = readdirSync(`${__dirname}/${dir}/${folder}`);                  
       files.forEach(async (file) => {
         const CommandClass = (await import(`${__dirname}/${dir}/${folder}/${file}`)).default;
         const command = new CommandClass(this);                            
@@ -37,7 +38,7 @@ export default class Foxy extends Discord.Client {
   }
   
   private async inicializeListeners(dir: string): Promise<void> {
-    const files = Fs.readdirSync(`${__dirname}/${dir}`);    
+    const files = readdirSync(`${__dirname}/${dir}`);    
     files.forEach(async (file) => {
       const EventClass = (await import(`${__dirname}/${dir}/${file}`)).default;
       const event = new EventClass(this);      
@@ -47,8 +48,8 @@ export default class Foxy extends Discord.Client {
     });
   }
   
-  public async inicializeModules(dir: string): Promise<void> {            
-    const files = Fs.readdirSync(`${__dirname}/${dir}`);      
+  private async inicializeModules(dir: string): Promise<void> {            
+    const files = readdirSync(`${__dirname}/${dir}`);      
     files.forEach(async (file) => {
       const ModuleClass = (await import(`${__dirname}/${dir}/${file}`)).default;
       new ModuleClass(this).register();
