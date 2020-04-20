@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "es6",
+    "module": "commonjs",
+    "outDir": "build",
+    "baseUrl": "src",    
+    "esModuleInterop": true,
+    "removeComments": true,    
+    "paths": {
+      "@client": ["Foxy"],      
+      "@command": ["structures/cmd/"]      
+    }
+  },  
+}

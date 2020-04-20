@@ -1,0 +1,24 @@
+import Client from "@client";
+import { CommandContext, CommandOptions } from "@command";
+
+export default class Command {
+  public client: Client;
+  public name: string;
+  public aliases: string[];  
+
+  constructor(client: Client, options: CommandOptions) {
+    this.client = client;
+    this.name = options.name;
+    this.aliases = options.aliases;
+  }
+
+  public process(command: any, context: CommandContext): void {
+    try {
+      return command.command(context);
+    } catch (error) {
+      return console.log(new Error(error));
+    }
+  }
+  
+  public command(context: CommandContext): void {}
+}
