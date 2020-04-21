@@ -7,7 +7,7 @@ export default class EvalCommand extends Command {
   constructor(client: Client) {
     super(client, {
       name: 'eval',
-      aliases: ['e']
+      aliases: ['terminal', 'e']
     });
   }
   

@@ -10,9 +10,11 @@
     "discord.js": "^12.1.1",
     "dotenv": "^8.2.0",
     "mongoose": "^5.9.10",
+    "transform-props": "^1.0.1",
     "util": "^0.12.2"
   },
   "devDependencies": {
+    "@types/mongoose": "^5.7.12",
     "ts-node-dev": "^1.0.0-pre.44",
     "typescript": "^3.8.3"
   }
