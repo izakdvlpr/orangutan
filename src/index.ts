@@ -1,4 +1,4 @@
 import Foxy from "./Foxy";
 const client = new Foxy();
 
-client.start();
+client.start(process.env.DISCORD_TOKEN);

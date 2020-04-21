@@ -1,4 +1,5 @@
 import { Command } from "./structures/cmd";
+import MongoDB from "./database/MongoDB";
 
 import { Client, Collection } from "discord.js";
 import { readdirSync } from "fs";
@@ -9,6 +10,7 @@ config();
 export default class Foxy extends Client {    
   public commands: Collection<string, Command>;
   public aliases: Collection<string, string>;
+  public database: MongoDB;
   
   constructor(options = {}) {    
     super(options);    
@@ -18,10 +20,14 @@ export default class Foxy extends Client {
                     
     this.inicializeCommands('commands');
     this.inicializeListeners('listeners');
+    
+    this.inicializeMongoose(process.env.MONGO_URL);
   }  
   
-  public async start(): Promise<void> {        
-    await super.login(process.env.DISCORD_TOKEN).then(() => console.log('[Discord] Discord Websocket Connect!')).catch(e => console.error(e));
+  public async start(token: string): Promise<void> {        
+    await super.login(token)
+      .then(() => console.log('[Discord] Discord Websocket Connect!'))
+      .catch(e => console.error(e));
   }
   
   private async inicializeCommands(dir: string): Promise<void> {
@@ -46,6 +52,14 @@ export default class Foxy extends Client {
         this.on(event.names[i], (...args) => event.event(...args));
       }
     });
+  }
+  
+  private async inicializeMongoose(url: string): Promise<void> {
+    const mongoDB = new MongoDB(url);    
+    this.database = mongoDB;    
+    mongoDB.startConnection()
+      .then(() => console.log(`[Database] Conneced!`))
+      .catch((e) => console.error(e));
   }
   
   private async inicializeModules(dir: string): Promise<void> {            
