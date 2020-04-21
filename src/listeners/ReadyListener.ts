@@ -5,13 +5,13 @@ export default class MainListener {
   public names: string[];
 
   constructor(client: Client) {
-    this.names = ['ready'];
+    this.names = ["ready"];
     this.client = client;
   }
   
   public event(): void {
-    this.client.user!.setPresence({ activity: { name: 'Bot online :)' } });
+    this.client.user!.setPresence({ activity: { name: "Bot online :)" } });
     
-    console.log('[Client] Bot online :)');
+    console.log("[Client] Bot online :)");
   }
 }

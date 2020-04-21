@@ -8,12 +8,12 @@ export default class MainListener {
   public names: string[];
 
   constructor(client: Client) {
-    this.names = ['message'];
+    this.names = ["message"];
     this.client = client;
   }
   
   public event(message: Discord.Message): void {
-    if(message.channel.type === 'dm' || message.author.bot) return;
+    if(message.channel.type === "dm" || message.author.bot) return;
             
     const defautlPrefix = process.env.DISCORD_PREFIX;
     const clientMention = message.guild ? message.guild.me.toString() : this.client.user.toString();
@@ -32,7 +32,7 @@ export default class MainListener {
           args
         });
     
-        return command.process(command, context);
+        return command.process(context);
       }
     }            
   }

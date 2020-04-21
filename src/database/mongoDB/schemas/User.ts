@@ -4,7 +4,7 @@ const User = {
   _id: {    
     type: String    
   },
-  coins: {
+  globalCoins: {
     type: Number,
     default: 0,
   }
