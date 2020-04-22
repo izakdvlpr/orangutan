@@ -1,8 +1,9 @@
 import Client from "@client";
 
 import { CommandContext } from "./";
+import CommandUtils from "./CommandUtils";
 
-export default class Command {
+export default class Command extends CommandUtils {
   public client: Client;
   public name: string;
   public aliases: string[];  
@@ -21,6 +22,8 @@ export default class Command {
   };
 
   constructor(client: Client, options) {        
+    super(client);
+    
     this.client = client;
     this.name = options.name || "no name";
     this.aliases = options.aliases || [];

@@ -1,5 +1,5 @@
 import { Command } from "./structures/cmd";
-import MongoDB from "./database/mongoDB/MongoDB";
+import { MongoDB } from "./database";
 
 import { Client, Collection } from "discord.js";
 import { readdirSync } from "fs";
@@ -19,8 +19,7 @@ export default class Foxy extends Client {
     this.aliases = new Collection(); 
                     
     this.inicializeCommands('commands');
-    this.inicializeListeners('listeners');
-    
+    this.inicializeListeners('listeners');      
     this.inicializeMongoose();
   }  
   
@@ -36,7 +35,8 @@ export default class Foxy extends Client {
       const files = readdirSync(`${__dirname}/${dir}/${folder}`);                  
       files.forEach(async (file) => {
         const CommandClass = (await import(`${__dirname}/${dir}/${folder}/${file}`)).default;
-        const command = new CommandClass(this);                            
+        const command = new CommandClass(this);  
+                                  
         this.commands.set(command.name, command);        
         command.aliases.forEach((aliase: string) => this.aliases.set(aliase, command.name))        
       });
@@ -47,7 +47,8 @@ export default class Foxy extends Client {
     const files = readdirSync(`${__dirname}/${dir}`);    
     files.forEach(async (file) => {
       const EventClass = (await import(`${__dirname}/${dir}/${file}`)).default;
-      const event = new EventClass(this);      
+      const event = new EventClass(this);     
+      
       for(let i = 0; i < event.names.length; i += 1) {        
         this.on(event.names[i], (...args) => event.event(...args));
       }
@@ -56,7 +57,9 @@ export default class Foxy extends Client {
   
   private inicializeMongoose(): void {
     const mongoDB = new MongoDB();                
+    
     this.database = mongoDB;             
+    
     mongoDB.start()
       .then(() => console.log(`[Database] Conneced!`))
       .catch((e) => console.error(e));
@@ -64,9 +67,10 @@ export default class Foxy extends Client {
   
   private async inicializeModules(dir: string): Promise<void> {            
     const files = readdirSync(`${__dirname}/${dir}`);      
-    files.forEach(async (file) => {
+    files.forEach(async (file) => {      
       const ModuleClass = (await import(`${__dirname}/${dir}/${file}`)).default;
-      new ModuleClass(this).register();
+      
+      new ModuleClass(this).load();
     });
   }
 }
