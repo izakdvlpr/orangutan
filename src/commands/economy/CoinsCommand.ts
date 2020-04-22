@@ -19,6 +19,7 @@ export default class CoinsCommand extends Command {
         client: [],
         user: [],
       },
+      cooldownTime: 4000
     });        
   }
 

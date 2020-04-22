@@ -1,5 +1,7 @@
 import Client from "@client";
 
+import moment from "moment";
+
 export default class Listener {
   public client: Client;
   
@@ -72,6 +74,11 @@ export default class Listener {
         return {
           aproved: false,
           because: `**${message.author.username}**, lamento mais você foi proibido de usar meus comandos.`
+        }
+      } else if(command.cooldown.has(message.author.id)) {        
+        return {
+          aproved: false,
+          because: `**${message.author.username}**, espere \`${moment.utc(command.cooldownTime).format('s[s]')}\` para executar este comando novamente.`
         }
       } else if(command.developer) {
         if(!clientUtils.developers.includes(message.author.id)) {

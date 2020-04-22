@@ -18,7 +18,8 @@ export default class PingCommand extends Command {
       permissions: {
         client: [],
         user: [],
-      },
+      },      
+      cooldownTime: 3000
     });        
   }
 

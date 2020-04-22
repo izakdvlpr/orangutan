@@ -20,7 +20,8 @@ export default class EvalCommand extends Command {
       permissions: {
         client: [],
         user: [],
-      },
+      },      
+      cooldownTime: 3000
     });
   }
   

@@ -20,6 +20,8 @@ export default class Command extends CommandUtils {
     client: string[],
     user: string[],
   };
+  public cooldownTime: number;
+  public cooldown: Set<string>;
 
   constructor(client: Client, options) {        
     super(client);
@@ -40,6 +42,8 @@ export default class Command extends CommandUtils {
       client: options.permissions.client || ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"],
       user: options.permissions.user || [""]
     }
+    this.cooldownTime = options.cooldown || 3000,
+    this.cooldown = new Set();
   }
 
   public process(context: CommandContext, { args } = context): void {         
@@ -51,4 +55,11 @@ export default class Command extends CommandUtils {
   }
   
   public command(context: CommandContext, args: string[]): void {}
+  
+  public startCooldown(user: any): void {
+    this.cooldown.add(user);
+    setTimeout(() => {
+      this.cooldown.delete(user);
+    }, this.cooldownTime);
+  }
 }
