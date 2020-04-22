@@ -1,5 +1,6 @@
 import { Command } from "./structures/cmd";
 import { MongoDB } from "./database";
+import HTTPServer from "./http/HTTPServer";
 
 import { Client, Collection } from "discord.js";
 import { readdirSync } from "fs";
@@ -12,6 +13,8 @@ export default class Foxy extends Client {
   public aliases: Collection<string, string>;
   public database: MongoDB;  
   
+  public httpserver: HTTPServer;
+  
   constructor(options = {}) {    
     super(options);    
                   
@@ -19,8 +22,9 @@ export default class Foxy extends Client {
     this.aliases = new Collection(); 
                     
     this.inicializeCommands('commands');
-    this.inicializeListeners('listeners');      
-    this.inicializeMongoose();
+    this.inicializeListeners('listeners');   
+    this.inicializeMongoose(process.env.MONGO_URL);
+    this.inicializeHTTPServer();
   }  
   
   public async start(token: string): Promise<void> {        
@@ -30,9 +34,11 @@ export default class Foxy extends Client {
   }
   
   private async inicializeCommands(dir: string): Promise<void> {
-    const folders = readdirSync(`${__dirname}/${dir}`);            
-    folders.forEach(folder => {            
+    const folders = readdirSync(`${__dirname}/${dir}`);
+    
+    folders.forEach(folder => {
       const files = readdirSync(`${__dirname}/${dir}/${folder}`);                  
+      
       files.forEach(async (file) => {
         const CommandClass = (await import(`${__dirname}/${dir}/${folder}/${file}`)).default;
         const command = new CommandClass(this);  
@@ -45,6 +51,7 @@ export default class Foxy extends Client {
   
   private async inicializeListeners(dir: string): Promise<void> {
     const files = readdirSync(`${__dirname}/${dir}`);    
+    
     files.forEach(async (file) => {
       const EventClass = (await import(`${__dirname}/${dir}/${file}`)).default;
       const event = new EventClass(this);     
@@ -55,18 +62,27 @@ export default class Foxy extends Client {
     });
   }
   
-  private inicializeMongoose(): void {
+  private inicializeMongoose(url: string): void {
     const mongoDB = new MongoDB();                
     
     this.database = mongoDB;             
     
-    mongoDB.start()
+    mongoDB.start(url)
       .then(() => console.log(`[Database] Conneced!`))
       .catch((e) => console.error(e));
   }
   
+  private inicializeHTTPServer() {
+    const https = new HTTPServer(this);
+    
+    this.httpserver = https;
+    
+    https.start();
+  }
+  
   private async inicializeModules(dir: string): Promise<void> {            
-    const files = readdirSync(`${__dirname}/${dir}`);      
+    const files = readdirSync(`${__dirname}/${dir}`);
+      
     files.forEach(async (file) => {      
       const ModuleClass = (await import(`${__dirname}/${dir}/${file}`)).default;
       

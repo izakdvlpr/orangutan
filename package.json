@@ -7,14 +7,18 @@
     "dev": "ts-node-dev --respawn --transpileOnly src/index.ts"
   },
   "dependencies": {
+    "axios": "^0.19.2",
+    "cors": "^2.8.5",
     "discord.js": "^12.1.1",
     "dotenv": "^8.2.0",
+    "express": "^4.17.1",
     "mongoose": "^5.9.10",
     "os": "^0.1.1",
     "transform-props": "^1.0.1",
     "util": "^0.12.2"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.6",
     "@types/mongoose": "^5.7.12",
     "ts-node-dev": "^1.0.0-pre.44",
     "typescript": "^3.8.3"

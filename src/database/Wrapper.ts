@@ -7,5 +7,5 @@ export default class Wrapper {
     this.options = options;
   }
   
-  public async startConnection(): Promise<void> {}
+  public async start(url: string): Promise<void> {}
 }
