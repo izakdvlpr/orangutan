@@ -3,7 +3,7 @@ import Repository from "../Repository";
 import { Mongoose, Model, Document } from "mongoose";
 import transformProps from "transform-props";
 
-const castToString = (arg: any) => String(arg);
+const castToString = (arg: string) => arg;
 
 export default class Repo extends Repository {
   public mongoose: Mongoose;

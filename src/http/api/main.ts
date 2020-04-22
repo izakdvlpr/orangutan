@@ -1,6 +1,6 @@
 import Client from "@client";
 
-import { Application, Request, Response } from "express";
+import { Application, Request, Response, NextFunction } from "express";
 
 export default class Main {
   public client: Client;
@@ -11,7 +11,7 @@ export default class Main {
   }
   
   public register(app: Application): void {
-    app.get("/", (req: Request, res: Response) => {
+    app.get("/", (req: Request, res: Response , next: NextFunction) => {
       res.json({ message: "http server is functioning right." })
     });
   }

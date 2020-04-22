@@ -1,16 +1,16 @@
 import Client from "@client";
 
-import express from "express";
+import express, { Application } from "express";
 import cors from "cors";
 import { readdirSync } from "fs";
 
 export default class HTTPServer {
   public client: Client;
-  public app: express.Application;
+  public app: Application;
   
   constructor(client: Client) {
     this.client = client;
-    this.app = express();
+    this.app = express();    
   }
   
   public start(): void {
@@ -18,18 +18,37 @@ export default class HTTPServer {
   }
   
   private inicializeHTTPServer(): void {
-    this.app.use(cors());
-    this.app.use(express.json());
-    this.app.use(express.urlencoded({extended: true })); 
-    
-    this.addRoutes("api");
+    this.middlewares();
+    this.routes("api");        
     
     this.app.listen(3333, () => {
       console.log("[HTTPServer] Is alive!")
     });
   }
   
-  private addRoutes(dir: string) {
+  private middlewares() {  
+    this.app.use(cors());
+    
+    this.app.use(express.json());
+    this.app.use(express.urlencoded( {extended: true })); 
+  }
+  
+  private whitelistRequests() {
+    const whitelist = process.env.WHITELIST_REQUESTS.split(', ');
+    const corsOptions = {
+      origin: function (origin, callback) {
+        if(whitelist.indexOf(origin) !== -1) {
+          callback(null, true)
+        } else {
+          callback(new Error('Not allowed by CORS'))
+        }
+      }
+    };
+    
+    this.app.use(cors(corsOptions));
+  }
+  
+  private routes(dir: string) {
     const files = readdirSync(`${__dirname}/${dir}`);
     
     files.forEach(async (file) => {      

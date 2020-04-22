@@ -1,13 +1,18 @@
 import mongoose from "mongoose";
+import { config } from "dotenv";
+
+config();
 
 import Wrapper from "../Wrapper";
 import Repo from "./Repo";
 
-import { Guild, User } from "./schemas/";
+import { ClientUtils, Command, Guild, User } from "./schemas";
 
 export default class MongoDB extends Wrapper {    
   public guilds: Repo;
   public users: Repo;   
+  public commands: Repo;   
+  public clientUtils: Repo;   
   
   constructor(options = {}) {
     super(options);    
@@ -18,8 +23,10 @@ export default class MongoDB extends Wrapper {
       useNewUrlParser: true,
       useUnifiedTopology: true
     }).then((m) => {            
-      this.guilds = new Repo(m, m.model('Guilds', Guild));
-      this.users = new Repo(m, m.model('Users', User));                     
+      this.users = new Repo(m, m.model("Users", User));                     
+      this.guilds = new Repo(m, m.model("Guilds", Guild));
+      this.commands = new Repo(m, m.model("Commands", Command));
+      this.clientUtils = new Repo(m, m.model("ClientUtils", ClientUtils));
     });
   }    
 }

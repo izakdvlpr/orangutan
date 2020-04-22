@@ -1,16 +1,22 @@
 import { Schema } from "mongoose";
 
-const Guild = {
+export default new Schema({
   _id: {    
-    type: String    
+    type: String,    
   },  
+  prefix: {
+    type: String,
+    default: process.env.DEFAULT_PREFIX,
+  },
+  language: {
+    type: String,
+    default: process.env.DEFAULT_LANGUAGE,
+  },
   localCoins: {
     type: Map,
     default: {
-      id: null,
-      coins: 0,
+      id: String,
+      coins: Number,
     }
-  }
-};
-
-export default new Schema(Guild);
+  },
+});

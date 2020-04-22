@@ -8,7 +8,7 @@
     "removeComments": true,    
     "paths": {
       "@client": ["Foxy"],      
-      "@command": ["structures/cmd/"]      
+      "@command": ["structures/cmd"]
     }
   },  
 }
