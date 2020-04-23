@@ -7,7 +7,9 @@ config();
 
 export default class DiscordClient extends Client {      
   public commands: {
-    all: Collection<string, Command>   
+    all: Collection<string, Command>,
+    subCommands: Collection<string, Command>,
+    categories: any[],
   };      
   public database: MongoDB;    
   public httpserver: HTTPServer;  
@@ -16,7 +18,9 @@ export default class DiscordClient extends Client {
     super(options);    
         
     this.commands = {
-      all: new Collection()      
+      all: new Collection(),
+      subCommands: new Collection,
+      categories: []
     };        
     
     this.inicializeClasses();                      

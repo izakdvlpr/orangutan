@@ -18,18 +18,24 @@ export default class DiscordClasses {
   
   private inicializeCommands(dirPath = "commands"): void {     
     readdirSync(`${__dirname}/../../${dirPath}`).forEach(folder => {
+      this.client.commands.categories.push({ size: 0, name: folder });
+      
       readdirSync(`${__dirname}/../../${dirPath}/${folder}`).forEach(async (file) => {
         try {
           const CommandClass = (await import(`${__dirname}/../../${dirPath}/${folder}/${file}`)).default;
           const commandName = file.replace(/.ts/g, '').toLowerCase();
           const command = new CommandClass(commandName, this.client);                                                                                    
           
+          ++this.client.commands.categories.find(({ name }) => (name === folder)).size;
+                        
           this.client.commands.all.set(commandName, command);
         } catch (err) {
           console.error(err)
         }
       });
-    });      
+    });
+    
+    console.log('[DiscordClasses] [CommandsLoader] Files loaded.')
   }
   
   private inicializeSubCommands(dirPath = "subcommands"): void {     
@@ -38,14 +44,16 @@ export default class DiscordClasses {
         try {
           const CommandClass = (await import(`${__dirname}/../../${dirPath}/${folder}/${file}`)).default;
           const commandName = file.replace(/.ts/g, '').toLowerCase();
-          const command = new CommandClass(commandName, this.client);                                                                                    
-          
-          return this.client.commands.all.get(dirPath.split('/').pop()).subcommands.push(command);
+          const command = new CommandClass(commandName, this.client);                    
+                    
+          return this.client.commands.subCommands.set(command.category, command);
         } catch (err) {
           console.error(err)
         }
       });
-    });      
+    });  
+    
+    console.log('[DiscordClasses] [SubCommandsLoader] Files loaded.')
   }
   
   private inicializeListeners(dirPath = "listeners"): void {    
@@ -62,6 +70,8 @@ export default class DiscordClasses {
         console.error(err);
       }
     });
+    
+    console.log('[DiscordClasses] [ListenersLoader] Files loaded.')
   }
   
   private inicializeDatabaseAndHTTPS(): void {

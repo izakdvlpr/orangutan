@@ -1,4 +1,4 @@
-import { DiscordClient, CommandContext } from "../";
+import { DiscordClient, DiscordEmbed, CommandContext } from "../";
 
 import CommandUtils from "./CommandUtils";
 
@@ -8,12 +8,16 @@ export default class Command extends CommandUtils {
   public client: DiscordClient;  
   public aliases: string[];  
   public category: string;  
-  public requirements: { devOnly: boolean, guildOnly: boolean };
+  public usage: string;  
+  public description: string;  
+  public devOnly: boolean;
+  public guildOnly: boolean;
+  public argsRequired: boolean;
   public permissions: { client: string[], user: string[] };
   public subCommandsOnly: boolean
+  public invalidArgsMessage: string | any;  
   public cooldownTime: number;
   public cooldown: Set<string>;
-  public subCommands: string[];
 
   constructor(name, client: DiscordClient) {        
     super(client);
@@ -23,13 +27,17 @@ export default class Command extends CommandUtils {
     this.client = client;
     this.aliases = [];
     this.category = "normal";
-    this.requirements = { devOnly: false, guildOnly: false };
+    this.usage = "";
+    this.description = "";
+    this.devOnly = false;
+    this.guildOnly = false;
+    this.argsRequired = false;    
     this.permissions = { client: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"], user: [""] };
     this.subCommandsOnly = false;
+    this.invalidArgsMessage = "Invalid";
+        
     this.cooldownTime = 3000,
     this.cooldown = new Set();
-    
-    this.subCommands = [];
   }
   
   public startCooldown(user: any): void {
@@ -40,12 +48,33 @@ export default class Command extends CommandUtils {
   }
 
   public process(context: CommandContext, { args } = context): void {         
-    try {                
-      this.command(context, args);
-    } catch (err) {      
-      context.channel.send(`**${context.author.username}**, sorry but there was an error in my system..\n\`\`\`js\n${err.message}\`\`\``)
-    } 
+    const sub: any = this.client.commands.subCommands.find((c: any) => c.name === args[0] || c.aliases.includes(args[0]));
+    
+    if (sub)
+      return sub.command(context, args.slice(1))
+    else if (!sub && this.subCommandsOnly)
+      context.channel.send(this.embedHelpSubCommand(context))
+    else
+      return this.command(context, args);
   }
   
+  public invalidUsageMessage(command, message): void {
+    return message.channel.send(`usa assim: {prefix}${command.name}${command.usage}`)
+  }
+  
+  public embedHelpSubCommand(context: CommandContext): any {
+    const tag = `${context.prefix + this.name} ${this.usage}`
+    const embed = new DiscordEmbed()
+      .setAuthor(this.client.user.username, this.client.user.displayAvatarURL({ format: 'jpg' }))
+      .setTitle("SubComandos")
+      .setDescription(this.client.commands.subCommands.map((c: any) => `\`${tag} ${c.name} ${c.usage}\` ${c.description}`).join("\n"))
+      .setFooter(context.author.tag, context.author.displayAvatarURL({ format: "jpg" }))
+      .setColor(process.env.EMBED_COLOR)
+      .setTimestamp(new Date())
+
+    return context.channel.send(embed)
+  }
+  
+  public proess(context: CommandContext): void {};
   public command(context: CommandContext, args: string[]): void {}    
 }

@@ -1,11 +1,11 @@
-import Client from "base/client/DiscordClient";
+import { DiscordClient, Command, CommandContext } from "@base";
 
 import moment from "moment";
 
 export default class Listener {
-  public client: Client;
+  public client: DiscordClient;
   
-  constructor(client: Client) {
+  constructor(client: DiscordClient) {
     this.client = client;
   }
   
@@ -55,7 +55,7 @@ export default class Listener {
     }
   }
   
-  public async commandVerify({ blacklist, developer }, message, command, verify = false) {
+  public async commandVerify({ blacklist, developer }, message, args, command: Command, verify = false) {
     verify = await this.client.database.commands.verify(command.name);
     
     try {
@@ -76,12 +76,14 @@ export default class Listener {
           because: `**${message.author.username}**, i'm more sorry you were banned from using my commands.`
         }      
         
-      } else if(command.cooldown.has(message.author.id) && (!developer)) {        
+      } else if(command.cooldown.has(message.author.id) && (!developer)) {
         return {
           aproved: false,
           because: `**${message.author.username}**, await \`${moment.utc(command.cooldownTime).format('s[s]')}\` para executar este comando novamente..`
         }
-      } else if(command.requirements.devOnly) {
+      } else if(command.argsRequired && args.length === 0) {
+        return typeof command.invalidArgsMessage === 'function' ? command.invalidUsageMessage(command, message) : message.channel.send(command.invalidArgsMessage)
+      } else if(command.devOnly) {
         if(!clientUtils.developers.includes(message.author.id)) {
           return  {
             aproved: false,

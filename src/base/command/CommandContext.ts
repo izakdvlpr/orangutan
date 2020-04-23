@@ -1,27 +1,21 @@
 import { DiscordClient } from "../";
 
-import {
-  Message,
-  TextChannel,
-  DMChannel,
-  NewsChannel,
-  Guild,
-  User,
-  GuildMember
-} from "discord.js";
+import { Message, TextChannel, DMChannel, NewsChannel, Guild, User, GuildMember } from "discord.js";
 
 export default class CommandContext {
   public client: DiscordClient;
+  public prefix: any;
   public message: Message;
   public channel: TextChannel | DMChannel | NewsChannel;
   public guild: Guild;
   public author: User;
   public member: GuildMember;
   public command: any;
-  public args: string[];  
+  public args: string[];
 
   constructor(options) {        
     this.client = options.client;
+    this.prefix = options.prefix;
     this.message = options.message!;
     this.channel = options.message.channel!;
     this.guild = options.message.guild!;

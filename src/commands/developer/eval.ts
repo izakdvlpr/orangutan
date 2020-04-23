@@ -8,7 +8,7 @@ export default class EvalCommand extends Command {
     
     this.aliases = ["e"];
     this.category = "developer";
-    this.requirements.devOnly = true;    
+    this.devOnly = true;
   }  
   
   async command(ctx: CommandContext, args: string[]): Promise<void> {
