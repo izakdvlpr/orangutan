@@ -10,15 +10,13 @@ export default class HTTPServerLoader {
   }
   
   public load(): any {
-    this.client.httpserver = this.httpserver;
+    this.client.httpserver = this.httpserver;  
     
-    return this.loaderHTTPServer();
-    
+    return this.loaderHTTPServer();    
   }
   
   private loaderHTTPServer(HTTPWrapper = HTTPServer): any {
-    this.client.httpserver = new HTTPWrapper(this.client);        
-    
+    this.client.httpserver = new HTTPWrapper(this.client);            
     this.client.httpserver.start();    
   }
 }

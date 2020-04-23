@@ -15,10 +15,12 @@ export default class EventsLoader {
   
   private async loaderEvents(dirPath = "listeners"): Promise<void> {
     const files = readdirSync(`${__dirname}/../${dirPath}`);
+    
     await Promise.all(files.map(async file => {
       const required = (await import(`${__dirname}/../${dirPath}/${file}`)).default;
       const evt = new required(this.client);      
       const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
+      
       evt.events.forEach(event => {
         this.client.on(event, (...args) => evt["on" + capitalize(event)](...args))
       });
