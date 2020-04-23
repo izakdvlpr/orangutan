@@ -10,7 +10,7 @@ export default class MainListener {
   }
   
   public onReady(): void {        
-    this.client.user.setPresence({ activity: { name: "Bot online :)" } });
+    // this.client.user.setPresence({ activity: { name: "Bot online :)" } });
     
     console.log("[Client] Bot online :)");
   }

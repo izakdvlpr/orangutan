@@ -1,6 +1,8 @@
-import { DiscordClient, MongoDB, HTTPServer } from "../../";
+import { DiscordClient, Command } from "../../";
 
-import { readdirSync } from "fs";
+import { readdir } from "fs";
+
+const dirCommands = "commands";
 
 export default class DiscordClasses {
   public client: DiscordClient;
@@ -10,78 +12,113 @@ export default class DiscordClasses {
   }
   
   public init() {
-    this.inicializeCommands();
-    this.inicializeSubCommands();
-    this.inicializeListeners();
-    this.inicializeDatabaseAndHTTPS();
+    //this.inicializeCommands();         
   }
   
-  private inicializeCommands(dirPath = "commands"): void {     
-    readdirSync(`${__dirname}/../../${dirPath}`).forEach(folder => {
-      this.client.commands.categories.push({ size: 0, name: folder });
+  private async inicializeCommands() {  
+    this.ViewCommands();
+  }
+  
+  private ViewCommands(dirPath = dirCommands, subCommand = false, arr = []) {
+    readdir((`${__dirname}/../../${dirPath}`), async (err, folders) => {
+      if(subCommand && dirPath !== dirCommands) {
+        for(const file of folders) {
+          if(file.endsWith(".ts")) {
+            arr.push({
+              file: file,
+              dir: (`${__dirname}/../../${dirPath}/${file}`)
+            });
+          }
+        }                
+        
+        return this.addSubCommands(arr);
+      }      
       
-      readdirSync(`${__dirname}/../../${dirPath}/${folder}`).forEach(async (file) => {
-        try {
-          const CommandClass = (await import(`${__dirname}/../../${dirPath}/${folder}/${file}`)).default;
-          const commandName = file.replace(/.ts/g, '').toLowerCase();
-          const command = new CommandClass(commandName, this.client);                                                                                    
-          
-          ++this.client.commands.categories.find(({ name }) => (name === folder)).size;
-                        
-          this.client.commands.all.set(commandName, command);
-        } catch (err) {
-          console.error(err)
-        }
-      });
-    });
+      await Promise.all(folders.map(folder => {                
+        this.client.commands.categories.push({ size: 0, name: folder }); 
+               
+        readdir((`${__dirname}/../../${dirPath}/${folder}`), async (err, files, numFile = 0, arrayContent: any = []) => {
+          if(!files) return;          
+          while (files.length > numFile) {
+            const file = files[numFile];            
+            arrayContent.push({
+              fileName: file,
+              fileFolder: folder
+            });            
+            ++numFile;
+          }          
+          return this.pushCommands(arrayContent);
+        })
+      })); 
+    });       
     
-    console.log('[DiscordClasses] [CommandsLoader] Files loaded.')
+    console.log("[DiscordClasses] [CommandsLoader] Files loaded.")
   }
   
-  private inicializeSubCommands(dirPath = "subcommands"): void {     
-    readdirSync(`${__dirname}/../../${dirPath}`).forEach(folder => {
-      readdirSync(`${__dirname}/../../${dirPath}/${folder}`).forEach(async (file) => {
-        try {
-          const CommandClass = (await import(`${__dirname}/../../${dirPath}/${folder}/${file}`)).default;
-          const commandName = file.replace(/.ts/g, '').toLowerCase();
-          const command = new CommandClass(commandName, this.client);                    
-                    
-          return this.client.commands.subCommands.set(command.category, command);
-        } catch (err) {
-          console.error(err)
-        }
-      });
-    });  
-    
-    console.log('[DiscordClasses] [SubCommandsLoader] Files loaded.')
-  }
-  
-  private inicializeListeners(dirPath = "listeners"): void {    
-    readdirSync(`${__dirname}/../../${dirPath}`).forEach(async (file) => {
-      try {        
-        const ListenerClass = (await import(`${__dirname}/../../${dirPath}/${file}`)).default;
-        const listener = new ListenerClass(this.client);
-        
-        const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);                                        
-        listener.events.forEach(event => {
-          this.client.on(event, (...args) => listener["on" + capitalize(event)](...args))
-        });       
-      } catch (err) {
-        console.error(err);
+  private pushCommands(files) {
+    for(const file of files) {
+      if(file.fileName.endsWith(".ts")) {
+        this.addCommand({
+          file: file.fileName,
+          dir: (`${__dirname}/../../${dirCommands}/${file.fileFolder}/${file.fileName}`),
+          folder: file.fileFolder
+        })
+      } else {
+        this.ViewCommands((`${__dirname}/../../${dirCommands}/${file.fileFolder}/${file.fileName}`), true)
       }
-    });
+    }
     
-    console.log('[DiscordClasses] [ListenersLoader] Files loaded.')
+    return true;
   }
   
-  private inicializeDatabaseAndHTTPS(): void {
-    const mongoDB = new MongoDB();                
-    const https = new HTTPServer(this.client);
+  private async addSubCommands(subcommands) {
+    for(const subcommand of subcommands) {
+      try {
+        const requireSubCommand = (await import(`${subcommand.dir}`)).default;
+        const sub = new requireSubCommand(this.client);
         
-    this.client.database = mongoDB;                 
-    this.client.httpserver = https;
-    
-    mongoDB.start().then(() => console.log("[Database] Conneced!")).catch((e) => console.error(e));
-    https.start();
+        if(!(sub instanceof Command)) {
+          console.error(`[DiscordClasses] [SubCommandsLoader] [File ${subcommand.file}]No SubCommand!`);
+                    
+          break;
+        }
+        
+        if(!this.client.commands.subCommands.get(sub.category)) {
+          this.client.commands.subCommands.set(sub.category, sub);
+        }
+      
+        this.client.commands.subCommands.get(sub.category);
+      } catch (err) {
+        console.log(`[DiscordClasses] [SubCommandsLoader] [File ${subcommand.file}] \n${err}`)
+      }
+    }
   }
+  
+  private async addCommand({ file, dir, folder }, error = false) {
+    if(file.endsWith(".ts")) {
+      try {
+        (await import(`${dir}`)).default;
+      } catch (err) {
+        error = true;
+        
+        console.error(`[DiscordClasses] [CommandsLoader] [File ${file}]\n${err}`);
+      } finally {
+        if(!error) {
+          try {
+            const requireCommand = (await import(`${dir}`)).default;
+            const name = file.replace(/.ts/g, "").toLowerCase();
+            const command = new requireCommand(name, this.client);
+            
+            ++this.client.commands.categories.find(({ name }) => (name === folder)).size;
+            
+            return this.client.commands.all.set(name, command);
+          } catch (err) {
+           console.error(`[DiscordClasses] [CommandsLoader] [File ${file}]\n${err}`);
+          }
+        }
+      }
+    }
+    
+    return true;
+  }     
 }

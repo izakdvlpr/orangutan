@@ -4,7 +4,7 @@ import CommandUtils from "./CommandUtils";
 
 export default class Command extends CommandUtils {
   public name: string;
-  public parent: string;
+  public parent: string | any;
   public client: DiscordClient;  
   public aliases: string[];  
   public category: string;  
@@ -14,12 +14,12 @@ export default class Command extends CommandUtils {
   public guildOnly: boolean;
   public argsRequired: boolean;
   public permissions: { client: string[], user: string[] };
-  public subCommandsOnly: boolean
   public invalidArgsMessage: string | any;  
+  public subcommand: boolean;
   public cooldownTime: number;
   public cooldown: Set<string>;
 
-  constructor(name, client: DiscordClient) {        
+  constructor(name, client: DiscordClient, subcommand = false) {        
     super(client);
     
     this.name = name;
@@ -32,12 +32,16 @@ export default class Command extends CommandUtils {
     this.devOnly = false;
     this.guildOnly = false;
     this.argsRequired = false;    
-    this.permissions = { client: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"], user: [""] };
-    this.subCommandsOnly = false;
+    this.permissions = { client: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"], user: [""] };    
     this.invalidArgsMessage = "Invalid";
-        
-    this.cooldownTime = 3000,
-    this.cooldown = new Set();
+    this.subcommand = subcommand;
+    
+    if (this.subcommand) {
+      this.parent = "" || console.log(new Error(`[DisocrdCommand] File ${this.name} no command reference!`))
+    } else {
+      this.cooldownTime = 3000;
+      this.cooldown = new Set(); 
+    }        
   }
   
   public startCooldown(user: any): void {
@@ -50,9 +54,9 @@ export default class Command extends CommandUtils {
   public process(context: CommandContext, { args } = context): void {         
     const sub: any = this.client.commands.subCommands.find((c: any) => c.name === args[0] || c.aliases.includes(args[0]));
     
-    if (sub)
-      return sub.command(context, args.slice(1))
-    else if (!sub && this.subCommandsOnly)
+    if(sub)
+      return this.command(context, args.slice(1))
+    else if (!sub && this.subcommand)
       context.channel.send(this.embedHelpSubCommand(context))
     else
       return this.command(context, args);

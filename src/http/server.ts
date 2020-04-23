@@ -13,7 +13,7 @@ export default class HTTPServer {
     this.app = express();    
   }
   
-  public start(): void {
+  public start(): any {
     this.inicializeHTTPServer();
   }
   
@@ -22,7 +22,7 @@ export default class HTTPServer {
     this.routes("api");        
     
     this.app.listen(3333, () => {
-      console.log("[HTTPServer] Is alive!")
+      console.log("[HTTPServerStart] the server is listening on port 3333")
     });
   }
   

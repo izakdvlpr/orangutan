@@ -1,9 +1,9 @@
 import MongoDB from "./mongoDB/MongoDB";
 import Repository from "./Repository";
-import Wrapper from "./Wrapper";
+import DBWrapper from "./DBWrapper";
 
 export {
   MongoDB,
   Repository,
-  Wrapper
+  DBWrapper
 }

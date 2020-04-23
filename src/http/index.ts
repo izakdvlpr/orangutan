@@ -1,4 +1,4 @@
-import HTTPServer from "./HTTPServer";
+import HTTPServer from "./server";
 import Services from "./services/api";
 
 export {

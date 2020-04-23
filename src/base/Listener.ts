@@ -55,7 +55,7 @@ export default class Listener {
     }
   }
   
-  public async commandVerify({ blacklist, developer }, message, args, command: Command, verify = false) {
+  public async commandVerify({ blacklist, developer }, message, command: Command, verify = false) {
     verify = await this.client.database.commands.verify(command.name);
     
     try {
@@ -80,9 +80,7 @@ export default class Listener {
         return {
           aproved: false,
           because: `**${message.author.username}**, await \`${moment.utc(command.cooldownTime).format('s[s]')}\` para executar este comando novamente..`
-        }
-      } else if(command.argsRequired && args.length === 0) {
-        return typeof command.invalidArgsMessage === 'function' ? command.invalidUsageMessage(command, message) : message.channel.send(command.invalidArgsMessage)
+        }      
       } else if(command.devOnly) {
         if(!clientUtils.developers.includes(message.author.id)) {
           return  {

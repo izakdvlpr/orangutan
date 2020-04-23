@@ -38,7 +38,7 @@ export default class MainListener extends Listener {
         const name = args.shift();
         const command = this.client.commands.all.find(command => command.name === name || command.aliases.includes(name));
   
-        const { aproved, because } = await this.commandVerify({ blacklist, developer }, message, args, command);
+        const { aproved, because } = await this.commandVerify({ blacklist, developer }, message, command);
         const context = new CommandContext({ client: this.client, prefix: defautlPrefix, message, command, args });
         
         if(command) {

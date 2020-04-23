@@ -3,12 +3,12 @@ import { config } from "dotenv";
 
 config();
 
-import Wrapper from "../Wrapper";
+import DBWrapper from "../DBWrapper";
 import Repo from "./Repo";
 
 import { ClientUtils, Command, Guild, User } from "./schemas";
 
-export default class MongoDB extends Wrapper {    
+export default class MongoDB extends DBWrapper {    
   public guilds: Repo;
   public users: Repo;   
   public commands: Repo;   
