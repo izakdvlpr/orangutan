@@ -1,12 +1,12 @@
-import Client from "@client";
+import { DiscordClient } from "@base";
 
 import { Application, Request, Response, NextFunction } from "express";
 
 export default class Main {
-  public client: Client;
+  public client: DiscordClient;
   public app: Application;
   
-  constructor(client: Client) {
+  constructor(client: DiscordClient) {
     this.client = client;    
   }
   

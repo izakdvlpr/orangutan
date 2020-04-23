@@ -1,14 +1,14 @@
-import Client from "@client";
+import { DiscordClient } from "@base";
 
 import express, { Application } from "express";
-import cors from "cors";
 import { readdirSync } from "fs";
+import cors from "cors";
 
 export default class HTTPServer {
-  public client: Client;
+  public client: DiscordClient;
   public app: Application;
   
-  constructor(client: Client) {
+  constructor(client: DiscordClient) {
     this.client = client;
     this.app = express();    
   }

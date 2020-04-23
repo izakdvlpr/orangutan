@@ -1,11 +1,11 @@
-import Client from "@client";
+import { DiscordClient } from "../";
 
 import CommandManager from "./CommandManager";
 
-export default class CommandUtils extends CommandManager{
-  public client: Client;
+export default class CommandUtils extends CommandManager {
+  public client: DiscordClient;
   
-  constructor(client: Client) {
+  constructor(client: DiscordClient) {
     super(client);
     
     this.client = client;

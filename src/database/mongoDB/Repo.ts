@@ -23,35 +23,35 @@ export default class Repo extends Repository {
     }
   }
   
-  public parse(entity: any): any {
+  public parse(entity): any {
     return entity && transformProps(entity, castToString, "_id");
   }
 
-  public add(entity: any): any {
+  public add(entity): any {
     return this.model.create(entity).then(this.parse);
   }
   
-  public findOne(id: any, projection: any): any {
+  public findOne(id, projection): any {
     return this.model.findById(id, projection).then(this.parse);
   }
   
-  public findAll(projection: any): any {
+  public findAll(projection): any {
     return this.model.find({}, projection).then(e => e.map(this.parse));
   }
 
-  public get(id: any, projection: any): any {
+  public get(id, projection): any {
     return this.findOne(id, projection).then((e: any) => this.parse(e) || this.add({ _id: id }));
   }
   
-  public remove(id: any): any {
+  public remove(id): any {
     return this.model.findByIdAndRemove(id).then(this.parse);
   }
 
-  public async verify(id: any): Promise<boolean> {
+  public async verify(id): Promise<boolean> {
     return (await this.model.findOne({ _id: id }).then((e) => { return e }) ? true : false);
   }
 
-  public update(id: any, entity: any): any {
+  public update(id, entity): any {
     return this.model.updateOne({ _id: id }, entity);
   }
 }

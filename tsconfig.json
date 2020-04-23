@@ -1,14 +1,15 @@
 {
   "compilerOptions": {
-    "target": "es6",
+    "target": "ES6",
     "module": "commonjs",
     "outDir": "build",
     "baseUrl": "src",    
     "esModuleInterop": true,
     "removeComments": true,    
     "paths": {
-      "@client": ["Foxy"],      
-      "@command": ["structures/cmd"]
+      "@client": ["base/client/DiscordClient"],      
+      "@command": ["base/command/"],
+      "@base": ["base"]
     }
   },  
 }

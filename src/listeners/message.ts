@@ -1,24 +1,21 @@
-import Client from "@client";
-
-import Listener from "../structures/Listener";
-import { CommandContext } from "../structures/cmd";
+import { DiscordClient, CommandContext, Listener } from "@base";
 
 import { Message } from "discord.js";
 
 const getMention = (id: any) => new RegExp(`^<@!?${id}>( |)$`);
 
 export default class MainListener extends Listener {
-  public client: Client;
-  public names: string[];
+  public client: DiscordClient;
+  public events: string[];
 
-  constructor(client: Client) {
+  constructor(client: DiscordClient) {
     super(client);
     
-    this.names = ["message"];
     this.client = client;
+    this.events = ["message"];
   }
   
-  public async event(message: Message): Promise<void> {
+  public async onMessage(message: Message): Promise<void> {                
     if(!(this.client.database.guilds || this.client.database.users) || message.author.bot) return;
     if(message.channel.type === 'dm') return;
     
@@ -26,8 +23,7 @@ export default class MainListener extends Listener {
     if(databaseVerify) {
       const userDocument = message.author && this.client.database && await this.client.database.users.get(message.author.id, '');
       const guildDocument = message.guild && this.client.database && await this.client.database.guilds.get(message.guild.id, 'prefix language');
-      
-      const language = (guildDocument && guildDocument.language) || process.env.DEFAULT_LANGUAGE;
+            
       const blacklist = userDocument.blacklist;
       const developer = userDocument.developer;
       
@@ -36,30 +32,23 @@ export default class MainListener extends Listener {
       const prefix = message.content.startsWith(clientMention) ? `${clientMention} ` : (message.content.startsWith(defautlPrefix) ? defautlPrefix : null);
       
       if(message.content.match(getMention(this.client.user.id))) message.channel.send('vagabunda');
-  
+            
       if(prefix) {                  
-        const args = message.content.slice(prefix.length).trim().split(/ +/g);            
-        const insert = args.shift().toLowerCase();
-        const command = this.client.commands.get(insert) || this.client.commands.get(this.client.aliases.get(insert));            
+        const args = message.content.slice(prefix.length).trim().split(' ');
+        const name = args.shift();
+        const command = this.client.commands.all.find(command => command.name === name || command.aliases.includes(name));
   
+        const { aproved, because } = await this.commandVerify({ blacklist, developer }, message, command);
+        const context = new CommandContext({ client: this.client, message, command, args });
+        
         if(command) {
-          const { aproved, because } = await this.commandVerify({ blacklist, developer }, message, command);                             
-
           if(!(aproved)) {
             return (() => {
               if(blacklist && because || because) {
                 message.channel.send(because)
               }
             })();
-          }
-           
-          const context: CommandContext = new CommandContext({
-            client: this.client,
-            message,
-            command,
-            args,
-            language
-          });
+          }                     
           
           this.userUtils(message.author).then(() => {
             return this.commandUtils(command);

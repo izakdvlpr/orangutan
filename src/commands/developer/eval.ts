@@ -1,29 +1,15 @@
-import Client from "@client";
-import { Command, CommandContext } from "../../structures/cmd";
+import { DiscordClient, Command, CommandContext } from "@base";
 
 import { inspect } from "util";
 
 export default class EvalCommand extends Command {
-  constructor(client: Client) {
-    super(client, {
-      name: "eval",
-      aliases: ["e", "terminal"],
-      category: "developer",
-      usage: {
-        txt: "none",
-        need: "none",
-      },
-      requirements: {
-        devOnly: true,
-        guildOnly: true,
-      },
-      permissions: {
-        client: [],
-        user: [],
-      },      
-      cooldownTime: 3000
-    });
-  }
+  constructor(name, client: DiscordClient) {
+    super(name, client);
+    
+    this.aliases = ["e"];
+    this.category = "developer";
+    this.requirements.devOnly = true;    
+  }  
   
   async command(ctx: CommandContext, args: string[]): Promise<void> {
     if(args[0]) {

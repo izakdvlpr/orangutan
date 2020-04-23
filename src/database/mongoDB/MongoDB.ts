@@ -18,8 +18,8 @@ export default class MongoDB extends Wrapper {
     super(options);    
   }
 
-  public async start(url: string): Promise<void> {
-    return mongoose.connect(url, {
+  public async start(): Promise<void> {
+    return mongoose.connect(process.env.MONGO_URL, {
       useNewUrlParser: true,
       useUnifiedTopology: true
     }).then((m) => {            

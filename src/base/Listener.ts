@@ -1,4 +1,4 @@
-import Client from "@client";
+import Client from "base/client/DiscordClient";
 
 import moment from "moment";
 
@@ -73,29 +73,30 @@ export default class Listener {
       if(blacklist) {
         return {
           aproved: false,
-          because: `**${message.author.username}**, lamento mais você foi proibido de usar meus comandos.`
-        }
-      } else if(command.cooldown.has(message.author.id)) {        
+          because: `**${message.author.username}**, i'm more sorry you were banned from using my commands.`
+        }      
+        
+      } else if(command.cooldown.has(message.author.id) && (!developer)) {        
         return {
           aproved: false,
-          because: `**${message.author.username}**, espere \`${moment.utc(command.cooldownTime).format('s[s]')}\` para executar este comando novamente.`
+          because: `**${message.author.username}**, await \`${moment.utc(command.cooldownTime).format('s[s]')}\` para executar este comando novamente..`
         }
-      } else if(command.developer) {
+      } else if(command.requirements.devOnly) {
         if(!clientUtils.developers.includes(message.author.id)) {
           return  {
             aproved: false,
-            because: `**${message.author.username}**, você não tem permissão para usar este comando.`
+            because: `**${message.author.username}**, you are not allowed to use this command.`
           }
-        }
+        }      
       } else if(cmd.maintenance && (!developer)) {
         return {
           aproved: false,
-          because: `**${message.author.username}**, este comando se encontra em manuntenção.`
+          because: `**${message.author.username}**, this command is under maintenance.`
         }
       } else if(clientUtils.maintenance && (!developer)) {
         return {
           aproved: false,
-          because: `**${message.author.username}**, desculpe mais meu sistema se encontra em manuntenção no momento.`
+          because: `**${message.author.username}**, sorry but my system is currently under maintenance.`
         }
       }
 

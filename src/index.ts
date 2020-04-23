@@ -1,4 +1,17 @@
-import Foxy from "./Foxy";
-const client = new Foxy();
+import { DiscordClient, DiscordClasses, DiscordEmbed, Listener, Command, CommandContext, CommandError, CommandManager, CommandUtils } from "./base";
+import { MongoDB } from "./database";
+import { HTTPServer } from "./http";
 
-client.start(process.env.DISCORD_TOKEN);
+export {
+  DiscordClient,
+  DiscordClasses,
+  DiscordEmbed,
+  Listener,
+  Command,
+  CommandContext,
+  CommandError,
+  CommandManager,
+  CommandUtils,
+  MongoDB,
+  HTTPServer
+}
