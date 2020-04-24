@@ -12,7 +12,11 @@ export default class MainListener extends Listener {
     super(client);
     
     this.client = client;
-    this.events = ["message"];
+    this.events = ["message", "ready"];
+  }
+  
+  public onReady(): void {        
+    console.log("[ReadyEvent] Bot online :)");
   }
   
   public async onMessage(message: Message): Promise<void> {                
@@ -54,7 +58,7 @@ export default class MainListener extends Listener {
             return this.commandUtils(command);
           });
       
-          command.process(context);
+          command.process(context, args);
           
           if(command.cooldownTime > 0) command.startCooldown(message.author.id);
         }

@@ -8,18 +8,16 @@ export default class Command extends CommandUtils {
   public client: DiscordClient;  
   public aliases: string[];  
   public category: string;  
+  public subCommandsOnly: boolean;
   public usage: string;  
-  public description: string;  
-  public devOnly: boolean;
-  public guildOnly: boolean;
-  public argsRequired: boolean;
-  public permissions: { client: string[], user: string[] };
-  public invalidArgsMessage: string | any;  
-  public subcommand: boolean;
+  public description: string; 
+  public subCommands: any[]; 
+  public devOnly: boolean;    
+  public permissions: { client: string[], user: string[] };    
   public cooldownTime: number;
-  public cooldown: Set<string>;
+  public cooldown: Set<string>;  
 
-  constructor(name, client: DiscordClient, subcommand = false) {        
+  constructor(name, client: DiscordClient) {        
     super(client);
     
     this.name = name;
@@ -27,21 +25,14 @@ export default class Command extends CommandUtils {
     this.client = client;
     this.aliases = [];
     this.category = "normal";
+    this.subCommandsOnly = false;
     this.usage = "";
     this.description = "";
-    this.devOnly = false;
-    this.guildOnly = false;
-    this.argsRequired = false;    
-    this.permissions = { client: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"], user: [""] };    
-    this.invalidArgsMessage = "Invalid";
-    this.subcommand = subcommand;
-    
-    if (this.subcommand) {
-      this.parent = "" || console.log(new Error(`[DisocrdCommand] File ${this.name} no command reference!`))
-    } else {
-      this.cooldownTime = 3000;
-      this.cooldown = new Set(); 
-    }        
+    this.subCommands = [];
+    this.devOnly = false;        
+    this.permissions = { client: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"], user: [""] };                
+    this.cooldownTime = 3000;
+    this.cooldown = new Set();    
   }
   
   public startCooldown(user: any): void {
@@ -51,34 +42,30 @@ export default class Command extends CommandUtils {
     }, this.cooldownTime);
   }
 
-  public process(context: CommandContext, { args } = context): void {         
-    const sub: any = this.client.commands.subCommands.find((c: any) => c.name === args[0] || c.aliases.includes(args[0]));
+  public process(context: CommandContext, args: string[]): void {                 
+    let sub = this.subCommands.find(s => s.name === args[0] || s.aliases.includes(args[0]))
     
-    if(sub)
-      return this.command(context, args.slice(1))
-    else if (!sub && this.subcommand)
-      context.channel.send(this.embedHelpSubCommand(context))
-    else
-      return this.command(context, args);
-  }
-  
-  public invalidUsageMessage(command, message): void {
-    return message.channel.send(`usa assim: {prefix}${command.name}${command.usage}`)
-  }
+    try {
+      if(sub) {
+        return this.process(context, args.slice(1));
+      } else if (!sub && this.subCommandsOnly) {
+        this.embedHelpSubCommand(context);
+      } else {
+        return this.command(context, args);
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  }    
   
   public embedHelpSubCommand(context: CommandContext): any {
-    const tag = `${context.prefix + this.name} ${this.usage}`
-    const embed = new DiscordEmbed()
-      .setAuthor(this.client.user.username, this.client.user.displayAvatarURL({ format: 'jpg' }))
+    const tag = `${context.prefix + this.name}`;    
+    
+    return context.channel.send(new DiscordEmbed()      
       .setTitle("SubComandos")
-      .setDescription(this.client.commands.subCommands.map((c: any) => `\`${tag} ${c.name} ${c.usage}\` ${c.description}`).join("\n"))
-      .setFooter(context.author.tag, context.author.displayAvatarURL({ format: "jpg" }))
-      .setColor(process.env.EMBED_COLOR)
-      .setTimestamp(new Date())
-
-    return context.channel.send(embed)
+      .setDescription(this.subCommands.map((c) => `\`${tag} ${c.name}\``).join("\n"))
+    )
   }
-  
-  public proess(context: CommandContext): void {};
+    
   public command(context: CommandContext, args: string[]): void {}    
 }

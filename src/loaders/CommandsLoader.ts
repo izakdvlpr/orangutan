@@ -1,6 +1,6 @@
 import { DiscordClient } from "@base";
 
-import { readdir } from "fs";
+import { readdir, readdirSync } from "fs";
 
 export default class CommandsLoader {  
   public client: DiscordClient;  
@@ -10,7 +10,8 @@ export default class CommandsLoader {
   }
   
   public load(): any {
-    this.viewCommands();
+    this.viewCommands();    
+    this.subCommandsTest();
   }    
   
   private async viewCommands(dirPath = "commands"): Promise<void> {
@@ -52,5 +53,59 @@ export default class CommandsLoader {
         });
       }));      
     });
-  }  
+  }
+  
+  private subCommandsTest(path = "./subcommands") {
+    readdir((`${__dirname}/../${path}`), async (err, folders) => {      
+      await Promise.all(folders.map(folder => {                
+        readdir((`${__dirname}/../${path}/${folder}`), async (err, files) => {
+          if(!files) return;
+          
+          for(const file of files) {
+            if(file.endsWith(".ts")) {
+              const required = (await import(`${__dirname}/.${path}/${folder}/${file}`)).default;
+              const name = file.replace(/.ts/g, "").toLowerCase();
+              const command = new required(name, this.client);
+              
+              this.client.commands.all.get(command.parent).subCommands.push(command);
+            }
+          }
+        })
+      }))
+    });        
+  }
+  
+  private async subCommands(dirPath = "subcommands"): Promise<void> {
+    readdir((`${__dirname}/../${dirPath}`), async (err, folders) => {      
+      await Promise.all(folders.map(folder => {                
+        readdir((`${__dirname}/../${dirPath}/${folder}`), async (err, files, error = false) => {
+          if(!files) return;
+             
+          for(const file of files) {
+            if(file.endsWith(".ts")) {
+              try {
+                (await import(`${__dirname}/../${dirPath}/${folder}/${file}`)).default;
+              } catch (err) {
+                error = true; 
+                               
+                console.error(`[DiscordClasses] [SubCommandsLoader] [File ${file}]\n${err}`);
+              } finally {
+                if(!error) {
+                  try {
+                    const required = (await import(`${__dirname}/../${dirPath}/${folder}/${file}`)).default;
+                    const name = file.replace(/.ts/g, "").toLowerCase();
+                    const command = new required(name, this.client);                                                                             
+                    
+                    return this.client.commands.all.get(folder).subCommands.push(command);
+                  } catch (err) {
+                   console.error(`[DiscordClasses] [SubCommandsLoader] [File ${file}]\n${err}`);
+                  }
+                }
+              }
+            }
+          }          
+        });
+      }));      
+    });
+  } 
 }

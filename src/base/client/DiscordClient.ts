@@ -1,4 +1,4 @@
-import { DiscordClasses, Command, MongoDB, HTTPServer } from "../../";
+import { Command, MongoDB, HTTPServer } from "../../";
 
 import { Client, Collection } from "discord.js";
 import { readdirSync } from "fs";
@@ -8,8 +8,7 @@ config();
 
 export default class DiscordClient extends Client {      
   public commands: {
-    all: Collection<string, Command>,
-    subCommands: Collection<string, Command>,
+    all: Collection<string, Command>,    
     categories: any[],
   };      
   public database: MongoDB;    
@@ -19,12 +18,10 @@ export default class DiscordClient extends Client {
     super(options);    
         
     this.commands = {
-      all: new Collection(),
-      subCommands: new Collection,
+      all: new Collection(),      
       categories: []
     };        
-    
-    this.inicializeClasses();     
+      
     this.inicializeLoaders();
   }  
   
@@ -33,11 +30,6 @@ export default class DiscordClient extends Client {
       .then(() => console.log("[DiscordClient] Discord Websocket Connect!"))
       .catch(e => console.error(e));
   }
-  
-  private inicializeClasses(): void {
-    const classes = new DiscordClasses(this);    
-    classes.init();
-  }  
   
   private inicializeLoaders(dirPath = "loaders"): void {
     const files = readdirSync(`${__dirname}/../../${dirPath}`);    
