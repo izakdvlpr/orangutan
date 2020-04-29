@@ -8,20 +8,14 @@ config();
 
 export default class DiscordClient extends Client {      
   public events: any[];
-  public commands: {
-    all: Collection<string, Command>,    
-    categories: any[],
-  };      
+  public commands: Collection<string, Command>;      
   public database: MongoDB;    
   public httpserver: HTTPServer;  
   
   constructor(options = {}) {    
     super(options);    
         
-    this.commands = {
-      all: new Collection(),      
-      categories: []
-    };        
+    this.commands = new Collection();        
       
     this.inicializeLoaders();
   }  

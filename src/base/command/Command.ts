@@ -68,11 +68,13 @@ export default class Command extends CommandUtils {
   
   public embedHelpSubCommand(context: CommandContext): any {          
     return new DiscordEmbed(context.author)      
-      .setTitle("SubComandos")
+      .setTitle(`Informações do comando: "${this.name}"`)
       .setDescription(this.subCommands
-        .map((c) => `\`${context.prefix + this.name} ${c.name} ${c.usage}\` ${c.description}`)
+        .map((s) => `\`${context.prefix + this.name} ${s.name} ${s.usage}\` ${s.description}`)
         .join("\n")
-      )    
+      )
+      .setFooter(context.author.tag, context.author.displayAvatarURL())
+      .setTimestamp()
   }
     
   public command(context: CommandContext, args: string[]): void {}    
