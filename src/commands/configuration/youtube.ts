@@ -5,7 +5,7 @@ export default class YoutubeCommand extends Command {
     super(name, client);
     
     this.aliases = ["yt"];
-    this.category = "config";    
-    this.subCommandsOnly = true;
-  }  
+    this.category = "config";
+    this.subCommandsOnly = true;    
+  }
 }

@@ -67,8 +67,8 @@ export default class Listener {
         await this.client.database.clientUtils.add({ _id:this.client.user.id });
       }
       
-      const clientUtils = await this.client.database.clientUtils.get(this.client.user.id, 'developers maintenance');
-      const cmd = await this.client.database.commands.get(command.name, 'maintenance');
+      const clientUtils: any = await this.client.database.clientUtils.get(this.client.user.id, 'developers maintenance');
+      const cmd: any = await this.client.database.commands.get(command.name, 'maintenance');
 
       if(blacklist) {
         return {
@@ -87,7 +87,12 @@ export default class Listener {
             aproved: false,
             because: `**${message.author.username}**, you are not allowed to use this command.`
           }
-        }      
+        }  
+      } else if(command && !message.guild && command.guildOnly) {
+        return  {
+          aproved: false,
+          because: `**${message.author.username}**, this command can only be used within and one server.`
+        }
       } else if(cmd.maintenance && (!developer)) {
         return {
           aproved: false,

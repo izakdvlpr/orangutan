@@ -12,7 +12,8 @@ export default class Command extends CommandUtils {
   public usage: string;  
   public description: string; 
   public subCommands: any[]; 
-  public devOnly: boolean;    
+  public devOnly: boolean;
+  public guildOnly: boolean;   
   public permissions: {
     client: string[],
     user: string[]
@@ -32,7 +33,8 @@ export default class Command extends CommandUtils {
     this.usage = "";
     this.description = "";
     this.subCommands = [];
-    this.devOnly = false;        
+    this.devOnly = false;
+    this.guildOnly = true;        
     this.permissions = {
       client: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"],
       user: [""]

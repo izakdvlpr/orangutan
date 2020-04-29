@@ -20,13 +20,12 @@ export default class MainListener extends Listener {
   }
   
   public async onMessage(message: Message): Promise<void> {                
-    if(!(this.client.database.guilds || this.client.database.users) || message.author.bot) return;
-    if(message.channel.type === 'dm') return;
+    if(!(this.client.database.guilds || this.client.database.users) || message.author.bot) return;    
     
     const databaseVerify = await this.databaseView(message);
     if(databaseVerify) {
-      const userDocument = message.author && this.client.database && await this.client.database.users.get(message.author.id, '');
-      const guildDocument = message.guild && this.client.database && await this.client.database.guilds.get(message.guild.id, 'prefix language');
+      const userDocument: any = message.author && this.client.database && await this.client.database.users.get(message.author.id, '');
+      const guildDocument: any = message.guild && this.client.database && await this.client.database.guilds.get(message.guild.id, 'prefix language');
             
       const blacklist = userDocument.blacklist;
       const developer = userDocument.developer;
@@ -54,10 +53,8 @@ export default class MainListener extends Listener {
             })();
           }                     
           
-          this.userUtils(message.author).then(() => {
-            return this.commandUtils(command);
-          });
-      
+          this.userUtils(message.author).then(() => this.commandUtils(command));      
+          
           command.process(context, args);
           
           if(command.cooldownTime > 0) command.startCooldown(message.author.id);
