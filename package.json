@@ -18,7 +18,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/FoxyTheBot/foxy.git"
+    "url": "git+https://github.com/FoxyTheBot/FoxyBot.git"
   },
   "keywords": [
     "discord",
@@ -28,9 +28,9 @@
   "author": "Zev",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/FoxyTheBot/foxy/issues"
+    "url": "https://github.com/FoxyTheBot/FoxyBot/issues"
   },
-  "homepage": "https://github.com/FoxyTheBot/foxy#readme",
+  "homepage": "https://github.com/FoxyTheBot/FoxyBot#readme",
   "dependencies": {
     "axios": "^0.19.2",
     "canvas": "^2.6.1",
