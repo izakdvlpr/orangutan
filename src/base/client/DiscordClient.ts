@@ -7,6 +7,7 @@ import { config } from "dotenv";
 config();
 
 export default class DiscordClient extends Client {      
+  public events: any[];
   public commands: {
     all: Collection<string, Command>,    
     categories: any[],

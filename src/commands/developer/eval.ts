@@ -11,7 +11,7 @@ export default class EvalCommand extends Command {
     this.devOnly = true;
   }  
   
-  async command(ctx: CommandContext, args: string[]): Promise<void> {
+  public async command(ctx: CommandContext, args: string[]): Promise<void> {
     if(args[0]) {
       try {
         let code = args.join(" ");
@@ -19,17 +19,11 @@ export default class EvalCommand extends Command {
         let msgEvaled = `${evaledCode}`;
         let type = typeof evaledCode;
         
-        if(type !== "string") msgEvaled = inspect(evaledCode, { depth: 0 });                
-        if(code.length > 1010) code = code.slice(0, 1010) + '[...]';
-        if(msgEvaled.length > 1010) msgEvaled = msgEvaled.slice(0, 1010) + '[...]';
+        if(type !== "string") msgEvaled = inspect(evaledCode, { depth: 0 });                        
 
         ctx.channel.send(`\`\`\`js\n${msgEvaled}\`\`\``);        
-      } catch(error) {
-        let messageError = error.stack;
-        
-        if(messageError.length > 1010) messageError = messageError.slice(0, 1010) + '[...]';                          
-        
-        ctx.channel.send(`\`\`\`js\n${messageError}\`\`\``);        
+      } catch(error) {                            
+        ctx.channel.send(`\`\`\`js\n${error.stack}\`\`\``);        
       }
     } else {
       ctx.channel.send(`**${ctx.author.username}**, digite algo!`)

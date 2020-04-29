@@ -1,0 +1,35 @@
+import { DiscordClient, Command, CommandContext, DiscordEmbed } from "@base";
+
+export default class YoutubeList extends Command {
+  constructor(name, client: DiscordClient) {
+    super(name, client);
+    
+    this.parent = "youtube";
+    this.aliases = ["listar"];
+    this.category = "config";  
+    this.description = "Veja a lista dos canais que enviam notificações de vídeos novos.";
+  }
+  
+  public async command(ctx: CommandContext) {
+    let index = 0;    
+    
+    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, 'youtubeVideos');      
+    const result = guildDB.youtubeVideos.map(i => `\`${++index}.\` **${i.author}**`).slice(0, 10).join("\n");
+    
+    if(result.length === 0) {
+      return ctx.channel.send(
+        new DiscordEmbed()
+          .setDescription(`**${ctx.author.username}**, a lista está vázia.`)          
+          .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
+          .setTimestamp()
+      )
+    }
+    
+    ctx.channel.send(
+      new DiscordEmbed()
+        .setTitle("Lista de canais adicionados")
+        .setDescription(result)
+        .setFooter(`Para deletar um item da lista, use: \`${ctx.prefix + this.parent + ' ' + 'remove <número>'}\``)        
+    );
+  }
+}

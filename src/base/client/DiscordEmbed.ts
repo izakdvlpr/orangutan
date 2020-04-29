@@ -7,6 +7,6 @@ export default class DiscordEmbed extends MessageEmbed {
   constructor(data = {}) {
     super(data);
 
-    this.setColor(process.env.DEFAULT_COLOR);
+    this.setColor(process.env.DEFAULT_COLOR);    
   }
 }

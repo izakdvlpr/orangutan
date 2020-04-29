@@ -8,12 +8,15 @@ export default class Command extends CommandUtils {
   public client: DiscordClient;  
   public aliases: string[];  
   public category: string;  
-  public subCommandsOnly: boolean;
+  public subCommandsOnly: boolean;  
   public usage: string;  
   public description: string; 
   public subCommands: any[]; 
   public devOnly: boolean;    
-  public permissions: { client: string[], user: string[] };    
+  public permissions: {
+    client: string[],
+    user: string[]
+  };    
   public cooldownTime: number;
   public cooldown: Set<string>;  
 
@@ -25,12 +28,15 @@ export default class Command extends CommandUtils {
     this.client = client;
     this.aliases = [];
     this.category = "normal";
-    this.subCommandsOnly = false;
+    this.subCommandsOnly = false;    
     this.usage = "";
     this.description = "";
     this.subCommands = [];
     this.devOnly = false;        
-    this.permissions = { client: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"], user: [""] };                
+    this.permissions = {
+      client: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"],
+      user: [""]
+    };                
     this.cooldownTime = 3000;
     this.cooldown = new Set();    
   }
@@ -42,14 +48,14 @@ export default class Command extends CommandUtils {
     }, this.cooldownTime);
   }
 
-  public process(context: CommandContext, args: string[]): void {                 
+  public process(context: CommandContext, args: string[]) {           
     let sub = this.subCommands.find(s => s.name === args[0] || s.aliases.includes(args[0]))
     
     try {
-      if(sub) {
-        return this.process(context, args.slice(1));
+      if(sub) {                  
+        return sub.command(context, args.slice(1));
       } else if (!sub && this.subCommandsOnly) {
-        this.embedHelpSubCommand(context);
+        return context.channel.send(this.embedHelpSubCommand(context));
       } else {
         return this.command(context, args);
       }
@@ -58,13 +64,13 @@ export default class Command extends CommandUtils {
     }
   }    
   
-  public embedHelpSubCommand(context: CommandContext): any {
-    const tag = `${context.prefix + this.name}`;    
-    
-    return context.channel.send(new DiscordEmbed()      
+  public embedHelpSubCommand(context: CommandContext): any {          
+    return new DiscordEmbed(context.author)      
       .setTitle("SubComandos")
-      .setDescription(this.subCommands.map((c) => `\`${tag} ${c.name}\``).join("\n"))
-    )
+      .setDescription(this.subCommands
+        .map((c) => `\`${context.prefix + this.name} ${c.name} ${c.usage}\` ${c.description}`)
+        .join("\n")
+      )    
   }
     
   public command(context: CommandContext, args: string[]): void {}    

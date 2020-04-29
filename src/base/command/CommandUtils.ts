@@ -12,6 +12,8 @@ export default class CommandUtils extends CommandManager {
   }
   
   public getUser(): void {}
+  
   public getChannel(): void {}
+  
   public getRole(): void {}
 }

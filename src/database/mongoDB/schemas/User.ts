@@ -11,7 +11,7 @@ export default new Schema({
   developer: {
     type: Boolean,
     default: false,
-  },
+  },  
   usedCommands: {
     type: Number,
     default: 0,

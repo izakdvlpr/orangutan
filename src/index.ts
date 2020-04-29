@@ -1,9 +1,11 @@
-import { DiscordClient, DiscordEmbed, Listener, Command, CommandContext, CommandError, CommandManager, CommandUtils } from "./base";
+import { DiscordClient, DiscordUtils, DiscordEmbed, Listener, Command, CommandContext, CommandError, CommandManager, CommandUtils } from "./base";
 import { MongoDB } from "./database";
 import { HTTPServer } from "./http";
+import { CanvasTemplates, Colors } from "./utils";
 
 export {
   DiscordClient,  
+  DiscordUtils,
   DiscordEmbed,
   Listener,
   Command,
@@ -12,5 +14,7 @@ export {
   CommandManager,
   CommandUtils,
   MongoDB,
-  HTTPServer
+  HTTPServer,
+  CanvasTemplates,
+  Colors,
 }

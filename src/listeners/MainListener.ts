@@ -13,7 +13,7 @@ export default class MainListener extends Listener {
     
     this.client = client;
     this.events = ["message", "ready"];
-  }
+  }    
   
   public onReady(): void {        
     console.log("[ReadyEvent] Bot online :)");

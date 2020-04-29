@@ -4,12 +4,15 @@ import { readdirSync } from "fs";
 
 export default class EventsLoader {  
   public client: DiscordClient;  
+  public events: any[];
   
   constructor(client: DiscordClient) {    
     this.client = client;
+    this.events = [];
   }
   
   public load(): any {
+    this.client.events = this.events;
     this.loaderEvents();
   }
   
@@ -21,9 +24,11 @@ export default class EventsLoader {
       const evt = new required(this.client);      
       const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
       
-      evt.events.forEach(event => {
+      evt.events.forEach(event => {                        
         this.client.on(event, (...args) => evt["on" + capitalize(event)](...args))
       });
+      
+      this.events.push(evt)
     }));
     console.log(`[EventsLoader] I successfully loaded ${files.length} files.`);
   }  

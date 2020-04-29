@@ -22,7 +22,7 @@ export default class HTTPServer {
     this.routes("api");        
     
     this.app.listen(3333, () => {
-      console.log("[HTTPServerStart] the server is listening on port 3333")
+      console.log("[HTTPServerStart] The server is listening on port 3333.")
     });
   }
   

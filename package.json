@@ -11,10 +11,11 @@
     "compile": "tsc",
     "run": "node -r tsconfig-paths/register -r ts-node/register build",
     "get-updates": "ncu -u",
-    "apply-updates": "npm i"
+    "apply-updates": "yarn"
   },
   "dependencies": {
     "axios": "^0.19.2",
+    "canvas": "^2.6.1",
     "cors": "^2.8.5",
     "discord.js": "^12.1.1",
     "dotenv": "^8.2.0",
@@ -22,7 +23,8 @@
     "moment": "^2.24.0",
     "mongoose": "^5.9.10",
     "os": "^0.1.1",
-    "transform-props": "^1.0.1",
+    "rss-parser": "^3.7.6",
+    "simple-youtube-api": "^5.2.1",
     "util": "^0.12.2"
   },
   "devDependencies": {

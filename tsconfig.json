@@ -7,8 +7,6 @@
     "esModuleInterop": true,
     "removeComments": true,    
     "paths": {
-      "@client": ["base/client/DiscordClient"],      
-      "@command": ["base/command/"],
       "@base": ["base"]
     }
   },  

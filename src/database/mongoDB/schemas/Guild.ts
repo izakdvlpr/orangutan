@@ -3,7 +3,11 @@ import { Schema } from "mongoose";
 export default new Schema({
   _id: {    
     type: String,    
-  },  
+  },
+  premium: {
+    type: Boolean,
+    default: false,
+  },
   prefix: {
     type: String,
     default: process.env.DEFAULT_PREFIX,
@@ -13,10 +17,15 @@ export default new Schema({
     default: process.env.DEFAULT_LANGUAGE,
   },
   localCoins: {
-    type: Map,
-    default: {
-      id: String,
-      coins: Number,
-    }
+    type: Array,
+    default: [],
+  },
+  youtubeLimit: {
+    type: Number,
+    default: 0,
+  },
+  youtubeVideos: {
+    type: Array,
+    default: [],
   },
 });

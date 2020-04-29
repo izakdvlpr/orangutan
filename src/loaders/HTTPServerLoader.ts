@@ -3,7 +3,7 @@ import { DiscordClient, HTTPServer } from "../";
 export default class HTTPServerLoader {  
   public client: DiscordClient;
   public httpserver: any;
-  
+    
   constructor(client: DiscordClient) {    
     this.client = client;
     this.httpserver = false;

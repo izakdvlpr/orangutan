@@ -1,6 +1,6 @@
 import { DiscordClient } from "@base";
 
-import { readdir, readdirSync } from "fs";
+import { readdir } from "fs";
 
 export default class CommandsLoader {  
   public client: DiscordClient;  
@@ -11,7 +11,7 @@ export default class CommandsLoader {
   
   public load(): any {
     this.viewCommands();    
-    this.subCommandsTest();
+    this.subCommands();
   }    
   
   private async viewCommands(dirPath = "commands"): Promise<void> {
@@ -55,7 +55,7 @@ export default class CommandsLoader {
     });
   }
   
-  private subCommandsTest(path = "./subcommands") {
+  private subCommands(path = "./subcommands") {
     readdir((`${__dirname}/../${path}`), async (err, folders) => {      
       await Promise.all(folders.map(folder => {                
         readdir((`${__dirname}/../${path}/${folder}`), async (err, files) => {
@@ -74,38 +74,4 @@ export default class CommandsLoader {
       }))
     });        
   }
-  
-  private async subCommands(dirPath = "subcommands"): Promise<void> {
-    readdir((`${__dirname}/../${dirPath}`), async (err, folders) => {      
-      await Promise.all(folders.map(folder => {                
-        readdir((`${__dirname}/../${dirPath}/${folder}`), async (err, files, error = false) => {
-          if(!files) return;
-             
-          for(const file of files) {
-            if(file.endsWith(".ts")) {
-              try {
-                (await import(`${__dirname}/../${dirPath}/${folder}/${file}`)).default;
-              } catch (err) {
-                error = true; 
-                               
-                console.error(`[DiscordClasses] [SubCommandsLoader] [File ${file}]\n${err}`);
-              } finally {
-                if(!error) {
-                  try {
-                    const required = (await import(`${__dirname}/../${dirPath}/${folder}/${file}`)).default;
-                    const name = file.replace(/.ts/g, "").toLowerCase();
-                    const command = new required(name, this.client);                                                                             
-                    
-                    return this.client.commands.all.get(folder).subCommands.push(command);
-                  } catch (err) {
-                   console.error(`[DiscordClasses] [SubCommandsLoader] [File ${file}]\n${err}`);
-                  }
-                }
-              }
-            }
-          }          
-        });
-      }));      
-    });
-  } 
 }

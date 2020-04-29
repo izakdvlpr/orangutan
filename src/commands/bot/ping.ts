@@ -8,7 +8,7 @@ export default class PingCommand extends Command {
     this.category = "bot";    
   }
 
-  command(ctx: CommandContext): void {      
+  public command(ctx: CommandContext): void {      
     ctx.channel.send(":ping_pong:")
   }
 }
