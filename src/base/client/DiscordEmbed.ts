@@ -1,12 +1,10 @@
-import { MessageEmbed } from 'discord.js';
-import { config } from "dotenv";
-
-config();
+import { MessageEmbed } from "discord.js";
+import { Colors } from "../../";
 
 export default class DiscordEmbed extends MessageEmbed {
   constructor(data = {}) {
     super(data);
 
-    this.setColor(process.env.DEFAULT_COLOR);    
+    this.setColor(Colors.hex.default);    
   }
 }

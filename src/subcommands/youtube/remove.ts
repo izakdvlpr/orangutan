@@ -12,11 +12,11 @@ export default class YoutubeRemove extends Command {
   
   public async command(ctx: CommandContext, args: string[]) {
     const query = args[0];
-    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, 'youtubeLimit youtubeVideos');    
+    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, "youtubeLimit youtubeVideos");    
 
     if(!query) return ctx.channel.send(
       new DiscordEmbed(ctx.author)
-        .setDescription(`**${ctx.author.username}**, informe o número do canal que está na lista de canais. Para ver a lista digite: \`${ctx.prefix + this.parent + ' ' + 'list'}\` para obter o número.`)
+        .setDescription(`**${ctx.author.username}**, informe o número do canal que está na lista de canais. Para ver a lista digite: \`${ctx.prefix + this.parent + " " + "list"}\` para obter o número.`)
         .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
         .setTimestamp()
     );                
@@ -55,7 +55,7 @@ export default class YoutubeRemove extends Command {
     } else {
       return ctx.channel.send(
         new DiscordEmbed()
-          .setDescription(`**${ctx.author.username}**, este número não foi encontrado ou não está na lista de canais. Para ver a lista digite: \`${ctx.prefix + this.parent + ' ' + 'list'}\` para obter o número.`)
+          .setDescription(`**${ctx.author.username}**, este número não foi encontrado ou não está na lista de canais. Para ver a lista digite: \`${ctx.prefix + this.parent + " " + "list"}\` para obter o número.`)
           .setColor(Colors.hex.error)
           .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
           .setTimestamp()

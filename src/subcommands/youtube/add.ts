@@ -28,7 +28,7 @@ export default class YoutubeSet extends Command {
     this.aliases = ["setar"];
     this.category = "config";    
     this.usage = "<link>";
-    this.description = "Adicione o canal e onde serão enviadas as notificações.";        
+    this.description = "Adicione o canal e onde serão enviadas as notificações.";
   }     
   
   public async command(ctx: CommandContext, args: string[]): Promise<Message> {    
@@ -46,9 +46,9 @@ export default class YoutubeSet extends Command {
         .setDescription(`**${ctx.author.username}**, você precisa insirir o link do canal do youtube.`)
         .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
         .setTimestamp()
-      );                
+    );                
     
-    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, 'premium youtubeLimit youtubeVideos');
+    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, "premium youtubeLimit youtubeVideos");
     const rate = guildDB.premium ? 8 : 4;
                 
     if(guildDB.youtubeLimit === rate) {
@@ -74,10 +74,10 @@ export default class YoutubeSet extends Command {
         time: 30000
       });
       
-      msgTimeOut(ctx, msg, 30000, 'desculpe mais você demorou muito para digitar o número do resultado');            
+      msgTimeOut(ctx, msg, 30000, "desculpe mais você demorou muito para digitar o número do resultado");            
       
-      return collectorNumber.on('collect', async (r) => {                
-        if(r.content === 'cancelar') {
+      return collectorNumber.on("collect", async (r) => {                
+        if(r.content === "cancelar") {
           collectorNumber.stop();
           await msg.delete();
           
@@ -120,10 +120,10 @@ export default class YoutubeSet extends Command {
                   time: 30000
                 });
                 
-                msgTimeOut(ctx, msg, 30000, 'desculpe mais você demorou muito para digitar o ID do canal');                                                            
+                msgTimeOut(ctx, msg, 30000, "desculpe mais você demorou muito para digitar o ID do canal");                                                            
                 
-                return collectorChannelText.on('collect', async (r) => {                                                                                                   
-                  if(r.content === 'cancelar') {
+                return collectorChannelText.on("collect", async (r) => {                                                                                                   
+                  if(r.content === "cancelar") {
                     collectorChannelText.stop();
                     await msg.delete();
                     
@@ -148,7 +148,7 @@ export default class YoutubeSet extends Command {
                               link: video.items[0].link,
                               pubDate: video.items[0].pubDate,
                               author: video.items[0].author,
-                              videoId: video.items[0].id.split('yt:video:').pop(),
+                              videoId: video.items[0].id.split("yt:video:").pop(),
                               channelSend: channelText.id,
                             }
                           },
@@ -159,7 +159,7 @@ export default class YoutubeSet extends Command {
                         
                         return ctx.channel.send(
                           new DiscordEmbed()
-                            .setAuthor('Tudo certo!')
+                            .setAuthor("Tudo certo!")
                             .setDescription(`Agora toda vez que sair um vídeo novo do canal **${channelYoutube.title}** eu irei enviar as notificações dos vídeos novos no o canal de texto: **<#${channelText.id}>**`)
                             .setColor(Colors.hex.success)
                             .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())

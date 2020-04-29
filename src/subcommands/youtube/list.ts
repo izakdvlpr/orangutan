@@ -13,7 +13,7 @@ export default class YoutubeList extends Command {
   public async command(ctx: CommandContext) {
     let index = 0;    
     
-    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, 'youtubeVideos');      
+    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, "youtubeVideos");      
     const result = guildDB.youtubeVideos.map(i => `\`${++index}.\` **${i.author}**`).slice(0, 10).join("\n");
     
     if(result.length === 0) {
@@ -29,7 +29,7 @@ export default class YoutubeList extends Command {
       new DiscordEmbed()
         .setTitle("Lista de canais adicionados")
         .setDescription(result)
-        .setFooter(`Para deletar um item da lista, use: \`${ctx.prefix + this.parent + ' ' + 'remove <número>'}\``)        
+        .setFooter(`Para deletar um item da lista, use: \`${ctx.prefix + this.parent + " " + "remove <número>"}\``)        
     );
   }
 }

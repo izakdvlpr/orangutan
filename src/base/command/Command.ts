@@ -14,6 +14,8 @@ export default class Command extends CommandUtils {
   public subCommands: any[]; 
   public devOnly: boolean;
   public guildOnly: boolean;   
+  public argsRequired: boolean;
+  public invalidArgsMessage: string;
   public permissions: {
     client: string[],
     user: string[]
@@ -35,6 +37,8 @@ export default class Command extends CommandUtils {
     this.subCommands = [];
     this.devOnly = false;
     this.guildOnly = true;        
+    this.argsRequired = false;
+    this.invalidArgsMessage = "";
     this.permissions = {
       client: ["SEND_MESSAGES", "USE_EXTERNAL_EMOJIS"],
       user: [""]
@@ -69,10 +73,13 @@ export default class Command extends CommandUtils {
   public embedHelpSubCommand(context: CommandContext): any {          
     return new DiscordEmbed(context.author)      
       .setTitle(`Informações do comando: "${this.name}"`)
-      .setDescription(this.subCommands
-        .map((s) => `\`${context.prefix + this.name} ${s.name} ${s.usage}\` ${s.description}`)
-        .join("\n")
-      )
+      .setDescription(this.description)
+      .addField("Sub Comandos", this.subCommands.map((s) => `\`${context.prefix + this.name} ${s.name} ${s.usage}\` ${s.description}`).join("\n"))
+      .addField("Ajuda.", [
+        this.subCommands.map((s) => `\`${context.prefix + "help"} ${this.name} ${s.name}\``).join("\n"),
+        " ",
+        `Possui alguma dúvida sobre meus comandos? Entre no meu [suporte](${process.env.SUPPORT_LINK}) e envie no chat de dúvidas sua dúvida.`
+      ].join("\n"))
       .setFooter(context.author.tag, context.author.displayAvatarURL())
       .setTimestamp()
   }

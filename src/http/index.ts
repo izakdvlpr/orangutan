@@ -1,7 +1,7 @@
 import HTTPServer from "./server";
-import Api from "./services/api";
+import api from "./services/discord";
 
 export {
   HTTPServer,
-  Api
+  api
 }

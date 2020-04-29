@@ -1,4 +1,4 @@
-import { DiscordClient, Command, CommandContext } from "@base";
+import { DiscordClient, Command, Colors } from "../";
 
 import moment from "moment";
 
@@ -55,7 +55,7 @@ export default class Listener {
     }
   }
   
-  public async commandVerify({ blacklist, developer }, message, command: Command, verify = false) {
+  public async commandVerify({ blacklist, developer }, message, args, command, verify = false) {
     verify = await this.client.database.commands.verify(command.name);
     
     try {
@@ -67,49 +67,75 @@ export default class Listener {
         await this.client.database.clientUtils.add({ _id:this.client.user.id });
       }
       
-      const clientUtils: any = await this.client.database.clientUtils.get(this.client.user.id, 'developers maintenance');
-      const cmd: any = await this.client.database.commands.get(command.name, 'maintenance');
+      const clientUtils: any = await this.client.database.clientUtils.get(this.client.user.id, "developers maintenance");
+      const cmd: any = await this.client.database.commands.get(command.name, "maintenance");
 
       if(blacklist) {
         return {
           aproved: false,
-          because: `**${message.author.username}**, i'm more sorry you were banned from using my commands.`
+          because: `**${message.author.username}**, i"m more sorry you were banned from using my commands.`,
+          sendEmbed: false,
+          colorEmbed: Colors.hex.error,
+          cooldownDeleteMessage: 5000
         }      
         
       } else if(command.cooldown.has(message.author.id) && (!developer)) {
         return {
           aproved: false,
-          because: `**${message.author.username}**, await \`${moment.utc(command.cooldownTime).format('s[s]')}\` para executar este comando novamente..`
+          because: `**${message.author.username}**, await \`${moment.utc(command.cooldownTime).format("s[s]")}\` para executar este comando novamente..`,
+          sendEmbed: false,
+          colorEmbed: Colors.hex.warning,
+          cooldownDeleteMessage: 4000
         }      
       } else if(command.devOnly) {
         if(!clientUtils.developers.includes(message.author.id)) {
           return  {
             aproved: false,
-            because: `**${message.author.username}**, you are not allowed to use this command.`
+            because: `**${message.author.username}**, you are not allowed to use this command.`,
+            sendEmbed: false,
+            colorEmbed: Colors.hex.error,
+            cooldownDeleteMessage: 5000
           }
         }  
       } else if(command && !message.guild && command.guildOnly) {
         return  {
           aproved: false,
-          because: `**${message.author.username}**, this command can only be used within and one server.`
+          because: `**${message.author.username}**, this command can only be used within and one server.`,
+          sendEmbed: true,
+          colorEmbed: Colors.hex.error,
+          cooldownDeleteMessage: 7000
         }
+      } else if(command.argsRequired === true && !args.length) {
+        return {
+          aproved: false,
+          because: `**${message.author.username}**, ${command.invalidArgsMessage}`,
+          sendEmbed: true,
+          colorEmbed: Colors.hex.error,
+          cooldownDeleteMessage: 10000,
+        }        
       } else if(cmd.maintenance && (!developer)) {
         return {
           aproved: false,
-          because: `**${message.author.username}**, this command is under maintenance.`
+          because: `**${message.author.username}**, this command is under maintenance.`,
+          sendEmbed: true,
+          colorEmbed: Colors.hex.error,
+          cooldownDeleteMessage: 8000
         }
       } else if(clientUtils.maintenance && (!developer)) {
         return {
           aproved: false,
-          because: `**${message.author.username}**, sorry but my system is currently under maintenance.`
+          because: `**${message.author.username}**, sorry but my system is currently under maintenance.`,
+          sendEmbed: true,
+          colorEmbed: Colors.hex.error,
+          cooldownDeleteMessage: 10000
         }
       }
 
       return {
         aproved: true
-      };
+      }
     } catch (error) {
       console.error(error);
-    };
+    }
   }
 }

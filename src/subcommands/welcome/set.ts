@@ -10,6 +10,6 @@ export default class WelcomeSet extends Command {
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    
-    ctx.channel.send('ok')
+    ctx.channel.send("ok")
   }
 }

@@ -1,8 +1,8 @@
 {
   "name": "foxy-canary",
   "version": "1.0.0",
-  "main": "index.js",
-  "license": "MIT",
+  "description": "A Bot with control panel and protection systems for your Discord Server.",
+  "main": "index.js",  
   "scripts": {
     "start:dev": "tsnd -r tsconfig-paths/register index.ts",
     "start:update": "run-s get-updates apply-updates",
@@ -13,6 +13,24 @@
     "get-updates": "ncu -u",
     "apply-updates": "yarn"
   },
+  "engines": {
+    "node": "10.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FoxyTheBot/foxy.git"
+  },
+  "keywords": [
+    "discord",
+    "bot",    
+    "typescript"
+  ],
+  "author": "Zev",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/FoxyTheBot/foxy/issues"
+  },
+  "homepage": "https://github.com/FoxyTheBot/foxy#readme",
   "dependencies": {
     "axios": "^0.19.2",
     "canvas": "^2.6.1",
