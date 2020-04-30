@@ -61,13 +61,7 @@ export default class MainListener extends Listener {
             return (() => {
               if(blacklist && because || because) {
                 message.channel.send(
-                  sendEmbed ?
-                    new DiscordEmbed()
-                      .setDescription(because)
-                      .setColor(colorEmbed)
-                      .setFooter(message.author.username, message.author.displayAvatarURL())
-                      .setTimestamp()
-                  : because
+                  sendEmbed ? new DiscordEmbed().setDescription(because).setColor(colorEmbed).setFooter(message.author.username, message.author.displayAvatarURL()).setTimestamp() : because
                 ).then(last => {
                   return last.delete({
                     timeout: cooldownDeleteMessage
