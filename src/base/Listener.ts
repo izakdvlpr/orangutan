@@ -41,7 +41,7 @@ export default class Listener {
     }
   }
   
-  async commandUtils(command: any, verify = false) {
+  async commandUtils(command: any, verify = false): Promise<any> {
     verify = await this.client.database.commands.verify(command.name);
     
     try {

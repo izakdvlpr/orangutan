@@ -19,7 +19,7 @@ Aqui estão algumas das categorias:
 - Níveis
 - RPG
 
-### Tecnológias
+### 🖥️ Tecnológias
 
 Foxy usa vários projetos de código aberto para funcionar corretamente (não irei colocar todos pois são muitas):
 
@@ -31,7 +31,7 @@ Foxy usa vários projetos de código aberto para funcionar corretamente (não ir
 
 E, claro, o próprio Foxy é de código aberto com um [repositório público](https://github.com/FoxyTheBot/FoxyBot) no GitHub.
 
-### Contribuição
+### 👍 Contribuição
 
 Para contribuir com o Foxy primeiramente você precisará clonar este repositório para seu Github!
 Depois disso você irá executar o seguinte comando no Terminal:
@@ -45,19 +45,19 @@ $ git push
 ```
 E [abra um pull request](https://github.com/FoxyTheBot/FoxyBot/compare).
 
-### Ideias
+### ❓ Ideias
 
 Você pode dar ideias para o Foxy de novos comandos, sistemas, etc [abrindo uma issue](https://github.com/FoxyTheBot/FoxyBot/issues) ou no [servidor principal dele](https://discord.gg/Z2sg7r6)
 
-### Bugs
+### 🆘 Bugs
 
 Ajudaria muito se você encontrarsse bugs e falhas no Foxy, não abusar deles e reportar [abrindo uma issue](https://github.com/FoxyTheBot/FoxyBot/issues) ou no [servidor principal do Foxy](https://discord.gg/Z2sg7r6). Os caçadores de bugs receberão recompensas e também um lindo emblema no perfil do Foxy.
 
-### License
-----
-MIT
+---
 
-[//]: # (Quam leu é muito fofinho ^^)
+<h3 align="center">
+  Desenvolvido por 💙 Zev :)
+</h3>
 
 [typescript]: <https://www.typescriptlang.org/>
 [discord.js]: <https://discord.js.org/r>

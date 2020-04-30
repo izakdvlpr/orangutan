@@ -75,7 +75,7 @@ export default class Command extends CommandUtils {
       .setTitle(`Informações do comando: "${this.name}"`)
       .setDescription(this.description)
       .addField("Sub Comandos", this.subCommands.map((s) => `\`${context.prefix + this.name} ${s.name} ${s.usage}\` ${s.description}`).join("\n"))
-      .addField("Ajuda.", [
+      .addField("Ajuda", [
         this.subCommands.map((s) => `\`${context.prefix + "help"} ${this.name} ${s.name}\``).join("\n"),
         " ",
         `Possui alguma dúvida sobre meus comandos? Entre no meu [suporte](${process.env.SUPPORT_LINK}) e envie no chat de dúvidas sua dúvida.`

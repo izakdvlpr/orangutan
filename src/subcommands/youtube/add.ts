@@ -31,10 +31,7 @@ export default class YoutubeSet extends Command {
     this.description = "Adicione o canal e onde serão enviadas as notificações.";
   }     
   
-  public async command(ctx: CommandContext, args: string[]): Promise<Message> {    
-    //=>ADICIONAR PERMISSÕES   
-    //=>ERRO DO CANAL ELE N PEGA O MENCIONADO    
-    
+  public async command(ctx: CommandContext, args: string[]): Promise<Message> {            
     const query: string = args.join(" ");
     let index = 0;           
     
@@ -58,7 +55,7 @@ export default class YoutubeSet extends Command {
           .setColor(Colors.hex.error)
           .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
           .setTimestamp()
-        );
+      );
     }        
     
     ctx.channel.send(
@@ -77,8 +74,7 @@ export default class YoutubeSet extends Command {
       msgTimeOut(ctx, msg, 30000, "desculpe mais você demorou muito para digitar o número do resultado");            
       
       return collectorNumber.on("collect", async (r) => {                
-        if(r.content === "cancelar") {
-          collectorNumber.stop();
+        if(r.content === "cancelar") {          
           await msg.delete();
           
           return ctx.channel.send(
@@ -95,9 +91,7 @@ export default class YoutubeSet extends Command {
           const snippets = result.map(r => r.raw.snippet);
           const channelYoutube = snippets[num];               
           
-          if(num > 10) {
-            collectorNumber.stop();
-            
+          if(num > 10) {                      
             return ctx.channel.send(
               new DiscordEmbed()
                 .setDescription(`**${ctx.author.username}**, desculpe mais este número é muito grande tente um número de \`1\` a \`10\`.`)
@@ -123,8 +117,7 @@ export default class YoutubeSet extends Command {
                 msgTimeOut(ctx, msg, 30000, "desculpe mais você demorou muito para digitar o ID do canal");                                                            
                 
                 return collectorChannelText.on("collect", async (r) => {                                                                                                   
-                  if(r.content === "cancelar") {
-                    collectorChannelText.stop();
+                  if(r.content === "cancelar") {                    
                     await msg.delete();
                     
                     return ctx.channel.send(
@@ -137,7 +130,7 @@ export default class YoutubeSet extends Command {
                   } else {
                     await msg.delete();
                   
-                    const channelText: any = ctx.message.guild.channels.cache.find((c) => c.name.toLowerCase().includes(r.content.toLowerCase())) || ctx.message.guild.channels.cache.get(r.content) || false;                
+                    const channelText: any = ctx.message.guild.channels.cache.find((c) => c.id.includes(r.content.replace(/<|#|>/g, ""))) || ctx.message.guild.channels.cache.find((c) => c.name.toLowerCase().includes(r.content.toLowerCase())) || ctx.message.guild.channels.cache.get(r.content) || false;         
                     
                     if(channelText) {                                
                       request.parseURL(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelYoutube.channelId}`).then(async (video) => {                                               
@@ -164,18 +157,16 @@ export default class YoutubeSet extends Command {
                             .setColor(Colors.hex.success)
                             .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
                             .setTimestamp()
-                          );             
+                        );             
                       });
                     } else {  
-                      collectorChannelText.stop();
-                      
                       return ctx.channel.send(
                         new DiscordEmbed()
                           .setDescription(`**${ctx.author.username}**, não econtrei esse canal. Certifique, se o ID foi enviado corretamente.`)
                           .setColor(Colors.hex.error)
                           .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
                           .setTimestamp()
-                        );            
+                      );            
                     }   
                   }                                                            
                 });

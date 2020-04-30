@@ -12,10 +12,7 @@
     "run": "node -r tsconfig-paths/register -r ts-node/register build",
     "get-updates": "ncu -u",
     "apply-updates": "yarn"
-  },
-  "engines": {
-    "node": "10.12.0"
-  },
+  },  
   "repository": {
     "type": "git",
     "url": "git+https://github.com/FoxyTheBot/FoxyBot.git"
