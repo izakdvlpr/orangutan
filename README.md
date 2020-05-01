@@ -1,8 +1,8 @@
 <div align="center">
   <img  src="https://cdn.discordapp.com/attachments/692797365358166088/705164173943767070/banner.jpg">  
-  
-  ![Discord](https://img.shields.io/discord/607379309249953793?color=7289d9&label=chat%20on%20discord&style=for-the-badge)
-  ![Code Climate maintainability](https://img.shields.io/codeclimate/maintainability/FoxyTheBot/FoxyBot?style=for-the-badge)
+    
+  [![support][support-badge]][support-invite]
+  [![codeclimate][codeclimate-badge]][codeclimate-url]  
 </div>
 
 Foxy é um bot feito para Discord Inc. Sua função é gerenciar e proteger seu servidor com configurações de ponta, deixando seu cantinho mais alegre de pessoas espaçosas. O mesmo conta um poderoso e incrível paínel de controle que é facil e simples de ser usado.
@@ -59,6 +59,13 @@ Ajudaria muito se você encontrasse bugs e falhas no sistema do Foxy, não abusa
 <h3 align="center">
   Desenvolvido por 💙 Zev :)
 </h3>
+
+
+[support-invite]: https://discord.gg/Z2sg7r6
+[support-badge]: https://img.shields.io/discord/607379309249953793?color=7289d9&label=chat%20on%20discord&style=for-the-badge
+
+[codeclimate-url]: https://codeclimate.com/github/FoxyTheBot/FoxyBot/maintainability
+[codeclimate-badge]: https://img.shields.io/codeclimate/maintainability/FoxyTheBot/FoxyBot?style=for-the-badge
 
 [typescript]: <https://www.typescriptlang.org/>
 [discord.js]: <https://discord.js.org/r>
