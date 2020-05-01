@@ -2,7 +2,7 @@ import { DiscordClient } from "@base";
 
 export default class ConfigController {
   public client: DiscordClient;
-  public name: string
+  public name: string;
   
   constructor(client: DiscordClient) {
     this.client = client;
@@ -13,55 +13,19 @@ export default class ConfigController {
     return this.client.database.guilds;
   }
   
-  async setPrefix(guild, text) {
-    if(!guild) throw new Error('unidentified server');    
-    return await this._guilds.update(guild.id, {
-      $set: {
-        prefix: text
-      }
-    });
+  async prefix(_guild, text) {
+    return await this._guilds.update(_guild, { $set: { prefix: text } });
   }
   
-  async setLanguage(guild, text) {
-    if(!guild) throw new Error('unidentified server');    
-    return await this._guilds.update(guild.id, {
-      $set: {
-        language: text
-      }
-    });
+  async language(_guild, text) {
+    return await this._guilds.update(_guild, { $set: { language: text } });
   }
   
-  async setYoutubeNotification(guild, video, youtube, channel) {
-    if(!guild) throw new Error('unidentified server');  
-    return await this._guilds.update(guild.id, {
-      $push: {                            
-        youtubeData: {
-          title: video.items[0].title,
-          link: video.items[0].link,
-          linkId: video.items[0].id.split("yt:video:").pop(),
-          pubDate: video.items[0].pubDate,
-          author: video.items[0].author,
-          authorId: youtube.channelId,
-          channelSend: channel.id,
-        },
-        youtubeVideos: video.items[0].link,
-      },
-      $inc: {
-        youtubeLimit: 1,
-      }
-    });
+  async setYoutubeNotification(_guild, video, youtube, _channel) {
+    return await this._guilds.update(_guild, { $push: { youtubeData: { title: video.items[0].title, link: video.items[0].link, linkId: video.items[0].id.split("yt:video:").pop(), pubDate: video.items[0].pubDate, author: video.items[0].author, authorId: youtube.channelId, channelSend: _channel }, youtubeVideos: video.items[0].link }, $inc: { youtubeLimit: 1 } });
   }
   
-  async removeYoutubeNotification(guild, video) {
-    if (!guild) throw new Error('unidentified server');
-    return await this._guilds.update(guild.id, {
-      $pull: {
-        youtubeData: video,          
-        youtubeVideos: video.link,
-      },
-      $inc: {
-        youtubeLimit: -1,
-      }
-    });
+  async removeYoutubeNotification(_guild, video) {    
+    return await this._guilds.update(_guild, { $pull: { youtubeData: video, youtubeVideos: video.link }, $inc: { youtubeLimit: -1 } });
   }
 }

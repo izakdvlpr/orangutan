@@ -26,8 +26,8 @@ export default class Repo extends Repository {
     return this.model.findById(id, projection);
   }
   
-  public findAll(projection) {
-    return this.model.find({}, projection);
+  public findAll() {
+    return this.model.find({});
   }
 
   public get(id, projection) {    

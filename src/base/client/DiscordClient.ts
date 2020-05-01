@@ -25,7 +25,7 @@ export default class DiscordClient extends Client {
   public async start(token = process.env.DISCORD_TOKEN): Promise<void> {    
     await super.login(token).then(() => {  
       this.guilds.cache.map(guild => {
-        this.emit('youtubeNotifcation', guild);
+        this.emit('youtubeNotification', guild);
       });
     });      
   }

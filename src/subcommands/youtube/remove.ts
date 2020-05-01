@@ -40,7 +40,7 @@ export default class YoutubeRemove extends Command {
     }
     
     if(video) {            
-      await this.client.controllers.config.removeYoutubeNotification(ctx.guild, video);
+      await this.client.controllers.config.removeYoutubeNotification(ctx.guild.id, video);
       
       return ctx.channel.send(
         new DiscordEmbed()

@@ -4,9 +4,12 @@ export default new Schema({
   _id: {    
     type: String,  
   },
-  blacklist: {
-    type: Boolean,
-    default: false,
+  blacklisted: {
+    type: Object,
+    default: {
+      reason: null,
+      blacklister: false,
+    },
   },  
   developer: {
     type: Boolean,

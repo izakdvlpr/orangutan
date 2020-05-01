@@ -134,7 +134,7 @@ export default class YoutubeSet extends Command {
                     
                     if(channelText) {                                                    
                       rss.parseURL(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelYoutube.channelId}`).then(async (video) => {                                               
-                        await this.client.controllers.config.setYoutubeNotification(ctx.guild, video, channelYoutube, channelText);
+                        await this.client.controllers.config.setYoutubeNotification(ctx.guild.id, video, channelYoutube, channelText.id);
                         
                         return ctx.channel.send(
                           new DiscordEmbed()

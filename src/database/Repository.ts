@@ -5,7 +5,7 @@ export default class Repository {
     
   add(entity) { }
   findOne(id, projection) { }  
-  findAll(projection) { }
+  findAll() { }
   get(id, projection) { }  
   remove(id) { }
   verify(id) { }

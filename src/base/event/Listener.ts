@@ -55,7 +55,7 @@ export default class Listener {
     }
   }
   
-  public async commandVerify({ blacklist, developer }, message, args, command, verify = false) {
+  public async commandVerify({ blacklisted, developer }, message, args, command, verify = false) {
     verify = await this.client.database.commands.verify(command.name);
     
     try {
@@ -70,10 +70,10 @@ export default class Listener {
       const clientUtils: any = await this.client.database.clientUtils.get(this.client.user.id, "developers maintenance");
       const cmd: any = await this.client.database.commands.get(command.name, "maintenance");
 
-      if(blacklist) {
+      if(blacklisted.blacklister) {
         return {
           aproved: false,
-          because: `**${message.author.username}**, i"m more sorry you were banned from using my commands.`,
+          because: `**${message.author.username}**, i"m more sorry you were banned from using my commands. Reason for ban: \`${blacklisted.reason}\``,
           sendEmbed: false,
           colorEmbed: Colors.hex.error,
           cooldownDeleteMessage: 5000
@@ -85,7 +85,7 @@ export default class Listener {
           because: `**${message.author.username}**, await \`${moment.utc(command.cooldownTime).format("s[s]")}\` para executar este comando novamente..`,
           sendEmbed: false,
           colorEmbed: Colors.hex.warning,
-          cooldownDeleteMessage: 4000
+          cooldownDeleteMessage: 8000
         }      
       } else if(command.devOnly) {
         if(!clientUtils.developers.includes(message.author.id)) {

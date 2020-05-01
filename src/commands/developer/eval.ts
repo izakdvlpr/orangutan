@@ -23,7 +23,7 @@ export default class EvalCommand extends Command {
 
         ctx.channel.send(`\`\`\`js\n${msgEvaled}\`\`\``);        
       } catch(error) {                            
-        ctx.channel.send(`\`\`\`js\n${error.stack}\`\`\``);        
+        ctx.channel.send(`\`\`\`js\n${error.message}\`\`\``);        
       }
     } else {
       ctx.channel.send(`**${ctx.author.username}**, digite algo!`)
