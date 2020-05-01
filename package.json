@@ -2,7 +2,7 @@
   "name": "foxy-canary",
   "version": "1.0.0",
   "description": "A Bot with control panel and protection systems for your Discord Server.",
-  "main": "index.js",  
+  "main": "index.js",
   "scripts": {
     "start:dev": "tsnd -r tsconfig-paths/register index.ts",
     "start:update": "run-s get-updates apply-updates",
@@ -12,14 +12,14 @@
     "run": "node -r tsconfig-paths/register -r ts-node/register build",
     "get-updates": "ncu -u",
     "apply-updates": "yarn"
-  },  
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/FoxyTheBot/FoxyBot.git"
   },
   "keywords": [
     "discord",
-    "bot",    
+    "bot",
     "typescript"
   ],
   "author": "Zev",
@@ -28,7 +28,7 @@
     "url": "https://github.com/FoxyTheBot/FoxyBot/issues"
   },
   "homepage": "https://github.com/FoxyTheBot/FoxyBot#readme",
-  "dependencies": {
+  "dependencies": {    
     "axios": "^0.19.2",
     "canvas": "^2.6.1",
     "cors": "^2.8.5",
@@ -38,11 +38,13 @@
     "moment": "^2.24.0",
     "mongoose": "^5.9.10",
     "os": "^0.1.1",
+    "puppeteer": "^3.0.2",
     "rss-parser": "^3.7.6",
     "simple-youtube-api": "^5.2.1",
     "util": "^0.12.2"
   },
   "devDependencies": {
+    "@types/puppeteer": "^2.0.1",
     "@types/cors": "^2.8.6",
     "@types/mongoose": "^5.7.12",
     "npm-check-updates": "^4.1.2",

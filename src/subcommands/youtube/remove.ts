@@ -12,7 +12,7 @@ export default class YoutubeRemove extends Command {
   
   public async command(ctx: CommandContext, args: string[]) {
     const query = args[0];
-    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, "youtubeLimit youtubeVideos");    
+    const { youtubeData }: any = await this.client.database.guilds.get(ctx.guild.id, "youtubeData");    
 
     if(!query) return ctx.channel.send(
       new DiscordEmbed(ctx.author)
@@ -22,7 +22,7 @@ export default class YoutubeRemove extends Command {
     );                
     
     const num = parseInt(query) - 1;
-    const videos = guildDB.youtubeVideos.map(v => v);
+    const videos = youtubeData.map(v => v);
     const video = videos[num];        
     
     if(videos.length === 0) {
@@ -32,18 +32,15 @@ export default class YoutubeRemove extends Command {
           .setColor(Colors.hex.warning)
           .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
           .setTimestamp()
-        )
+      );
+    }
+    
+    if(["all", "todos", "clear", "limpar"].includes(query)) {
+      return ctx.channel.send("todos");
     }
     
     if(video) {            
-      await this.client.database.guilds.update(ctx.guild.id, {
-        $pull: {
-          youtubeVideos: video,          
-        },
-        $inc: {
-          youtubeLimit: -1,
-        }
-      });
+      await this.client.controllers.config.removeYoutubeNotification(ctx.guild, video);
       
       return ctx.channel.send(
         new DiscordEmbed()
@@ -51,7 +48,7 @@ export default class YoutubeRemove extends Command {
           .setColor(Colors.hex.success)
           .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
           .setTimestamp()
-        );
+      );
     } else {
       return ctx.channel.send(
         new DiscordEmbed()
@@ -59,7 +56,7 @@ export default class YoutubeRemove extends Command {
           .setColor(Colors.hex.error)
           .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
           .setTimestamp()
-        );
+      );
     }        
   }
 }

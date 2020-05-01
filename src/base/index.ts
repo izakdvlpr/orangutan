@@ -1,6 +1,6 @@
 import { DiscordClient, DiscordUtils, DiscordEmbed } from "./client";
 import { Command, CommandContext, CommandError, CommandManager, CommandUtils } from "./command";
-import Listener from "./Listener";
+import { Listener } from "./event";
 
 export {
   DiscordClient,  

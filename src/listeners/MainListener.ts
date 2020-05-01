@@ -1,7 +1,9 @@
 import { DiscordClient, CommandContext, Listener, DiscordEmbed, Colors } from "../";
 
-import { Message } from "discord.js";
+import { Message, Guild, Util } from "discord.js";
+import RSS from "rss-parser";
 
+const rss = new RSS();
 const getMention = (id: any) => new RegExp(`^<@!?${id}>( |)$`);
 
 export default class MainListener extends Listener {
@@ -12,11 +14,33 @@ export default class MainListener extends Listener {
     super(client);
     
     this.client = client;
-    this.events = ["message", "ready"];
+    this.events = ["message", "ready", "youtubeNotifcation"];
   }    
   
   public onReady(): void {        
     console.log("[ReadyEvent] Bot online :)");
+  }
+  
+  public async onYoutubeNotifcation(guild: Guild) {
+    // const { youtubeVideos, postedVideos }: any = await this.client.database.guilds.get(guild.id, 'youtubeVideos');
+    
+    // setTimeout(() => {
+    //   youtubeVideos.map(video => {
+    //     rss.parseURL(
+    //       `https://www.youtube.com/feeds/videos.xml?channel_id=${video.authorId}`
+    //     ).then(data => {
+    //       if(youtubeVideos.includes(data.items[0].link))
+    //         return;
+    //       else {                    
+    //         let channel: any = this.client.channels.cache.get(youtubeVideos.channelSend);
+            
+    //         if(!channel) return;          
+            
+    //         channel.send(`**${youtubeVideos.author}** uploaded a new video **${Util.escapeMarkdown(youtubeVideos.title)}**.\n${youtubeVideos.link}`);
+    //       }
+    //     });
+    //   });      
+    // }, 3000);
   }
   
   public async onMessage(message: Message): Promise<void> {                
@@ -24,8 +48,8 @@ export default class MainListener extends Listener {
     
     const databaseVerify = await this.databaseView(message);
     if(databaseVerify) {
-      const userDocument: any = message.author && this.client.database && await this.client.database.users.get(message.author.id, "");
-      const guildDocument: any = message.guild && this.client.database && await this.client.database.guilds.get(message.guild.id, "prefix language");
+      const userDocument: any = await this.client.database.users.get(message.author.id, "");
+      const guildDocument: any = await this.client.database.guilds.get(message.guild.id, "prefix language");
             
       const blacklist = userDocument.blacklist;
       const developer = userDocument.developer;

@@ -1,8 +1,19 @@
-import Canvas from "canvas";
+import { createCanvas, loadImage } from "canvas";
+import fetch from "node-fetch";
 
-const { createCanvas, loadImage } = Canvas
+export default class CanvasTemplates {   
+  static async avatar(avatar) {
+    const canvas = createCanvas(128, 128);
+    const ctx = canvas.getContext("2d");
 
-export default class CanvasTemplates {
+    const getter = await fetch(avatar).then(res => res.buffer());
+    const Avatar = await loadImage(getter);
+    
+    ctx.drawImage(Avatar, 0, 0, 128, 128);
+
+    return canvas.toBuffer();
+  }
+ 
   static async getImg(name, format, dir) {    
     if(!name) throw new Error("Enter the name of the image.")
     if(!format.includes(["jpg", "jpeg", "png"])) throw new Error("Format invalid.");

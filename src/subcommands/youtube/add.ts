@@ -2,9 +2,9 @@ import { DiscordClient, DiscordEmbed, Command, CommandContext, Colors } from "..
 
 import YouTube from "simple-youtube-api";
 import { Message } from "discord.js";
-import RssParser from "rss-parser";
+import RSS from "rss-parser";
 
-const request = new RssParser();
+const rss = new RSS();
 const youtubeLogo = "https://cdn.discordapp.com/attachments/692797365358166088/703311282379423774/youtube.png";
 const msgTimeOut = async (ctx, msg, time, type) => {
   await new Promise(function (resolve, reject) {
@@ -45,7 +45,7 @@ export default class YoutubeSet extends Command {
         .setTimestamp()
     );                
     
-    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, "premium youtubeLimit youtubeVideos");
+    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, "premium youtubeLimit youtubeData youtubeVideos");
     const rate = guildDB.premium ? 8 : 4;
                 
     if(guildDB.youtubeLimit === rate) {
@@ -85,11 +85,11 @@ export default class YoutubeSet extends Command {
               .setTimestamp()
           ).then((last) => last.delete({ timeout: 3000 }));
         } else {
-          await msg.delete();
+          await msg.delete();                                        
         
           const num = parseInt(r.content) - 1;
           const snippets = result.map(r => r.raw.snippet);
-          const channelYoutube = snippets[num];               
+          const channelYoutube = snippets[num];                  
           
           if(num > 10) {                      
             return ctx.channel.send(
@@ -99,13 +99,13 @@ export default class YoutubeSet extends Command {
                 .setFooter(ctx.author.tag, ctx.author.displayAvatarURL())
                 .setTimestamp()
             );
-          } else {      
-            if(guildDB.youtubeVideos.find(v => v.author === channelYoutube.title)) {          
+          } else {                            
+            if(guildDB.youtubeData.find(v => v.author === channelYoutube.title)) {          
               return ctx.channel.send(new DiscordEmbed(ctx.author).setDescription(`**${ctx.author.username}**, este canal do YouTube já foi enviado antes, tente outro nome.`));
             } else {
               return ctx.channel.send(
                 new DiscordEmbed(ctx.author)                  
-                  .setDescription(`**${ctx.author.username}**, envie no chat o id do canal de texto onde serão enviados as notificações.`)
+                  .setDescription(`**${ctx.author.username}**, mencione o canal de texto onde serão enviados as notificações e envie o mesmo no chat.`)
                   .setColor(Colors.hex.warning)
                   .setFooter("Para cancelar digite: \"cancelar\"")                  
               ).then(async (msg) => {
@@ -132,23 +132,9 @@ export default class YoutubeSet extends Command {
                   
                     const channelText: any = ctx.message.guild.channels.cache.find((c) => c.id.includes(r.content.replace(/<|#|>/g, ""))) || ctx.message.guild.channels.cache.find((c) => c.name.toLowerCase().includes(r.content.toLowerCase())) || ctx.message.guild.channels.cache.get(r.content) || false;         
                     
-                    if(channelText) {                                
-                      request.parseURL(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelYoutube.channelId}`).then(async (video) => {                                               
-                        await this.client.database.guilds.update(ctx.guild.id, {
-                          $push: {
-                            youtubeVideos: {
-                              title: video.items[0].title,
-                              link: video.items[0].link,
-                              pubDate: video.items[0].pubDate,
-                              author: video.items[0].author,
-                              videoId: video.items[0].id.split("yt:video:").pop(),
-                              channelSend: channelText.id,
-                            }
-                          },
-                          $inc: {
-                            youtubeLimit: 1,
-                          }
-                        });
+                    if(channelText) {                                                    
+                      rss.parseURL(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelYoutube.channelId}`).then(async (video) => {                                               
+                        await this.client.controllers.config.setYoutubeNotification(ctx.guild, video, channelYoutube, channelText);
                         
                         return ctx.channel.send(
                           new DiscordEmbed()
@@ -172,7 +158,7 @@ export default class YoutubeSet extends Command {
                 });
               });
             }                  
-          }   
+          }
         }                                     
       });
     });

@@ -9,13 +9,13 @@ export default class DatabaseLoader {
     this.database = false;
   }
   
-  public load(): any {
+  public load() {
     this.client.database = this.database;
     
-    return this.loaderDatabase();    
+    return this.inicializeDatabase();    
   }
   
-  private loaderDatabase(DBWrapper = MongoDB, options = {}): any {
+  private inicializeDatabase(DBWrapper = MongoDB, options = {}): any {
     this.client.database = new DBWrapper(options);
     
     return this.client.database.start()

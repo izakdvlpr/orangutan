@@ -3,20 +3,17 @@ import { DiscordClient } from "@base";
 import { readdirSync } from "fs";
 
 export default class EventsLoader {  
-  public client: DiscordClient;  
-  public events: any[];
+  public client: DiscordClient;      
   
   constructor(client: DiscordClient) {    
-    this.client = client;
-    this.events = [];
+    this.client = client;      
   }
   
-  public load(): any {
-    this.client.events = this.events;
-    this.loaderEvents();
+  public load() {    
+    this.inicializeEvents();
   }
   
-  private async loaderEvents(dirPath = "listeners"): Promise<void> {
+  private async inicializeEvents(dirPath = "listeners"): Promise<void> {
     const files = readdirSync(`${__dirname}/../${dirPath}`);
     
     await Promise.all(files.map(async file => {
@@ -28,7 +25,7 @@ export default class EventsLoader {
         this.client.on(event, (...args) => evt["on" + capitalize(event)](...args))
       });
       
-      this.events.push(evt)
+      this.client.events.push(evt)
     }));
     console.log(`[EventsLoader] I successfully loaded ${files.length} files.`);
   }  

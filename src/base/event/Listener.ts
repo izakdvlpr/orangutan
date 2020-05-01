@@ -1,4 +1,4 @@
-import { DiscordClient, Command, Colors } from "../";
+import { DiscordClient, Command, Colors } from "../..";
 
 import moment from "moment";
 

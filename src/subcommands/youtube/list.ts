@@ -13,8 +13,8 @@ export default class YoutubeList extends Command {
   public async command(ctx: CommandContext) {
     let index = 0;    
     
-    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, "youtubeVideos");      
-    const result = guildDB.youtubeVideos
+    const { youtubeData }: any = await this.client.database.guilds.get(ctx.guild.id, "youtubeData");      
+    const result = youtubeData
       .map(i => `\`${++index}.\` **${i.author}** - Os vídeos serão enviados no canal de texto: <#${this.client.channels.cache.get(i.channelSend).id}>`)
       .slice(0, 10)
       .join("\n");
@@ -29,7 +29,7 @@ export default class YoutubeList extends Command {
       )
     }
     
-    ctx.channel.send(
+    return ctx.channel.send(
       new DiscordEmbed()
         .setTitle("Lista de canais adicionados")
         .setDescription(result)

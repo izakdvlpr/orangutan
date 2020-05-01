@@ -1,21 +1,17 @@
 import { DiscordClient, HTTPServer } from "../";
 
 export default class HTTPServerLoader {  
-  public client: DiscordClient;
-  public httpserver: any;
+  public client: DiscordClient;  
     
   constructor(client: DiscordClient) {    
-    this.client = client;
-    this.httpserver = false;
+    this.client = client;    
   }
   
-  public load(): any {
-    this.client.httpserver = this.httpserver;  
-    
-    return this.loaderHTTPServer();    
+  public load() {    
+    return this.inicializeHTTPServer();    
   }
   
-  private loaderHTTPServer(HTTPWrapper = HTTPServer): any {
+  private inicializeHTTPServer(HTTPWrapper = HTTPServer): any {
     this.client.httpserver = new HTTPWrapper(this.client);            
     this.client.httpserver.start();    
   }

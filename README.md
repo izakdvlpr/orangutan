@@ -48,7 +48,7 @@ E [abra um pull request](https://github.com/FoxyTheBot/FoxyBot/compare).
 
 ### ❓ Ideias
 
-Você pode dar ideias para o Foxy de novos comandos, sistemas, etc [abrindo uma issue](https://github.com/FoxyTheBot/FoxyBot/issues) ou no [servidor principal dele](https://discord.gg/Z2sg7r6)
+Você pode dar ideias para o Foxy de novos comandos, sistemas, etc [abrindo uma issue](https://github.com/FoxyTheBot/FoxyBot/issues) ou no [servidor principal dele](https://discord.gg/Z2sg7r6).
 
 ### 🆘 Bugs
 

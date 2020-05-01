@@ -9,12 +9,12 @@ export default class CommandsLoader {
     this.client = client;
   }
   
-  public load(): any {
-    this.viewCommands();    
-    this.subCommands();
+  public load() {
+    this.inicializeCommands();    
+    this.inicializeSubCommands();
   }    
   
-  private viewCommands(path = "./commands") {
+  private inicializeCommands(path = "./commands") {
     readdir((`${__dirname}/../${path}`), async (err, folders) => {      
       await Promise.all(folders.map(folder => {                             
         readdir((`${__dirname}/../${path}/${folder}`), async (err, files) => {
@@ -28,13 +28,13 @@ export default class CommandsLoader {
                     
               this.client.commands.set(name, command);
             }
-          }
-        })
-      }))
-    });        
+          }          
+        });
+      }));
+    });       
   }
   
-  private subCommands(path = "./subcommands") {
+  private inicializeSubCommands(path = "./subcommands") {
     readdir((`${__dirname}/../${path}`), async (err, folders) => {      
       await Promise.all(folders.map(folder => {                
         readdir((`${__dirname}/../${path}/${folder}`), async (err, files) => {

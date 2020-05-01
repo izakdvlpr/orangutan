@@ -24,6 +24,10 @@ export default new Schema({
     type: Number,
     default: 0,
   },
+  youtubeData: {
+    type: Array,
+    default: [],
+  },
   youtubeVideos: {
     type: Array,
     default: [],

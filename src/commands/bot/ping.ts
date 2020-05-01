@@ -5,7 +5,8 @@ export default class PingCommand extends Command {
     super(name, client);
     
     this.aliases = ["ms"];
-    this.category = "bot";    
+    this.category = "bot";
+    this.description = "Veja o tempo de respota que eu tenho para responder a meus comandos."    
   }
 
   public command(ctx: CommandContext): void {      
