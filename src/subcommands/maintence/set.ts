@@ -1,6 +1,6 @@
-import { DiscordClient, Command, CommandContext, Colors } from "../../";
+import { DiscordClient, Command, CommandContext } from "../../";
 
-export default class MaintenceSet extends Command {    
+export default class MaintenceList extends Command {    
   constructor(name, client: DiscordClient) {
     super(name, client);
     

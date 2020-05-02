@@ -55,7 +55,7 @@ export default class Listener {
     }
   }
   
-  public async commandVerify({ blacklisted, developer }, message, args, command, verify = false) {
+  public async commandVerify({ blacklisted, developer }, message, args, command, verify = false) {    
     verify = await this.client.database.commands.verify(command.name);
     
     try {
@@ -77,12 +77,11 @@ export default class Listener {
           sendEmbed: false,
           colorEmbed: Colors.hex.error,
           cooldownDeleteMessage: 5000
-        }      
-        
-      } else if(command.cooldown.has(message.author.id) && (!developer)) {
+        }              
+      } else if(command.cooldown.has(message.author.id) && (!developer)) {      
         return {
           aproved: false,
-          because: `**${message.author.username}**, await \`${moment.utc(command.cooldownTime).format("s[s]")}\` para executar este comando novamente..`,
+          because: `**${message.author.username}**, espere \`${moment.utc(command.cooldownTime).format("s[s]")}\` para executar este comando novamente..`,
           sendEmbed: false,
           colorEmbed: Colors.hex.warning,
           cooldownDeleteMessage: 8000

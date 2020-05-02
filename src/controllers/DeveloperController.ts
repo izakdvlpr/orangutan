@@ -17,8 +17,12 @@ export default class DeveloperController {
     return this.client.database.commands;
   }
   
-  async maintenance(_command, manu) {
-    return await this._commands.update(_command, { maintenance: manu });
+  async developer(_user, type) {
+    return await this._users.update(_user, { developer: type });
+  }  
+  
+  async maintenance(_command, type) {
+    return await this._commands.update(_command, { maintenance: type });
   }    
   
   async blacklist(_user, because) {

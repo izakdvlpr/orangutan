@@ -1,4 +1,4 @@
-import { DiscordClient, Command, CommandContext, Colors } from "../../";
+import { DiscordClient, Command, CommandContext } from "../../";
 import { DiscordEmbed } from "@base";
 
 export default class MaintenceSet extends Command {    
@@ -6,14 +6,14 @@ export default class MaintenceSet extends Command {
     super(name, client);
     
     this.parent = "maintence";
-    this.aliases = ["list"];        
+    this.aliases = ["all", "listar", "todos"];        
     this.category = "config"; 
     this.description = "Lista todos os comandos que estão em manutenção."       
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    
-    const commands: any = await this.client.database.commands.findAll();
-    const list = commands
+    const _commands: any = await this.client.database.commands.findAll();
+    const list = _commands
       .filter(m => m.maintenance === true)
       .map(c => `\`${c._id}\` `)
       .join(', ');
@@ -23,8 +23,7 @@ export default class MaintenceSet extends Command {
         new DiscordEmbed()
           .setTitle("Comandos em Manutenção:")
           .setDescription([
-            `Está é a lista dos comandos que serão executados e exterminados para sempre do meu sistema. Com a ordem de meu querido criador estarei tomando essa decisão removendo esse dados.`,
-            " ",
+            `Está é a lista dos comandos que possuem bugs/falhas e estão aqui para serem inspencionados.`," ",
             list
           ].join("\n"))
       )

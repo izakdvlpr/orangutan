@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+import mongoose, { Mongoose } from "mongoose";
 import { config } from "dotenv";
 
 config();
@@ -8,14 +8,17 @@ import Repo from "./Repo";
 
 import { ClientUtils, Command, Guild, User } from "./schemas";
 
-export default class MongoDB extends DBWrapper {    
+export default class MongoDB extends DBWrapper {      
+  public mongoose: Mongoose;
   public guilds: Repo;
   public users: Repo;   
   public commands: Repo;   
-  public clientUtils: Repo;   
+  public clientUtils: Repo;    
   
   constructor(options = {}) {
-    super(options);    
+    super(options);
+    
+    this.mongoose = mongoose;
   }
 
   public async start(): Promise<void> {

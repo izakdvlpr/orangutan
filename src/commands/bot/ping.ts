@@ -1,4 +1,6 @@
-import { DiscordClient, Command, CommandContext } from "@base";
+//@ts-nocheck
+
+import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
 
 export default class PingCommand extends Command {
   constructor(name, client: DiscordClient) {
@@ -9,7 +11,20 @@ export default class PingCommand extends Command {
     this.description = "Veja o tempo de respota que eu tenho para responder a meus comandos."    
   }
 
-  public command(ctx: CommandContext): void {      
-    ctx.channel.send(":ping_pong:")
+  public async command(ctx: CommandContext) {      
+    const pingDatabase = async () => {
+      const init = Date.now();        
+      await this.client.database.mongoose.connection.db.admin().ping();      
+      return Date.now() - init;
+    }
+    
+    return ctx.channel.send(
+      new DiscordEmbed()            
+        .setDescription([
+          `**WebSocket**: **\`${parseInt(this.client.ws.ping)}ms\`**`,
+          `**Message**: **\`${parseInt(new Date() - ctx.message.createdAt)}ms\`**`,
+          `**Database**: **\`${await pingDatabase()}ms\`**`
+        ].join("\n"))
+    )
   }
 }
