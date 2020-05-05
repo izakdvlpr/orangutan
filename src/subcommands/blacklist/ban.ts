@@ -18,15 +18,15 @@ export default class BlacklistBan extends Command {
     const userVerify = await this.client.database.users.verify(user.id);
     const userDefined: any = await this.client.database.users.get(user.id, "blacklisted developer");
     
-    if(!query) return ctx.channel.send(ctx.t("commands:blacklist.ban.noArgs", { author: ctx.author.username }));
-    if(!user) return ctx.channel.send(ctx.t("commands:blacklist.ban.userNotFound", { author: ctx.author.username }));
-    if(!userVerify) return ctx.channel.send(ctx.t("commands:blacklist.ban.userNotVerify", { author: ctx.author.username }));
-    if(userDefined.blacklisted.blacklister === true) return ctx.channel.send(ctx.t("commands:blacklist.ban.bannedBefore", { author: ctx.author.username }));
-    if(userDefined.developer === true) return ctx.channel.send(ctx.t("commands:blacklist.ban.userIsDev", { author: ctx.author.username }));
-    if(!reason) return ctx.channel.send(ctx.t("commands:blacklist.ban.noReason", { author: ctx.author.username }))
+    if(!query) return ctx.channel.send(ctx.t("commands:blacklist.ban.noArgs", { user: ctx.author.username }));
+    if(!user) return ctx.channel.send(ctx.t("commands:blacklist.ban.userNotFound", { user: ctx.author.username }));
+    if(!userVerify) return ctx.channel.send(ctx.t("commands:blacklist.ban.userNotVerify", { user: ctx.author.username }));
+    if(userDefined.blacklisted.blacklister === true) return ctx.channel.send(ctx.t("commands:blacklist.ban.bannedBefore", { user: ctx.author.username }));
+    if(userDefined.developer === true) return ctx.channel.send(ctx.t("commands:blacklist.ban.userIsDev", { user: ctx.author.username }));
+    if(!reason) return ctx.channel.send(ctx.t("commands:blacklist.ban.noReason", { user: ctx.author.username }))
                 
     await this.client.controllers.developer.blacklist(user.id, reason);
     
-    return ctx.channel.send(ctx.t("commands:blacklist.ban.userBanned", { author: ctx.author.username, target: user.username }));
+    return ctx.channel.send(ctx.t("commands:blacklist.ban.userBanned", { user: ctx.author.username, target: user.username }));
   }
 }

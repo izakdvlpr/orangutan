@@ -16,12 +16,12 @@ export default class BlacklistUnBan extends Command {
     const user = await this.getUser(ctx, args, false);
     const userVerify = await this.client.database.users.verify(user.id);    
     
-    if(!query) return ctx.channel.send(ctx.t("commands:blacklist.unban.noArgs", { author: ctx.author.username }));
-    if(!user) return ctx.channel.send(ctx.t("commands:blacklist.unban.userNotFound", { author: ctx.author.username }));
-    if(!userVerify) return ctx.channel.send(ctx.t("commands:blacklist.unban.userNotVerify", { author: ctx.author.username }));    
+    if(!query) return ctx.channel.send(ctx.t("commands:blacklist.unban.noArgs", { user: ctx.author.username }));
+    if(!user) return ctx.channel.send(ctx.t("commands:blacklist.unban.userNotFound", { user: ctx.author.username }));
+    if(!userVerify) return ctx.channel.send(ctx.t("commands:blacklist.unban.userNotVerify", { user: ctx.author.username }));    
         
     await this.client.controllers.developer.unblacklist(user.id);
     
-    return ctx.channel.send(ctx.t("commands:blacklist.unban.unbannedUser", { target: user.username }));    
+    return ctx.channel.send(ctx.t("commands:blacklist.unban.unbannedUser", { user: ctx.author.username, target: user.username }));    
   }
 }

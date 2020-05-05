@@ -66,11 +66,11 @@ export default class Command extends CommandUtils {
         return this.command(context, args);
       }
     } catch (err) {
-      console.error(err);
+      return context.channel.send(context.t("errors:commandError", { user: context.author.username, type: err.message }));
     }
   }    
   
-  public embedHelpSubCommand(context: CommandContext): any {          
+  private embedHelpSubCommand(context: CommandContext): any {          
     return new DiscordEmbed(context.author)      
       .setTitle(`Informações do comando: "${this.name}"`)
       .setDescription(this.description)

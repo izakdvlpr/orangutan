@@ -60,9 +60,12 @@ export default class MainListener extends Listener {
                 });
               }
             })();
-          }          
+          }
+                  
           this.userUtils(message.author).then(() => this.commandUtils(command));
+          
           command.process(context, args);
+          
           if(command.cooldownTime > 0) command.startCooldown(message.author.id);
         }
       } 

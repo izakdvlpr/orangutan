@@ -2,38 +2,45 @@
   "ping": "este é o ping! :)",
   "prefix": {
     "set": {
-      "noArgs": "**{{author}}**, insira meu novo prefixo.",
-      "prefixLimit": "**{{author}}**, o prefix que você escreveu é maior do que `3` caractéres, tente novamente.",
+      "noArgs": "**{{user}}**, insira meu novo prefixo.",
+      "prefixLimit": "**{{user}}**, o prefix que você escreveu é maior do que `3` caractéres, tente novamente.",
       "saved": "Meu prefixo foi alterado para: `{{query}}`, agora só irei responder por ele."
     }
   },
   "blacklist": {
     "ban": {
-      "noArgs": "**{{author}}**, diga o usuários que perderá os privilégios.",
-      "userNotFound": "**{{author}}**, não consegui encontrar este usuário.",
-      "userNotVerify": "**{{author}}**, este usuário não foi registrado no banco de dados.",
-      "userIsDev": "**{{author}}**, este usuário é um desenvolvedor.",
-      "bannedBefore": "**{{author}}**, este usuário já foi banido antes.",
-      "noReason": "**{{author}}**, insira uma razão para concluir o banimento.",
-      "userBanned": "**{{author}}**, o usuário `{{target}}` perdeu todos meus privilégios, agora ele será condenado."
+      "noArgs": "**{{user}}**, diga o usuários que perderá os privilégios.",
+      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",
+      "userNotVerify": "**{{user}}**, este usuário não foi registrado no banco de dados.",
+      "userIsDev": "**{{user}}**, este usuário é um desenvolvedor.",
+      "bannedBefore": "**{{user}}**, este usuário já foi banido antes.",
+      "noReason": "**{{user}}**, insira uma razão para concluir o banimento.",
+      "userBanned": "**{{user}}**, o usuário `{{target}}` perdeu todos meus privilégios, agora ele será condenado."
     },
     "list": {
       "title": "Lista Negra:",
       "description": "Está é a lista que será enviada para papai noel, os individos que estão nela não receberão presentes este ano.",
-      "noList": "**{{author}}**, nenhum usuário foi condenado a lista negra ainda."      
+      "noList": "**{{user}}**, nenhum usuário foi condenado a lista negra ainda."      
     },
     "unban": {
       "noArgs": "diga o usuários que terá seus privilégios devolta.",
-      "userNotFound": "**{{author}}**, não consegui encontrar este usuário.",
-      "userNotVerify": "**{{author}}**, este usuário não foi registrado no banco de dados.",
+      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",
+      "userNotVerify": "**{{user}}**, este usuário não foi registrado no banco de dados.",
       "unbannedUser": "O usuário `{{target}}` voltou a ter todos meus privilégios."
     }
   },
   "maintenance": {
     "list": {
       "title": "Comandos em Manutenção:",
-      "description": "",
-      "noList": "**{{author}}**, nenhum comando está em manutenção no momento."
+      "description": "Está é a lista dos comandos que serão executados e exterminados para sempre do meu sistema. Com a ordem de meu querido criador estarei tomando essa decisão removendo esse dados.",
+      "noList": "**{{user}}**, nenhum comando está em manutenção no momento."
+    },
+    "set": {
+      "noArgs": "**{{user}}**, diga o comando que será condenado a manutenção.",
+      "commandNotFound": "**{{user}}**, esse comando não foi encontrado, tente novamente.",
+      "commandNotVerify": "**{{user}}**, esse comando não foi registrado no banco de dados.",
+      "maintenanceFalse": "**{{user}}**, o comando `{{command}}` saiu da manutenção.",
+      "maintenanceTrue": "**{{user}}**, o comando `{{command}}` entrou para a manutenção."
     }
   }
 }

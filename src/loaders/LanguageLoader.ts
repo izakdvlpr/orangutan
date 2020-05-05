@@ -22,7 +22,11 @@ export default class LanguageLoader {
   private async inicializeLanguage(dirPath = "locales") {        
     i18next.use(backend);
     i18next.init({
-      ns: ["commands"],
+      ns: [
+        "commands",
+        "events",
+        "errors"
+      ],
       preload: readdirSync(join(__dirname, "..", dirPath)),
       fallbackLng: "pt",      
       backend: {

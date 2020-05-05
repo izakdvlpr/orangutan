@@ -18,6 +18,6 @@ export default class MaintenanceSet extends Command {
     if(list)
       return ctx.channel.send(new DiscordEmbed().setTitle(ctx.t("commands:maintenance.list.title")).setDescription([ctx.t("commands:maintenance.list.description"), " ", list].join("\n")))
     else
-      return ctx.channel.send(ctx.t("commands:maintenance.list.noList", { author: ctx.author.username }));         
+      return ctx.channel.send(ctx.t("commands:maintenance.list.noList", { user: ctx.author.username }));         
   }
 }
