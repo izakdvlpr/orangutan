@@ -1,0 +1,39 @@
+{
+  "ping": "este é o ping! :)",
+  "prefix": {
+    "set": {
+      "noArgs": "**{{author}}**, insira meu novo prefixo.",
+      "prefixLimit": "**{{author}}**, o prefix que você escreveu é maior do que `3` caractéres, tente novamente.",
+      "saved": "Meu prefixo foi alterado para: `{{query}}`, agora só irei responder por ele."
+    }
+  },
+  "blacklist": {
+    "ban": {
+      "noArgs": "**{{author}}**, diga o usuários que perderá os privilégios.",
+      "userNotFound": "**{{author}}**, não consegui encontrar este usuário.",
+      "userNotVerify": "**{{author}}**, este usuário não foi registrado no banco de dados.",
+      "userIsDev": "**{{author}}**, este usuário é um desenvolvedor.",
+      "bannedBefore": "**{{author}}**, este usuário já foi banido antes.",
+      "noReason": "**{{author}}**, insira uma razão para concluir o banimento.",
+      "userBanned": "**{{author}}**, o usuário `{{target}}` perdeu todos meus privilégios, agora ele será condenado."
+    },
+    "list": {
+      "title": "Lista Negra:",
+      "description": "Está é a lista que será enviada para papai noel, os individos que estão nela não receberão presentes este ano.",
+      "noList": "**{{author}}**, nenhum usuário foi condenado a lista negra ainda."      
+    },
+    "unban": {
+      "noArgs": "diga o usuários que terá seus privilégios devolta.",
+      "userNotFound": "**{{author}}**, não consegui encontrar este usuário.",
+      "userNotVerify": "**{{author}}**, este usuário não foi registrado no banco de dados.",
+      "unbannedUser": "O usuário `{{target}}` voltou a ter todos meus privilégios."
+    }
+  },
+  "maintenance": {
+    "list": {
+      "title": "Comandos em Manutenção:",
+      "description": "",
+      "noList": "**{{author}}**, nenhum comando está em manutenção no momento."
+    }
+  }
+}

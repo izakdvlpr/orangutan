@@ -9,6 +9,6 @@ export default class HelpCommand extends Command {
   }
 
   public command(ctx: CommandContext): void {      
-    ctx.channel.send("pls")
+    ctx.channel.send("gucci gang bro")
   }
 }

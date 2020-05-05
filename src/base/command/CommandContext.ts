@@ -7,11 +7,13 @@ export default class CommandContext {
   public prefix: any;
   public message: Message;
   public channel: TextChannel | DMChannel | NewsChannel;
+  public language: any;
   public guild: Guild;
   public author: User;
   public member: GuildMember;
   public command: any;
   public args: string[];
+  public t: any;
 
   constructor(options) {        
     this.client = options.client;
@@ -19,9 +21,11 @@ export default class CommandContext {
     this.message = options.message!;
     this.channel = options.message.channel!;
     this.guild = options.message.guild!;
+    this.language = options.language;
     this.author = options.message.author!;
     this.member = options.message.member!;    
     this.command = options.command;
-    this.args = options.args;    
+    this.args = options.args;   
+    this.t = options.client.language.getFixedT(options.language); 
   }
 }

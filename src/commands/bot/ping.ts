@@ -11,12 +11,12 @@ export default class PingCommand extends Command {
     this.description = "Veja o tempo de respota que eu tenho para responder a meus comandos."    
   }
 
-  public async command(ctx: CommandContext) {      
+  public async command({ channel, t }: CommandContext) {      
     const pingDatabase = async () => {
       const init = Date.now();        
       await this.client.database.mongoose.connection.db.admin().ping();      
       return Date.now() - init;
-    }
+    }        
     
     return ctx.channel.send(
       new DiscordEmbed()            

@@ -28,14 +28,16 @@ export default class MainListener extends Listener {
       const userDocument: any = await this.client.database.users.get(message.author.id, "blacklisted developer");
       const guildDocument: any = await this.client.database.guilds.get(message.guild.id, "prefix language");
             
-      const prefix = guildDocument.prefix || process.env.DEFAULT_PREFIX;      
+      const prefix = guildDocument.prefix || process.env.DEFAULT_PREFIX;
+      const language = guildDocument.language || process.env.DEFAULT_LANGUAGE;
+      
       const blacklisted = userDocument.blacklisted;
       const developer = userDocument.developer;      
       
       const prefixes = [prefix, `<@${this.client.user.id}>`, `<@!${this.client.user.id}>`];
       const verifyPrefix = prefixes.find(prefix => message.content.startsWith(prefix));
       
-      if(message.content.match(GET_MENTION(this.client.user.id))) return message.channel.send(`Hi!`).catch(() => { });    
+      if(message.content.match(GET_MENTION(this.client.user.id))) return message.channel.send(`oi **${message.author.username}** seu totoso.`).catch(() => { });    
             
       if(typeof verifyPrefix === 'string' && (message.content.length > verifyPrefix.length)) {                  
         const args = message.content.slice(verifyPrefix.length).trim().split(" ");
@@ -43,7 +45,7 @@ export default class MainListener extends Listener {
         const command = this.client.commands.find(command => command.name === name || command.aliases.includes(name));
   
         const { aproved, because, sendEmbed, colorEmbed, cooldownDeleteMessage } = await this.commandVerify({ blacklisted, developer }, message, args, command);
-        const context = new CommandContext({ client: this.client, prefix, message, command, args });
+        const context = new CommandContext({ client: this.client, prefix, language, message, command, args });
         
         if(command) {
           if(!(aproved)) {

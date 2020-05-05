@@ -18,16 +18,15 @@ export default class BlacklistBan extends Command {
     const userVerify = await this.client.database.users.verify(user.id);
     const userDefined: any = await this.client.database.users.get(user.id, "blacklisted developer");
     
-    if(!query) return ctx.channel.send(`**${ctx.author.username}**, diga o usuários que perderá os privilégios.`);
-    if(!user) return ctx.channel.send(`**${ctx.author.username}**, não consegui encontrar este usuário.`);
-    if(!userVerify) return ctx.channel.send(`**${ctx.author.username}**, este usuário não foi registrado no banco de dados.`);
-    if(userDefined.developer === true) return ctx.channel.send(`**${ctx.author.username}**, este usuário é um desenvolvedor.`);
-    if(!reason) return ctx.channel.send(`**${ctx.author.username}**, insira uma razão para concluir o banimento.`)
-        
-    // await this.client.controllers.developer.unblacklist(user.id);
-    // return ctx.channel.send(`**${ctx.author.username}**, o usuário \`${user.username}\` voltou a ter todos meus privilégios.`);
+    if(!query) return ctx.channel.send(ctx.t("commands:blacklist.ban.noArgs", { author: ctx.author.username }));
+    if(!user) return ctx.channel.send(ctx.t("commands:blacklist.ban.userNotFound", { author: ctx.author.username }));
+    if(!userVerify) return ctx.channel.send(ctx.t("commands:blacklist.ban.userNotVerify", { author: ctx.author.username }));
+    if(userDefined.blacklisted.blacklister === true) return ctx.channel.send(ctx.t("commands:blacklist.ban.bannedBefore", { author: ctx.author.username }));
+    if(userDefined.developer === true) return ctx.channel.send(ctx.t("commands:blacklist.ban.userIsDev", { author: ctx.author.username }));
+    if(!reason) return ctx.channel.send(ctx.t("commands:blacklist.ban.noReason", { author: ctx.author.username }))
+                
     await this.client.controllers.developer.blacklist(user.id, reason);
     
-    return ctx.channel.send(`**${ctx.author.username}**, o usuário \`${user.username}\` perdeu todos meus privilégios, agora ele será condenado.`);
+    return ctx.channel.send(ctx.t("commands:blacklist.ban.userBanned", { author: ctx.author.username, target: user.username }));
   }
 }

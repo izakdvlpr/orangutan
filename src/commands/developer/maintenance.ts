@@ -1,6 +1,6 @@
 import { DiscordClient, Command } from "@base";
 
-export default class MaintenceCommand extends Command {
+export default class MaintenanceCommand extends Command {
   constructor(name, client: DiscordClient) {
     super(name, client);
     

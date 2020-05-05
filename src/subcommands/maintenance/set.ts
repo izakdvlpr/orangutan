@@ -1,10 +1,10 @@
 import { DiscordClient, Command, CommandContext } from "../../";
 
-export default class MaintenceList extends Command {    
+export default class MaintenanceList extends Command {    
   constructor(name, client: DiscordClient) {
     super(name, client);
     
-    this.parent = "maintence";
+    this.parent = "maintenance";
     this.aliases = ["setar"];
     this.usage = "[commandName]";
     this.category = "config";     

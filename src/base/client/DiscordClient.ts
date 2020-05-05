@@ -2,6 +2,7 @@ import { Command, MongoDB, HTTPServer } from "../../";
 
 import { Client, Collection } from "discord.js";
 import { readdirSync } from "fs";
+import { i18n } from "i18next";
 import { config } from "dotenv";
 
 config();
@@ -12,6 +13,7 @@ export default class DiscordClient extends Client {
   public database: MongoDB;    
   public httpserver: HTTPServer;  
   public controllers: any;
+  public language: i18n;
   
   constructor(options = {}) {    
     super(options);    
@@ -22,16 +24,12 @@ export default class DiscordClient extends Client {
     this.inicializeLoaders();
   }  
   
-  public async start(token = process.env.DISCORD_TOKEN): Promise<void> {    
-    await super.login(token).then(() => {  
-      this.guilds.cache.map(guild => {
-        this.emit('youtubeNotification', guild);
-      });
-    });      
+  public async start(token = process.env.DISCORD_TOKEN) {    
+    await super.login(token);      
   }
   
-  private inicializeLoaders(dirPath = "loaders"): void {
-    const files = readdirSync(`${__dirname}/../../${dirPath}`);    
+  private inicializeLoaders(dirPath = "loaders") {
+    const files = readdirSync(`${__dirname}/../../${dirPath}`);
     Promise.all(files.map(async file => {
       const required = (await import(`${__dirname}/../../${dirPath}/${file}`)).default;
       const loader = new required(this);     
