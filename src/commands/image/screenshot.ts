@@ -1,4 +1,4 @@
-import { DiscordClient, DiscordEmbed, Command, CommandContext, Colors } from "../../";
+import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
 
 import { MessageAttachment } from "discord.js";
 
@@ -16,8 +16,8 @@ export default class ScreenShotCommand extends Command {
     const buffer = await this.getScreenShot(ctx, (query.startsWith("http://") || query.startsWith("https://")) ? query : `http://${query}`);
     const attachment = new MessageAttachment(buffer, "screenshot.png");
     
-    if(!query) return ctx.channel.send(new DiscordEmbed().setColor(Colors.hex.error).setDescription(`**${ctx.author.username}**, você precisa por um site válido.`).setFooter(`Para mais informações use: ${ctx.prefix + "help" + " " + this.name}`));  
-    if(buffer === "INVALID_URL") return ctx.channel.send(new DiscordEmbed().setColor(Colors.hex.error).setDescription(`**${ctx.author.username}**, está URL é inválida.`));        
+    if(!query) return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, você precisa por um site válido.`).setFooter(`Para mais informações use: ${ctx.prefix + "help" + " " + this.name}`));  
+    if(buffer === "INVALID_URL") return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, está URL é inválida.`));        
     
     return ctx.channel.send(attachment)
   }     

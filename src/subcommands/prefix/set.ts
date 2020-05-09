@@ -1,4 +1,4 @@
-import { DiscordClient, DiscordEmbed, Command, CommandContext, Colors } from "../../";
+import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
 
 export default class PrefixSet extends Command {    
   constructor(name, client: DiscordClient) {
@@ -13,11 +13,11 @@ export default class PrefixSet extends Command {
   public async command(ctx: CommandContext, args: string[]) {    
     const query = args.join(" ");
     
-    if(!query) return ctx.channel.send(new DiscordEmbed().setColor(Colors.hex.warning).setDescription(ctx.t("commands:prefix.set.noArgs", { user: ctx.author.username })));
-    if(query.length > 3) return ctx.channel.send(new DiscordEmbed().setColor(Colors.hex.error).setDescription(ctx.t("commands:prefix.set.prefixLimit", { user: ctx.author.username })));
+    if(!query) return ctx.channel.send(new DiscordEmbed().setDescription(ctx.t("commands:prefix.set.noArgs", { user: ctx.author.username })));
+    if(query.length > 3) return ctx.channel.send(new DiscordEmbed().setDescription(ctx.t("commands:prefix.set.prefixLimit", { user: ctx.author.username })));
     
     await this.client.controllers.config.prefix(ctx.guild.id, query);    
     
-    return ctx.channel.send(new DiscordEmbed().setColor(Colors.hex.success).setDescription(ctx.t("commands:prefix.set.saved", { query })));
+    return ctx.channel.send(new DiscordEmbed().setDescription(ctx.t("commands:prefix.set.saved", { query })));
   }
 }

@@ -36,13 +36,12 @@ E, claro, o próprio Foxy é de código aberto com um [repositório público](ht
 
 ## 👍 Contribuição
 
-Para contribuir com o Foxy primeiramente você precisará clonar este repositório para seu Github!
-Depois disso você irá executar o seguinte comando no Terminal:
+Para contribuir com o Foxy primeiramente você precisará clonar este repositório para seu Github! Para fazer isso você precisa executar o seguinte comando no seu terminal:
 
 ```
 $ git clone https://github.com/<SeuGithub>/FoxyBot
 ```
-Após alterações feitas no código fonte ou nas locales:
+Após alterações feitas no código fonte:
 ```
 $ git push
 ```

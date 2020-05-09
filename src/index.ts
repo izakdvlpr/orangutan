@@ -1,7 +1,7 @@
 import { DiscordClient, DiscordUtils, DiscordEmbed, Listener, Command, CommandContext, CommandError, CommandManager, CommandUtils } from "./base";
 import { MongoDB } from "./database";
 import { HTTPServer } from "./http";
-import { CanvasTemplates, Colors } from "./utils";
+import { CanvasTemplates, Constants } from "./utils";
 
 export {
   DiscordClient,  
@@ -16,5 +16,5 @@ export {
   MongoDB,
   HTTPServer,  
   CanvasTemplates,
-  Colors,
+  Constants,
 }

@@ -1,4 +1,4 @@
-import { DiscordClient, DiscordEmbed, Command, CommandContext, Colors } from "../../";
+import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
 
 export default class PrefixReset extends Command {    
   constructor(name, client: DiscordClient) {
@@ -12,6 +12,6 @@ export default class PrefixReset extends Command {
   public async command(ctx: CommandContext) {            
     await this.client.controllers.config.prefix(ctx.guild.id, process.env.DEFAULT_PREFIX);
     
-    return ctx.channel.send(new DiscordEmbed().setColor(Colors.hex.success).setDescription(ctx.t("commands:prefix.reset.saved")));
+    return ctx.channel.send(new DiscordEmbed().setDescription(ctx.t("commands:prefix.reset.saved")));
   }
 }

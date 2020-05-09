@@ -1,4 +1,4 @@
-import { DiscordClient, DiscordEmbed, Command, CommandContext, Colors } from "../../";
+import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
 
 import YouTube from "simple-youtube-api";
 import { Message } from "discord.js";
@@ -9,7 +9,7 @@ const youtubeLogo = "https://cdn.discordapp.com/attachments/692797365358166088/7
 const msgTimeOut = async (ctx, msg, time, type) => {
   await new Promise(function (resolve, reject) { setTimeout(resolve, time) });  
   await msg.delete();  
-  return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, ${type}.`).setColor(Colors.hex.warning).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp()).then((last) => last.delete({ timeout: 3000 }));
+  return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, ${type}.`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp()).then((last) => last.delete({ timeout: 3000 }));
 };
 
 export default class YoutubeSet extends Command {    
@@ -35,13 +35,12 @@ export default class YoutubeSet extends Command {
     const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, "premium youtubeLimit youtubeData youtubeVideos");
     const rate = guildDB.premium ? 8 : 4;
                 
-    if(guildDB.youtubeLimit === rate) return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, desculpe mais você atigiu o limite de \`4\` canais adicionados, remove algum para liberar espaço ou acesse o [servidor de suporte](${process.env.SUPPORT_LINK}) para obter mais informações sobre servidor premium.`).setColor(Colors.hex.error).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp());    
+    if(guildDB.youtubeLimit === rate) return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, desculpe mais você atigiu o limite de \`4\` canais adicionados, remove algum para liberar espaço ou acesse o [servidor de suporte](${process.env.SUPPORT_LINK}) para obter mais informações sobre servidor premium.`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp());    
     
     ctx.channel.send(
       new DiscordEmbed()
         .setAuthor(`Resultados para "${query}"`, youtubeLogo)
-        .setTitle("Envie o número do resultado com o qual você quer proceder! (10 segundos)")      
-        .setColor(Colors.hex.youtube)
+        .setTitle("Envie o número do resultado com o qual você quer proceder! (10 segundos)")              
         .setDescription(result.map(r => `\`${++index}.\` ${r.raw.snippet.title}`).join("\n"))
         .setFooter("Para cancelar digite: \"cancelar\"")        
     ).then(async (msg) => {            
@@ -51,7 +50,7 @@ export default class YoutubeSet extends Command {
       return collectorNumber.on("collect", async (r) => {                
         if(r.content === "cancelar") {          
           await msg.delete();          
-          return ctx.channel.send(new DiscordEmbed().setDescription(`Cancelando...`).setColor(Colors.hex.warning).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp()).then((last) => last.delete({ timeout: 3000 }));
+          return ctx.channel.send(new DiscordEmbed().setDescription(`Cancelando...`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp()).then((last) => last.delete({ timeout: 3000 }));
         } else {
           await msg.delete();                                        
         
@@ -60,12 +59,12 @@ export default class YoutubeSet extends Command {
           const channelYoutube = snippets[num];                  
           
           if(num > 10) {                      
-            return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, desculpe mais este número é muito grande tente um número de \`1\` a \`10\`.`).setColor(Colors.hex.error).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp());
+            return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, desculpe mais este número é muito grande tente um número de \`1\` a \`10\`.`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp());
           } else {                            
             if(guildDB.youtubeData.find(v => v.author === channelYoutube.title)) {          
               return ctx.channel.send(new DiscordEmbed(ctx.author).setDescription(`**${ctx.author.username}**, este canal do YouTube já foi enviado antes, tente outro nome.`));
             } else {
-              return ctx.channel.send(new DiscordEmbed(ctx.author).setDescription(`**${ctx.author.username}**, mencione o canal de texto onde serão enviados as notificações e envie o mesmo no chat.`).setColor(Colors.hex.warning).setFooter("Para cancelar digite: \"cancelar\"")).then(async (msg) => {
+              return ctx.channel.send(new DiscordEmbed(ctx.author).setDescription(`**${ctx.author.username}**, mencione o canal de texto onde serão enviados as notificações e envie o mesmo no chat.`).setFooter("Para cancelar digite: \"cancelar\"")).then(async (msg) => {
                 const collectorChannelText = ctx.channel.createMessageCollector(u => u.author.id == ctx.author.id, { max: 1, time: 30000 });                                
                 msgTimeOut(ctx, msg, 30000, "desculpe mais você demorou muito para digitar o ID do canal");                                                                            
                 
@@ -73,7 +72,7 @@ export default class YoutubeSet extends Command {
                   if(r.content === "cancelar") {                    
                     await msg.delete();
                     
-                    return ctx.channel.send(new DiscordEmbed().setDescription(`Cancelando...`).setColor(Colors.hex.warning).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp()).then((last) => last.delete({ timeout: 3000 }));
+                    return ctx.channel.send(new DiscordEmbed().setDescription(`Cancelando...`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp()).then((last) => last.delete({ timeout: 3000 }));
                   } else {
                     await msg.delete();
                   
@@ -82,10 +81,10 @@ export default class YoutubeSet extends Command {
                     if(channelText) {                                                    
                       rss.parseURL(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelYoutube.channelId}`).then(async (video) => {                                               
                         await this.client.controllers.config.setYoutubeNotification(ctx.guild.id, video, channelYoutube, channelText.id);                        
-                        return ctx.channel.send(new DiscordEmbed().setAuthor("Tudo certo!").setDescription(`Agora toda vez que sair um vídeo novo do canal **${channelYoutube.title}** eu irei enviar as notificações dos vídeos novos no o canal de texto: **<#${channelText.id}>**`).setColor(Colors.hex.success).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp());             
+                        return ctx.channel.send(new DiscordEmbed().setAuthor("Tudo certo!").setDescription(`Agora toda vez que sair um vídeo novo do canal **${channelYoutube.title}** eu irei enviar as notificações dos vídeos novos no o canal de texto: **<#${channelText.id}>**`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp());             
                       });
                     } else {  
-                      return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, não econtrei esse canal. Certifique, se o ID foi enviado corretamente.`).setColor(Colors.hex.error).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp());            
+                      return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, não econtrei esse canal. Certifique, se o ID foi enviado corretamente.`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp());            
                     }   
                   }                                                            
                 });

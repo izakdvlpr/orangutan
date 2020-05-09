@@ -1,4 +1,4 @@
-import { DiscordClient, Command, CommandContext, DiscordEmbed, Colors } from "../../";
+import { DiscordClient, Command, CommandContext, DiscordEmbed } from "../../";
 
 export default class YoutubeList extends Command {
   constructor(name, client: DiscordClient) {
@@ -16,7 +16,7 @@ export default class YoutubeList extends Command {
     const { youtubeData }: any = await this.client.database.guilds.get(ctx.guild.id, "youtubeData");      
     const result = youtubeData.map(i => `\`${++index}.\` **${i.author}** - Os vídeos serão enviados no canal de texto: <#${this.client.channels.cache.get(i.channelSend).id}>`).slice(0, 10).join("\n");
     
-    if(result.length === 0) return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, a lista está vázia.`).setColor(Colors.hex.error).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp())    
+    if(result.length === 0) return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, a lista está vázia.`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp())    
     
     return ctx.channel.send(new DiscordEmbed().setTitle("Lista de canais adicionados").setDescription(result).setFooter(`Para deletar um item da lista, use: ${ctx.prefix + this.parent + " " + "remove <número>"}`)        );
   }

@@ -1,33 +1,32 @@
 {
   "ping": "este é o ping! :)",
-  "help": {
-    "title": "Informações do comando: \"{{name}}\"",
-    "description": "**Use `{{prefix}}` para cada comando**.\nCustumize meu prefixo, use: `{{prefix}}prefix`",
+  "help": {    
+    "description": "**Use `{{prefix}}` para cada comando**. Custumize meu prefixo, use: `{{prefix}}prefix set`",
     "command": {
       "name": "**Nome**: {{name}}",
-      "usages": "**Usos**: {{usages}}",
+      "usages": "**Usos**: `{{usages}}`",
       "category": "**Categoria**: {{category}}",
       "aliases": {
         "ctx": "**Alternativas**: {{aliases}}",
         "none": "Nenhuma."
       },
       "description": {
-        "ctx": "**Descrição**: {{description}}",
+        "ctx": "{{description}}",
         "none": "Nenhuma."
       },            
       "usage": {
-        "ctx": "Utilização",
+        "ctx": "**Utilização**: {{usage}}",
         "none": "Não Definido"
       },
       "needGuild": {
-        "ctx": "Responde DM",
+        "ctx": "**Responde DM**: {{guildOnly}}",
         "true": "Não",
         "false": "Sim"
       },
       "subcommands": {
-        "ctx": "SubComandos",
+        "ctx": "**SubComandos**: {{subcommands}}",
         "none": "Nenhum",
-        "usage": "Utilize `{{prefix}} {{name}} [subcommand]` para saber mais!"
+        "usage": "Utilize {{prefix}}help {{name}} [subcommand] para saber mais!"
       }          
     },    
     "footer": "Para mais informações use: {{prefix}}help [nome do comando]"

@@ -6,7 +6,7 @@ export default class PingCommand extends Command {
   constructor(name, client: DiscordClient) {
     super(name, client);
     
-    this.aliases = ["ms"];
+    this.aliases = ["ms", "pong"];
     this.category = "bot";    
   }
 

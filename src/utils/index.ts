@@ -1,10 +1,10 @@
 import { CanvasTemplates, CanvasTypes } from "./canvas";
 
-import Colors from "./Colors";
+import Constants from "./Constants";
 
 CanvasTypes.start();
 
 export {
   CanvasTemplates,
-  Colors
+  Constants
 }

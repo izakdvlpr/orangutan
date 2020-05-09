@@ -17,7 +17,7 @@
   "helpSubCommand": {
     "title": "Informações do comando: \"{{name}}\"",
     "fields": {
-      "subCommnds": "Subcomandos",
+      "subCommnds": "SubComandos",
       "help": "Ajuda"
     },
     "support": "Possui alguma dúvida sobre meus comandos? Entre no meu [suporte]({{link}}) e envie no chat de dúvidas sua dúvida."

@@ -1,4 +1,4 @@
-import { DiscordClient, Command, CommandContext } from "@base";
+import { DiscordClient, Command } from "@base";
 
 export default class WelcomeCommand extends Command {
   constructor(name, client: DiscordClient) {

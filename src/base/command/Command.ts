@@ -77,11 +77,12 @@ export default class Command extends CommandUtils {
       }
     }
     
-    return new DiscordEmbed(context.author)      
-      .setTitle(context.t("errors:helpSubCommand.title", { name: this.name }))
+    return new DiscordEmbed(context.author)
+      .setAuthor(context.t("errors:helpSubCommand.title", { name: this.name }), this.client.user.avatarURL())           
       .setDescription(context.t(`description:commands.${this.name}`))
       .addField(context.t("errors:helpSubCommand.fields.subCommnds"), this.subCommands.map((sub) => `\`${getUsage(sub)}\` ${context.t(`description:subcommands.${this.name}.${sub.name}`)}`).join("\n"))
       .addField(context.t("errors:helpSubCommand.fields.help"), [this.subCommands.map((sub) => `\`${context.prefix}help ${this.name} ${sub.name}\``).join("\n"), " ", context.t("errors:helpSubCommand.support", { link: process.env.SUPPORT_LINK })].join("\n"))
+      .setThumbnail(this.client.user.avatarURL())
       .setFooter(context.author.tag, context.author.displayAvatarURL())
       .setTimestamp();
   }
