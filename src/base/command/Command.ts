@@ -9,8 +9,7 @@ export default class Command extends CommandUtils {
   public aliases: string[];  
   public category: string;  
   public subCommandsOnly: boolean;  
-  public usage: string;  
-  public description: string; 
+  public usage: string;     
   public subCommands: any[]; 
   public devOnly: boolean;
   public guildOnly: boolean;   
@@ -32,8 +31,7 @@ export default class Command extends CommandUtils {
     this.aliases = [];
     this.category = "normal";
     this.subCommandsOnly = false;    
-    this.usage = "";
-    this.description = "";
+    this.usage = "";    
     this.subCommands = [];
     this.devOnly = false;
     this.guildOnly = true;        
@@ -71,17 +69,21 @@ export default class Command extends CommandUtils {
   }    
   
   private embedHelpSubCommand(context: CommandContext): any {          
+    const getUsage = (sub) => {
+      if (sub.usage) {
+        return `${context.prefix}${this.name} ${sub.name} ${sub.usage}`;
+      } else {
+        return `${context.prefix}${this.name} ${sub.name}`;
+      }
+    }
+    
     return new DiscordEmbed(context.author)      
-      .setTitle(`Informações do comando: "${this.name}"`)
-      .setDescription(this.description)
-      .addField("Sub Comandos", this.subCommands.map((s) => `\`${context.prefix + this.name} ${s.name} ${s.usage}\` ${s.description}`).join("\n"))
-      .addField("Ajuda", [
-        this.subCommands.map((s) => `\`${context.prefix + "help"} ${this.name} ${s.name}\``).join("\n"),
-        " ",
-        `Possui alguma dúvida sobre meus comandos? Entre no meu [suporte](${process.env.SUPPORT_LINK}) e envie no chat de dúvidas sua dúvida.`
-      ].join("\n"))
+      .setTitle(context.t("errors:helpSubCommand.title", { name: this.name }))
+      .setDescription(context.t(`description:commands.${this.name}`))
+      .addField(context.t("errors:helpSubCommand.fields.subCommnds"), this.subCommands.map((sub) => `\`${getUsage(sub)}\` ${context.t(`description:subcommands.${this.name}.${sub.name}`)}`).join("\n"))
+      .addField(context.t("errors:helpSubCommand.fields.help"), [this.subCommands.map((sub) => `\`${context.prefix}help ${this.name} ${sub.name}\``).join("\n"), " ", context.t("errors:helpSubCommand.support", { link: process.env.SUPPORT_LINK })].join("\n"))
       .setFooter(context.author.tag, context.author.displayAvatarURL())
-      .setTimestamp()
+      .setTimestamp();
   }
     
   public command(context: CommandContext, args: string[]): void {}    

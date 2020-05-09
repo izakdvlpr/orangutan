@@ -7,8 +7,7 @@ export default class BlacklistBan extends Command {
     this.parent = "blacklist";
     this.aliases = ["banir"];
     this.usage = "[userId]";
-    this.category = "config";     
-    this.description = "Seta o usuário que perderá os meus privilégios.";
+    this.category = "config";    
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    

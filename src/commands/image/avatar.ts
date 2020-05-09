@@ -7,9 +7,8 @@ export default class AvatarCommand extends Command {
     super(name, client);
     
     this.aliases = ["pic", "picture", "usericon"];    
-    this.category = "developer";
-    this.usage = "[mention|ID|name]"
-    this.description = "Veja o avatar de alguem."    
+    this.category = "image";
+    this.usage = "[mention|ID|name]";    
   }
   
   public async command(ctx: CommandContext, args: string[]): Promise<void> {

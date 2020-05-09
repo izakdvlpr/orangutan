@@ -6,7 +6,6 @@ export default class WelcomeCommand extends Command {
     
     this.aliases = ["bv"];
     this.category = "config"; 
-    this.description = "Defina uma mensagem e um canal, quando um usuário entrar no servidor uma mensagem personalizada será enviada no canal de boas vindas.";
     this.subCommandsOnly = true;   
   }
 }

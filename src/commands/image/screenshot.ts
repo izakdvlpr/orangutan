@@ -7,9 +7,8 @@ export default class ScreenShotCommand extends Command {
     super(name, client);
     
     this.aliases = ["ss"];    
-    this.category = "developer";
-    this.usage = "<link>";
-    this.description = "Tire screenshots de um site.";        
+    this.category = "image";
+    this.usage = "<link>";          
   }  
   
   public async command(ctx: CommandContext, args: string[]) {

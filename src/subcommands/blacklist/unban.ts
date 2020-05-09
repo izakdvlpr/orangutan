@@ -7,8 +7,7 @@ export default class BlacklistUnBan extends Command {
     this.parent = "blacklist";
     this.aliases = ["desbanir"];
     this.usage = "[userId]";
-    this.category = "config";     
-    this.description = "Perdoa um usuário e o mesmo volta a ter privilégios.";
+    this.category = "config";         
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    

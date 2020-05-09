@@ -7,11 +7,10 @@ export default class PingCommand extends Command {
     super(name, client);
     
     this.aliases = ["ms"];
-    this.category = "bot";
-    this.description = "Veja o tempo de respota que eu tenho para responder a meus comandos."    
+    this.category = "bot";    
   }
 
-  public async command({ channel, t }: CommandContext) {      
+  public async command(ctx: CommandContext) {      
     const pingDatabase = async () => {
       const init = Date.now();        
       await this.client.database.mongoose.connection.db.admin().ping();      

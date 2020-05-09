@@ -7,8 +7,7 @@ export default class PrefixSet extends Command {
     this.parent = "prefix";
     this.aliases = ["setar"];
     this.usage = "<prefix>"
-    this.category = "config";
-    this.description = "Defina meu prefixo do jeito que quiser."  
+    this.category = "config";    
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    

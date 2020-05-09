@@ -7,7 +7,6 @@ export default class MaintenanceCommand extends Command {
     this.aliases = ["manu"];
     this.category = "developer";
     this.subCommandsOnly = true;    
-    this.description = "Ativa ou desativa comandos da lista."
     this.devOnly = true;
   }      
 }

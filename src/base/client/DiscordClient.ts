@@ -4,6 +4,8 @@ import { Client, Collection } from "discord.js";
 import { readdirSync } from "fs";
 import { i18n } from "i18next";
 import { config } from "dotenv";
+import chalk from "chalk";
+import _ from "lodash";
 
 config();
 

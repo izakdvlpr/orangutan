@@ -6,8 +6,7 @@ export default class BlacklistCommand extends Command {
     
     this.aliases = ["botban"];
     this.category = "developer";
-    this.subCommandsOnly = true;    
-    this.description = "Bane um usuário do meu sistema."
+    this.subCommandsOnly = true;        
     this.devOnly = true;
   }      
 }

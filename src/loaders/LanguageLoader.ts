@@ -25,7 +25,9 @@ export default class LanguageLoader {
       ns: [
         "commands",
         "events",
-        "errors"
+        "errors",
+        "description",
+        "categories"
       ],
       preload: readdirSync(join(__dirname, "..", dirPath)),
       fallbackLng: "pt",      

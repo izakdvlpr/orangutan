@@ -7,8 +7,7 @@ export default class BlacklistList extends Command {
     
     this.parent = "blacklist";
     this.aliases = ["all", "listar", "todos"];
-    this.category = "config"; 
-    this.description = "Lista negra de todos os usuários maus."       
+    this.category = "config";     
   }     
   
   public async command(ctx: CommandContext) {    

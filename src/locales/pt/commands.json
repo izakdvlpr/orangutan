@@ -1,10 +1,45 @@
 {
   "ping": "este é o ping! :)",
+  "help": {
+    "title": "Informações do comando: \"{{name}}\"",
+    "description": "**Use `{{prefix}}` para cada comando**.\nCustumize meu prefixo, use: `{{prefix}}prefix`",
+    "command": {
+      "name": "**Nome**: {{name}}",
+      "usages": "**Usos**: {{usages}}",
+      "category": "**Categoria**: {{category}}",
+      "aliases": {
+        "ctx": "**Alternativas**: {{aliases}}",
+        "none": "Nenhuma."
+      },
+      "description": {
+        "ctx": "**Descrição**: {{description}}",
+        "none": "Nenhuma."
+      },            
+      "usage": {
+        "ctx": "Utilização",
+        "none": "Não Definido"
+      },
+      "needGuild": {
+        "ctx": "Responde DM",
+        "true": "Não",
+        "false": "Sim"
+      },
+      "subcommands": {
+        "ctx": "SubComandos",
+        "none": "Nenhum",
+        "usage": "Utilize `{{prefix}} {{name}} [subcommand]` para saber mais!"
+      }          
+    },    
+    "footer": "Para mais informações use: {{prefix}}help [nome do comando]"
+  },
   "prefix": {
     "set": {
       "noArgs": "**{{user}}**, insira meu novo prefixo.",
       "prefixLimit": "**{{user}}**, o prefix que você escreveu é maior do que `3` caractéres, tente novamente.",
       "saved": "Meu prefixo foi alterado para: `{{query}}`, agora só irei responder por ele."
+    },
+    "reset": {
+      "saved": "Meu prefixo foi resetado para padrão."
     }
   },
   "blacklist": {
