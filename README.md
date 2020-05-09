@@ -1,8 +1,10 @@
 <div align="center">
   <img  src="https://cdn.discordapp.com/attachments/692797365358166088/705164173943767070/banner.jpg">  
     
-  [![support][support-badge]][support-invite]
-  [![codeclimate][codeclimate-badge]][codeclimate-url]  
+  [![discord][discord-badge]][discord-invite]
+  [![codeclimate][codeclimate-badge]][codeclimate-url]
+  [![license][license-badge]][license-url]
+  [![twitter][twitter-badge]][twitter-url]
 </div>
 
 Foxy é um bot feito para Discord Inc. Sua função é gerenciar e proteger seu servidor com configurações de ponta, deixando seu cantinho mais alegre de pessoas espaçosas. O mesmo conta um poderoso e incrível paínel de controle que é facil e simples de ser usado.
@@ -20,7 +22,7 @@ Aqui estão algumas das categorias:
 - Níveis
 - RPG
 
-### 🖥️ Tecnológias
+## 🖥️ Tecnológias
 
 Foxy usa vários projetos de código aberto para funcionar corretamente (não irei colocar todos pois são muitas):
 
@@ -32,7 +34,7 @@ Foxy usa vários projetos de código aberto para funcionar corretamente (não ir
 
 E, claro, o próprio Foxy é de código aberto com um [repositório público](https://github.com/FoxyTheBot/FoxyBot) no GitHub.
 
-### 👍 Contribuição
+## 👍 Contribuição
 
 Para contribuir com o Foxy primeiramente você precisará clonar este repositório para seu Github!
 Depois disso você irá executar o seguinte comando no Terminal:
@@ -46,13 +48,17 @@ $ git push
 ```
 E [abra um pull request](https://github.com/FoxyTheBot/FoxyBot/compare).
 
-### ❓ Ideias
+## ❓ Ideias
 
 Você pode dar ideias para o Foxy de novos comandos, sistemas, etc [abrindo uma issue](https://github.com/FoxyTheBot/FoxyBot/issues) ou no [servidor principal dele](https://discord.gg/Z2sg7r6).
 
-### 🆘 Bugs
+## 🆘 Bugs
 
 Ajudaria muito se você encontrasse bugs e falhas no sistema do Foxy, não abusar deles e reportar [abrindo uma issue](https://github.com/FoxyTheBot/FoxyBot/issues) ou reportando no [servidor principal do Foxy](https://discord.gg/Z2sg7r6). Os caçadores de bugs receberão recompensas e também um lindo emblema no perfil seu perfil ^^.
+
+## 📝 License
+Copyright © 2020 [Zev](https://github.com/zevdvlpr).
+Este projeto é licenciado pelo [MIT](https://github.com/FoxyTheBot/FoxyBot/blob/master/LICENSE).
 
 ---
 
@@ -61,11 +67,17 @@ Ajudaria muito se você encontrasse bugs e falhas no sistema do Foxy, não abusa
 </h3>
 
 
-[support-invite]: https://discord.gg/Z2sg7r6
-[support-badge]: https://img.shields.io/discord/607379309249953793?color=7289d9&label=chat%20on%20discord&style=for-the-badge
+[discord-badge]: https://img.shields.io/discord/607379309249953793?color=7289d9&label=chat%20on%20discord&style=for-the-badge
+[discord-invite]: https://discord.gg/Z2sg7r6
 
-[codeclimate-url]: https://codeclimate.com/github/FoxyTheBot/FoxyBot/maintainability
 [codeclimate-badge]: https://img.shields.io/codeclimate/maintainability/FoxyTheBot/FoxyBot?style=for-the-badge
+[codeclimate-url]: https://codeclimate.com/github/FoxyTheBot/FoxyBot/maintainability
+
+[license-badge]: https://img.shields.io/github/license/FoxyTheBot/FoxyBot?color=red&style=for-the-badge
+[license-url]: https://github.com/FoxyTheBot/FoxyBot/tree/master/LICENSE
+
+[twitter-badge]: https://img.shields.io/twitter/follow/FoxyTheBot?color=00f7ff&label=Follow%20%40FoxyTheBot%20in%20Twitter&style=for-the-badge
+[twitter-url]: https://twitter.com/FoxyTheBot
 
 [typescript]: <https://www.typescriptlang.org/>
 [discord.js]: <https://discord.js.org/r>
