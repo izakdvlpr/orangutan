@@ -7,7 +7,7 @@ import { config } from "dotenv";
 import chalk from "chalk";
 import _ from "lodash";
 
-config();
+config()
 
 export default class DiscordClient extends Client {      
   public events: any[];
