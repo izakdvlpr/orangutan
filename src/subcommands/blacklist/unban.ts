@@ -21,6 +21,6 @@ export default class BlacklistUnBan extends Command {
         
     await this.client.controllers.developer.unblacklist(user.id);
     
-    return ctx.channel.send(ctx.t("commands:blacklist.unban.unbannedUser", { user: ctx.author.username, target: user.username }));    
+    return ctx.channel.send(ctx.t("commands:blacklist.unban.unbannedUser", { user: ctx.author.username, target: user.tag }));    
   }
 }

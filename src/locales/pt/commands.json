@@ -1,7 +1,7 @@
 {
   "ping": "este é o ping! :)",
   "help": {    
-    "description": "**Use `{{prefix}}` para cada comando**. Custumize meu prefixo, use: `{{prefix}}prefix set`",
+    "description": "**Use `{{prefix}}` para cada comando**.\nCustumize meu prefixo, use: `{{prefix}}prefix`",
     "command": {
       "name": "**Nome**: {{name}}",
       "usages": "**Usos**: `{{usages}}`",
@@ -35,10 +35,10 @@
     "set": {
       "noArgs": "**{{user}}**, insira meu novo prefixo.",
       "prefixLimit": "**{{user}}**, o prefix que você escreveu é maior do que `3` caractéres, tente novamente.",
-      "saved": "Meu prefixo foi alterado para: `{{query}}`, agora só irei responder por ele."
+      "saved": "**{{user}}**, meu prefixo foi alterado para: `{{query}}`, agora só irei responder por ele."
     },
     "reset": {
-      "saved": "Meu prefixo foi resetado para padrão."
+      "saved": "*{{user}}**, meu prefixo foi resetado para padrão."
     }
   },
   "blacklist": {
@@ -57,7 +57,7 @@
       "noList": "**{{user}}**, nenhum usuário foi condenado a lista negra ainda."      
     },
     "unban": {
-      "noArgs": "diga o usuários que terá seus privilégios devolta.",
+      "noArgs": "**{{user}}**, diga o usuários que terá seus privilégios devolta.",
       "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",
       "userNotVerify": "**{{user}}**, este usuário não foi registrado no banco de dados.",
       "unbannedUser": "O usuário `{{target}}` voltou a ter todos meus privilégios."
@@ -66,7 +66,7 @@
   "maintenance": {
     "list": {
       "title": "Comandos em Manutenção:",
-      "description": "Está é a lista dos comandos que serão executados e exterminados para sempre do meu sistema. Com a ordem de meu querido criador estarei tomando essa decisão removendo esse dados.",
+      "description": "Está é a lista dos comandos que serão verificados pela minha equipe de desenvolvimento.",
       "noList": "**{{user}}**, nenhum comando está em manutenção no momento."
     },
     "set": {

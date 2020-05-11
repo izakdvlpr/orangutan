@@ -5,6 +5,7 @@ import { Message, TextChannel, DMChannel, NewsChannel, Guild, User, GuildMember 
 export default class CommandContext {
   public client: DiscordClient;
   public prefix: any;
+  public developer: boolean;
   public message: Message;
   public channel: TextChannel | DMChannel | NewsChannel;
   public language: any;
@@ -18,6 +19,7 @@ export default class CommandContext {
   constructor(options) {        
     this.client = options.client;
     this.prefix = options.prefix;
+    this.developer = options.developer;
     this.message = options.message!;
     this.channel = options.message.channel!;
     this.guild = options.message.guild!;

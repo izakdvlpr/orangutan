@@ -7,8 +7,7 @@ export default class MaintenanceList extends Command {
     this.parent = "maintenance";
     this.aliases = ["setar"];
     this.usage = "[commandName]";
-    this.category = "config";     
-    this.description = "Julgar o comando.";
+    this.category = "config";    
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    

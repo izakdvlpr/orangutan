@@ -26,6 +26,6 @@ export default class BlacklistBan extends Command {
                 
     await this.client.controllers.developer.blacklist(user.id, reason);
     
-    return ctx.channel.send(ctx.t("commands:blacklist.ban.userBanned", { user: ctx.author.username, target: user.username }));
+    return ctx.channel.send(ctx.t("commands:blacklist.ban.userBanned", { user: ctx.author.username, target: user.tag }));
   }
 }

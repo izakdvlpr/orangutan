@@ -16,6 +16,15 @@ export default class MainListener extends Listener {
   }    
   
   public async onReady() {                
+    setInterval(() => 
+      this.client.user.setPresence({
+        status: 'idle',
+        activity: {
+          name:`@Foxy help │ ${Number(this.client.users.cache.size).toLocaleString()} user's! ❤ │ Skr skr skr 777 bro faz sol! │ ${Number(this.client.guilds.cache.size).toLocaleString()} guild's 👌`        
+        }
+      })            
+    , 6000);
+    
     console.log("[ReadyEvent] Bot online :)");        
   }    
   
@@ -45,7 +54,7 @@ export default class MainListener extends Listener {
         const command = this.client.commands.find(command => command.name === name || command.aliases.includes(name));
   
         const { aproved, because, sendEmbed, colorEmbed, cooldownDeleteMessage } = await this.commandVerify({ blacklisted, developer }, message, args, command);
-        const context = new CommandContext({ client: this.client, prefix, language, message, command, args });
+        const context = new CommandContext({ client: this.client, prefix, developer, language, message, command, args });
         
         if(command) {
           if(!(aproved)) {
