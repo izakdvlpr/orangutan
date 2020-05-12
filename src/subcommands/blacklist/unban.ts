@@ -11,11 +11,11 @@ export default class BlacklistUnBan extends Command {
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    
-    const query = args.join(" ");    
+    const input = args.join(" ");    
     const user = await this.getUser(ctx, args, false);
     const userVerify = await this.client.database.users.verify(user.id);    
     
-    if(!query) return ctx.channel.send(ctx.t("commands:blacklist.unban.noArgs", { user: ctx.author.username }));
+    if(!input) return ctx.channel.send(ctx.t("commands:blacklist.unban.noArgs", { user: ctx.author.username }));
     if(!user) return ctx.channel.send(ctx.t("commands:blacklist.unban.userNotFound", { user: ctx.author.username }));
     if(!userVerify) return ctx.channel.send(ctx.t("commands:blacklist.unban.userNotVerify", { user: ctx.author.username }));    
         

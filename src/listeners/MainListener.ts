@@ -20,7 +20,7 @@ export default class MainListener extends Listener {
       this.client.user.setPresence({
         status: "idle",
         activity: {
-          name:`@Foxy help │ ${Number(this.client.users.cache.size).toLocaleString()} user"s! ❤ │ Skr skr skr 777 bro faz sol! │ ${Number(this.client.guilds.cache.size).toLocaleString()} guild"s 👌`        
+          name:`@Foxy help │ ${Number(this.client.users.cache.size).toLocaleString()} users! ❤ │ Skr skr skr 777 bro faz sol! │ ${Number(this.client.guilds.cache.size).toLocaleString()} guilds 👌`        
         }
       })            
     , 6000);
@@ -71,7 +71,7 @@ export default class MainListener extends Listener {
             })();
           }
                   
-          this.userUtils(message.author).then(() => this.commandUtils(command));
+          this.userUtils(message.author).then(() => this.commandUtils(message, command));
           
           command.process(context, args);
           

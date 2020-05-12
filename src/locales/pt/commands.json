@@ -106,7 +106,7 @@
     "set": {
       "noArgs": "**{{user}}**, insira meu novo prefixo.",
       "prefixLimit": "**{{user}}**, o prefix que você escreveu é maior do que `3` caractéres, tente novamente.",
-      "saved": "**{{user}}**, meu prefixo foi alterado para: `{{query}}`, agora só irei responder por ele."
+      "saved": "**{{user}}**, meu prefixo foi alterado para: `{{input}}`, agora só irei responder por ele."
     },
     "reset": {
       "saved": "*{{user}}**, meu prefixo foi resetado para padrão."

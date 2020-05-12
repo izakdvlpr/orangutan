@@ -11,12 +11,12 @@ export default class MaintenanceList extends Command {
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    
-    const query = args.join(" ");
-    const command: any = args[0] ? this.client.commands.find(cmd => cmd.name.toLowerCase() === query.toLowerCase() || cmd.aliases && cmd.aliases.includes(query.toLowerCase())) : false;
+    const input = args.join(" ");
+    const command: any = args[0] ? this.client.commands.find(cmd => cmd.name.toLowerCase() === input.toLowerCase() || cmd.aliases && cmd.aliases.includes(input.toLowerCase())) : false;
     const commandVerify = await this.client.database.commands.verify(command.name);
     const commandDefined: any = await this.client.database.commands.get(command.name, "maintenance");
     
-    if(!query) return ctx.channel.send(ctx.t("commands:maintenance.set.noArgs", { user: ctx.author.username }));
+    if(!input) return ctx.channel.send(ctx.t("commands:maintenance.set.noArgs", { user: ctx.author.username }));
     if(!command) return ctx.channel.send(ctx.t("commands:maintenance.set.commandNotFound", { user: ctx.author.username }));
     if(!commandVerify) return ctx.channel.send(ctx.t("commands:maintenance.set.commandNotVerify", { user: ctx.author.username }));
         

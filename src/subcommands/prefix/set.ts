@@ -11,13 +11,13 @@ export default class PrefixSet extends Command {
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    
-    const query = args.join(" ");
+    const input = args.join(" ");
     
-    if(!query) return ctx.channel.send(ctx.t("commands:prefix.set.noArgs", { user: ctx.author.username }));
-    if(query.length > 3) return ctx.channel.send(ctx.t("commands:prefix.set.prefixLimit", { user: ctx.author.username }));
+    if(!input) return ctx.channel.send(ctx.t("commands:prefix.set.noArgs", { user: ctx.author.username }));
+    if(input.length > 3) return ctx.channel.send(ctx.t("commands:prefix.set.prefixLimit", { user: ctx.author.username }));
     
-    await this.client.controllers.config.prefix(ctx.guild.id, query);    
+    await this.client.controllers.config.prefix(ctx.guild.id, input);    
     
-    return ctx.channel.send(ctx.t("commands:prefix.set.saved", { query, user: ctx.author.username }));
+    return ctx.channel.send(ctx.t("commands:prefix.set.saved", { input, user: ctx.author.username }));
   }
 }

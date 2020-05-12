@@ -24,6 +24,7 @@ export default class AutoModerator {
     } else {}
   }
   
-  public async onGuildMemberRemove(member) {        
+  public async onGuildMemberRemove(member) {  
+       
   }
 }

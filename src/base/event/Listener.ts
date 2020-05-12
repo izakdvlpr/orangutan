@@ -1,6 +1,7 @@
-import { DiscordClient, Constants } from "../..";
+import { DiscordClient, DiscordEmbed, Constants } from "../..";
 
 import moment from "moment";
+import random from "random";
 
 export default class Listener {
   public client: DiscordClient;
@@ -27,21 +28,21 @@ export default class Listener {
     }
   }
   
-  async userUtils(user: any, verify = false): Promise<any> {
+  public async userUtils(user: any, verify = false): Promise<any> {
     verify = await this.client.database.users.verify(user.id);
     
     try {
       if(!verify) {
         await this.client.database.users.add({ _id: user.id })
-      }
+      }            
       
       return this.client.database.users.update(user.id, { $inc: { usedCommands: 1 } });
     } catch (err) {
       console.error(err);
     }
-  }
+  }    
   
-  async commandUtils(command: any, verify = false): Promise<any> {
+  public async commandUtils(message, command: any, verify = false): Promise<any> {
     verify = await this.client.database.commands.verify(command.name);
     
     try {
@@ -49,9 +50,21 @@ export default class Listener {
         await this.client.database.commands.add({ _id: command.name });
       }
       
+      this.messagesRandom(message);
+      
       return this.client.database.commands.update(command.name, { $inc: { usages: 1 } })
     } catch (err) {
       console.error(err);
+    }
+  }
+  
+  public messagesRandom(message) {
+    if(random.int(1, 9) === 1) {
+      return message.channel.send(
+        new DiscordEmbed()
+          .setAuthor(this.client.user.username, this.client.user.displayAvatarURL(), process.env.VOTE_LINK)
+          .setDescription(this.client.language.t("events:messagesRandom.vote", { emoji: Constants.FOXY_EMOJI, user: message.author.username, link: process.env.VOTE_LINK }))
+      )
     }
   }
   
@@ -69,7 +82,7 @@ export default class Listener {
       
       const clientUtils: any = await this.client.database.clientUtils.get(this.client.user.id, "developers maintenance");
       const cmd: any = await this.client.database.commands.get(command.name, "maintenance");            
-
+            
       if(blacklisted.blacklister) {
         return {
           aproved: false,

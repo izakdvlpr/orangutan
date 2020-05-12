@@ -4,5 +4,12 @@
   "userBlacklist": "**{{user}}**, sinto muito que você tenha sido banido de usar meus comandos. Motivo para ban: `{{reason}}`",
   "commandMaintenance": "**{{user}}**, este comando se encontra em manuntenção.",
   "commandCooldown": "**{{user}}**, espere `{{time}}` para executar este comando novamente..",
-  "guildMemberAddMessageDefault": "**{userName}**, seja bem vindo ao servidor **{guildName}**. Agora temos `{usersSize}º` usuários."
+  "guildMemberAddMessageDefault": "**{userName}**, seja bem vindo ao servidor **{guildName}**. Agora temos `{usersSize}º` usuários.",
+  "guildCreate": {
+    "ctx": "Ei! Obrigado por me adicionar!",
+    "description": "Para poder ver meus comandos digite: `{{prefix}}help`. Se você tiver alguma dúvida sobre meus comandos, basta entrar no meu servidor de [suporte]({{link}}) e enviar no chat de dúvidas sua dúvida."
+  },
+  "messagesRandom": {
+    "vote": "{{emoji}} **{{user}}**, você sabia que votando em mim você tem direito a várias coisas no meu sistema? Não perca tempo, [vote]({{link}}) agora mesmo."
+  }
 }

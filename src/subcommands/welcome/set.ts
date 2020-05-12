@@ -11,15 +11,15 @@ export default class WelcomeSet extends Command {
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    
-    const query = args.join(" ");
+    const input = args.join(" ");
     const channel = await this.getChannel(ctx, args);
     
-    if(!query) return ctx.channel.send(ctx.t("commands:welcome.set.noArgs", { user: ctx.author.username }));
+    if(!input) return ctx.channel.send(ctx.t("commands:welcome.set.noArgs", { user: ctx.author.username }));
     if(channel === false) return ctx.channel.send(ctx.t("commands:welcome.set.noChannel", { user: ctx.author.username }));
     
     await this.client.controllers.config.welcome(ctx.guild, { 
       on: true,     
-      channel: { on: true, id: channel.id },
+      channel: { on: true, id: channel.id, },
       private: { on: false, },
       message: ctx.t("events:guildMemberAddMessageDefault"),
       embed: false 

@@ -1,4 +1,4 @@
-import { DiscordClient } from "@base";
+import { DiscordClient, DiscordEmbed, Constants } from "../";
 
 import { Guild } from "discord.js";
 
@@ -11,13 +11,18 @@ export default class GuildLogging {
     this.events = ["guildCreate", "guildDelete"];
   }        
   
-  public async onGuildCreate(guild: Guild) {                
-    const guildDB = await this.client.database.guilds.verify(guild.id);
-    if(!guildDB) await this.client.database.guilds.add({ _id: guild.id, prefix: process.env.DEFAULT_PREFIX });
+  public async onGuildCreate(guild) {                
+    const guildVerify = await this.client.database.guilds.verify(guild.id);
+    if(!guildVerify) await this.client.database.guilds.add({ _id: guild.id, prefix: process.env.DEFAULT_PREFIX });        
+
+    const guildDB: any = await this.client.database.guilds.get(guild.id, "config");
+    
+    const embedChannel = guild.channels.cache.filter(c => c.type === "text").array()[0];
+    if(embedChannel) embedChannel.send(new DiscordEmbed().setAuthor(this.client.language.t("events:guildCreate.ctx"), this.client.user.displayAvatarURL()).setDescription(this.client.language.t("events:guildCreate.description", { prefix: guildDB.config.prefix, link: process.env.SUPPORT_LINK })));
   }
   
   public async onGuildDelete(guild: Guild) {                
-    const guildDB = await this.client.database.guilds.verify(guild.id);
-    if(guildDB) await this.client.database.guilds.remove(guild.id);
+    const guildVerify = await this.client.database.guilds.verify(guild.id);
+    if(guildVerify) await this.client.database.guilds.remove(guild.id);
   }
 }
