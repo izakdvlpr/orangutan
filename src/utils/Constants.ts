@@ -1,4 +1,7 @@
 export default {
   FOXY_COLOR: "#7289d9",  
   YOUTUBE_COLOR: "#ff0000",
+  
+  SWITCH_ON_EMOJI: "<:on:709576791920214087>",
+  SWITCH_OFF_EMOJI: "<:off:709576792180261014>",
 }

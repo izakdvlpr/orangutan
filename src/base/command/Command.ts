@@ -53,6 +53,8 @@ export default class Command extends CommandVerify {
     try {
       return await this.verify(context, args);
     } catch (err) {
+      console.error(new Error(err));
+      
       return context.channel.send(context.t("errors:commandError", { user: context.author.username, type: err.message }));
     }
   }          

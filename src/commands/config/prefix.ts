@@ -5,6 +5,7 @@ export default class PrefixCommand extends Command {
     super(name, client);
         
     this.category = "config";     
-    this.subCommandsOnly = true;   
+    this.subCommandsOnly = true;
+    this.permissions = { client: [], user: ["MANAGE_GUILD"] }; 
   }  
 }

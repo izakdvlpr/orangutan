@@ -35,10 +35,10 @@ export default class MainListener extends Listener {
     
     if(databaseVerify) {
       const userDocument: any = await this.client.database.users.get(message.author.id, "blacklisted developer");
-      const guildDocument: any = await this.client.database.guilds.get(message.guild.id, "prefix language");
+      const guildDocument: any = await this.client.database.guilds.get(message.guild.id, "config");
             
-      const prefix = guildDocument.prefix || process.env.DEFAULT_PREFIX;
-      const language = guildDocument.language || process.env.DEFAULT_LANGUAGE;
+      const prefix = guildDocument.config.prefix || process.env.DEFAULT_PREFIX;
+      const language = guildDocument.config.language || process.env.DEFAULT_LANGUAGE;
       
       const blacklisted = userDocument.blacklisted;
       const developer = userDocument.developer;      

@@ -6,6 +6,7 @@ export default class WelcomeCommand extends Command {
     
     this.aliases = ["bv"];
     this.category = "config"; 
-    this.subCommandsOnly = true;   
+    this.subCommandsOnly = true;  
+    this.permissions = { client: [], user: ["MANAGE_CHANNELS"] }; 
   }
 }
