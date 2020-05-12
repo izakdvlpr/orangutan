@@ -19,8 +19,7 @@ export default class YoutubeSet extends Command {
     this.parent = "youtube";
     this.aliases = ["setar"];
     this.category = "config";    
-    this.usage = "<link>";
-    this.description = "Adicione o canal e onde serão enviadas as notificações.";
+    this.usage = "<link>";    
   }     
   
   public async command(ctx: CommandContext, args: string[]): Promise<Message> {            
@@ -76,7 +75,7 @@ export default class YoutubeSet extends Command {
                   } else {
                     await msg.delete();
                   
-                    const channelText: any = ctx.message.guild.channels.cache.find((c) => c.id.includes(r.content.replace(/<|#|>/g, ""))) || ctx.message.guild.channels.cache.find((c) => c.name.toLowerCase().includes(r.content.toLowerCase())) || ctx.message.guild.channels.cache.get(r.content) || false;         
+                    const channelText: any = ctx.message.guild.channels.cache.find((c) => c.id.includes(r.content.replace(/<|#|>/g, ""))) || ctx.message.guild.channels.cache.find((c) => c.name.toLowerCase().includes(r.content.toLowerCase())) || ctx.message.guild.channels.cache.get(r.content) || false;
                     
                     if(channelText) {                                                    
                       rss.parseURL(`https://www.youtube.com/feeds/videos.xml?channel_id=${channelYoutube.channelId}`).then(async (video) => {                                               

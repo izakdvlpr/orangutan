@@ -1,8 +1,8 @@
-import { DiscordClient } from "../";
+import { DiscordClient } from "@base";
 
 import { Guild } from "discord.js";
 
-export default class MainListener {
+export default class GuildLogging {
   public client: DiscordClient;
   public events: string[];
 

@@ -14,7 +14,7 @@ export default class CommandUtils extends CommandManager {
     this.client = client;
   }
       
-  public async getUser(ctx: CommandContext, args, userGuild = false) {
+  public async getUser(ctx, args, userGuild = false) {
     args = (args && Array.isArray(args) ? args.join(" ") : args ? args : false);
     
     let user: any = false
@@ -62,7 +62,12 @@ export default class CommandUtils extends CommandManager {
     }
   }
   
-  public getChannel(): void {}
+  public getChannel(ctx, args) {
+    return ctx.guild.channels.cache.find((c) => c.id.includes(args.join(" ").replace(/<|#|>/g, ""))) ||
+      ctx.message.guild.channels.cache.find((c) => c.name.toLowerCase().includes(args.join(" ").toLowerCase())) ||
+      ctx.message.guild.channels.cache.get(args.join(" ")) ||
+      false;
+  }
   
   public getRole(): void {}
   

@@ -1,4 +1,4 @@
-import MongoDB from "./mongoDB/MongoDB";
+import MongoDB from "./MongoDB";
 import Repository from "./Repository";
 import DBWrapper from "./DBWrapper";
 

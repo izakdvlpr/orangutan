@@ -3,5 +3,6 @@
   "clientMaintenance": "**{{user}}**, desculpe, mas meu sistema está atualmente em manutenção.",
   "userBlacklist": "**{{user}}**, sinto muito que você tenha sido banido de usar meus comandos. Motivo para ban: `{{reason}}`",
   "commandMaintenance": "**{{user}}**, este comando se encontra em manuntenção.",
-  "commandCooldown": "**{{user}}**, espere `{{time}}` para executar este comando novamente.."
+  "commandCooldown": "**{{user}}**, espere `{{time}}` para executar este comando novamente..",
+  "guildMemberAddMessageDefault": "**{userName}**, seja bem vindo ao servidor **{guildName}**. Agora temos `{usersSize}º` usuários."
 }

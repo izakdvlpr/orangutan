@@ -47,19 +47,29 @@ export default new Schema({
         allowed: [],
         locked: []
       },
-      welcome: {
+      welcome: {        
         on: false,
-        channel: null,
+        channel: {
+          on: false,
+          id: null
+        },
+        private: {
+          on: false,
+        },
         message: null,
-        embed: false,
-        private: false,
+        embed: false,    
       },
       leave: {
         on: false,
-        channel: null,
+        channel: {
+          on: false,
+          id: null
+        },
+        private: {
+          on: false,
+        },
         message: null,
-        embed: false,
-        private: false,
+        embed: false, 
       },
       youtube: {
         limit: 0,

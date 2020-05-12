@@ -3,7 +3,7 @@ import { config } from "dotenv";
 
 config();
 
-import DBWrapper from "../DBWrapper";
+import DBWrapper from "./DBWrapper";
 import Repo from "./Repo";
 
 import { ClientUtils, Command, Guild, User } from "./schemas";

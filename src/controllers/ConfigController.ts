@@ -21,6 +21,10 @@ export default class ConfigController {
     return await this._guilds.update(_guild, { $set: { "config.language": text } });
   }
   
+  async welcome(_guild, body) {
+    return await this._guilds.update(_guild, { $set: { "config.welcome": body } });
+  }
+  
   async setYoutubeNotification(_guild, video, youtube, _channel) {
     return await this._guilds.update(_guild, {
       $push: { "config.youtube.data": { title: video.items[0].title, link: video.items[0].link, linkId: video.items[0].id.split("yt:video:").pop(), pubDate: video.items[0].pubDate, author: video.items[0].author, authorId: youtube.channelId, channelSend: _channel }, youtubeVideos: video.items[0].link },

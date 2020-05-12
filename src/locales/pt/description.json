@@ -23,6 +23,9 @@
       "ban": "Seta o usuário que perderá os meus privilégios.",
       "unban": "Perdoa um usuário e o mesmo volta a ter privilégios.",
       "list": "Lista negra de todos os usuários maus."    
+    },
+    "welcome": {
+      "set": "Defina o canal para enviar uma mensagem de boas vindas."
     }
   }   
 }

@@ -1,5 +1,4 @@
-import { DiscordClient, Command, CommandContext } from "../../";
-import { DiscordEmbed } from "@base";
+import { DiscordClient, DiscordEmbed, Command, CommandContext } from "@base";
 
 export default class MaintenanceSet extends Command {    
   constructor(name, client: DiscordClient) {
@@ -10,7 +9,7 @@ export default class MaintenanceSet extends Command {
     this.category = "config";     
   }     
   
-  public async command(ctx: CommandContext, args: string[]) {    
+  public async command(ctx: CommandContext) {    
     const _commands: any = await this.client.database.commands.findAll();
     const list = _commands.filter(m => m.maintenance === true).map(c => `\`${c._id}\` `).join(", ");
       

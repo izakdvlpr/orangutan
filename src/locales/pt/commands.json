@@ -64,6 +64,13 @@
       }      
     }
   },
+  "welcome": {
+    "set": {
+      "noArgs": "**{{user}}**, mencione um canal para poder setar o welcome.",
+      "noChannel": "**{{user}}**, canal não encontrado.",
+      "saved": "**{{user}}**, welcome setado com sucesso no canal: <#{{channel}}>"
+    }
+  },
   "help": {    
     "description": "**Use `{{prefix}}` para cada comando**.\nCustumize meu prefixo, use: `{{prefix}}prefix`",
     "command": {

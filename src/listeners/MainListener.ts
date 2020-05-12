@@ -1,4 +1,4 @@
-import { DiscordClient, CommandContext, Listener, DiscordEmbed } from "../";
+import { DiscordClient, CommandContext, Listener, DiscordEmbed } from "@base";
 
 import { Message } from "discord.js";
 

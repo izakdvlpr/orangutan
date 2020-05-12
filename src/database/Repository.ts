@@ -3,11 +3,11 @@ export default class Repository {
     if(this.constructor === Repository) throw new Error('Abstract class')
   }
     
-  add(entity) { }
-  findOne(id, projection) { }  
-  findAll() { }
-  get(id, projection) { }  
-  remove(id) { }
-  verify(id) { }
-  update(id, entity) {}
+  public add(entity) { }
+  public findOne(id, projection) { }  
+  public findAll() { }
+  public get(id, projection) { }  
+  public remove(id) { }
+  public verify(id) { }
+  public update(id, entity) {}
 }
