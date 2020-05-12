@@ -41,7 +41,6 @@
     "lodash": "^4.17.15",
     "moment": "^2.24.0",
     "mongoose": "^5.9.10",
-    "os": "^0.1.1",
     "puppeteer": "^3.0.2",
     "rss-parser": "^3.7.6",
     "simple-youtube-api": "^5.2.1",

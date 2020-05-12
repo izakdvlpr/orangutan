@@ -26,7 +26,7 @@ Aqui estão algumas das categorias:
 
 Foxy usa vários projetos de código aberto para funcionar corretamente (não irei colocar todos pois são muitas):
 
-* [typescript] - com o typescript podemos adicionar tipagems e alguns outros recursos da linguagem javascript.
+* [typescript] - com o typescript podemos adicionar tipagens e alguns outros recursos da linguagem javascript.
 * [discord.js] - módulo do node.js, que permite interagir com a API Discord com muita facilidade.
 * [node.js] - caplicações de rede rápidas e escaláveis.
 * [mongoose] - ferramenta de modelagem de objeto do MongoDB projetada para funcionar em um ambiente assíncrono.
