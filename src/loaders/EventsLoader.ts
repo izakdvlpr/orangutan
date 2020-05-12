@@ -1,6 +1,7 @@
 import { DiscordClient } from "@base";
 
 import { readdirSync } from "fs";
+import { join } from "path"
 
 export default class EventsLoader {  
   public client: DiscordClient;      
@@ -14,10 +15,10 @@ export default class EventsLoader {
   }
   
   private async inicializeEvents(dirPath = "listeners"): Promise<void> {
-    const files = readdirSync(`${__dirname}/../${dirPath}`);
+    const files = readdirSync(join(__dirname, "..", dirPath));
     
     await Promise.all(files.map(async file => {
-      const required = (await import(`${__dirname}/../${dirPath}/${file}`)).default;
+      const required = (await import(join(__dirname, "..", dirPath, file))).default;
       const evt = new required(this.client);      
       const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
       
@@ -25,8 +26,7 @@ export default class EventsLoader {
         this.client.on(event, (...args) => evt["on" + capitalize(event)](...args))
       });
       
-      this.client.events.push(evt)
-    }));
-    console.log(`[EventsLoader] I successfully loaded ${files.length} files.`);
+      this.client.events.push(evt);      
+    }));        
   }  
 }

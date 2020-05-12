@@ -19,7 +19,7 @@ export default class DatabaseLoader {
     this.client.database = new DBWrapper(options);
     
     return this.client.database.start()
-      .then(() => console.log("[DatabaseConnect] Database connected."))
-      .catch(err => console.error(err));
+      .then(() => this.client.log(`Database connected.`, { tags: ["MongoDB"] }))
+      .catch(err => this.client.logError("MongoDB", err.message));
   }
 }

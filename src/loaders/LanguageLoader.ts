@@ -16,7 +16,7 @@ export default class LanguageLoader {
   
   public load() {    
     this.client.language = this.language;      
-    return this.inicializeLanguage().then(() => console.log('[i18next] initialized!'))
+    return this.inicializeLanguage().then(() => this.client.log(`System Language initialized!`, { tags: ["i18next"] }));
   }
   
   private async inicializeLanguage(dirPath = "locales") {        

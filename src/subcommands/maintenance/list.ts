@@ -12,7 +12,7 @@ export default class MaintenanceSet extends Command {
   
   public async command(ctx: CommandContext, args: string[]) {    
     const _commands: any = await this.client.database.commands.findAll();
-    const list = _commands.filter(m => m.maintenance === true).map(c => `\`${c._id}\` `).join(', ');
+    const list = _commands.filter(m => m.maintenance === true).map(c => `\`${c._id}\` `).join(", ");
       
     if(list)
       return ctx.channel.send(new DiscordEmbed().setTitle(ctx.t("commands:maintenance.list.title")).setDescription([ctx.t("commands:maintenance.list.description"), " ", list].join("\n")))

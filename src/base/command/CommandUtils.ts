@@ -15,7 +15,7 @@ export default class CommandUtils extends CommandManager {
   }
       
   public async getUser(ctx: CommandContext, args, userGuild = false) {
-    args = (args && Array.isArray(args) ? args.join(' ') : args ? args : false);
+    args = (args && Array.isArray(args) ? args.join(" ") : args ? args : false);
     
     let user: any = false
 

@@ -12,7 +12,7 @@ export default class BlacklistList extends Command {
   
   public async command(ctx: CommandContext) {    
     const _users: any = await this.client.database.users.findAll();
-    const list = _users.filter(user => user.blacklisted.blacklister === true).map(user => `\`${this.client.users.cache.get(user._id).tag}\``).join(', ');            
+    const list = _users.filter(user => user.blacklisted.blacklister === true).map(user => `\`${this.client.users.cache.get(user._id).tag}\``).join(", ");            
       
     if(list)
       return ctx.channel.send(new DiscordEmbed().setTitle(ctx.t("commands:blacklist.list.title")).setDescription([ctx.t("commands:blacklist.list.description"), " ", list].join("\n")))

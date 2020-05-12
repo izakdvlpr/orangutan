@@ -2,6 +2,7 @@ import { DiscordClient } from "@base";
 
 import express, { Application } from "express";
 import { readdirSync } from "fs";
+import { join } from "path";
 import cors from "cors";
 
 export default class HTTPServer {
@@ -22,7 +23,7 @@ export default class HTTPServer {
     this.routes("api");        
     
     this.app.listen(3333, () => {
-      console.log("[HTTPServerStart] The server is listening on port 3333.")
+      this.client.log(`Server listening on port 3333`, { tags: ['HTTPServer'] });      
     });
   }
   
@@ -49,10 +50,10 @@ export default class HTTPServer {
   }
   
   private routes(dir: string) {
-    const files = readdirSync(`${__dirname}/${dir}`);
+    const files = readdirSync(join(__dirname, dir));
     
     files.forEach(async (file) => {      
-      const RouteClass = (await import(`${__dirname}/${dir}/${file}`)).default;
+      const RouteClass = (await import(join(__dirname, dir, file))).default;
       const router = new RouteClass(this.client);
       
       router.register(this.app);

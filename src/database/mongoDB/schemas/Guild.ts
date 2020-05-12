@@ -14,11 +14,19 @@ export default new Schema({
       prefix: process.env.DEFAULT_PREFIX,
       language: process.env.DEFAULT_LANGUAGE,
       coins: {
-        local: {
-          on: false,
+        on: false,
+        users: [],
+      },      
+      ranks: {
+        on: false,
+        level: {
           users: [],
         },
-      },      
+        xp: {
+          users: [],
+        }
+      },
+      messageDelete: false,            
       autorole: {
         on: false,
         id: null,
@@ -34,6 +42,10 @@ export default new Schema({
           on: false,
           list: []
         },
+      },
+      channels: {
+        allowed: [],
+        locked: []
       },
       welcome: {
         on: false,

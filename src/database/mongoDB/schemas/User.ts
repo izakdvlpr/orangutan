@@ -19,8 +19,12 @@ export default new Schema({
     type: Number,
     default: 0,
   },
-  globalCoins: {
-    type: Number,
-    default: 0,
+  rank: {
+    type: Object,
+    default: {
+      coins: 0,
+      xp: 0,
+      level: 0,
+    },
   },
 });

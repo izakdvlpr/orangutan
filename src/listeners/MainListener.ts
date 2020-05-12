@@ -18,14 +18,14 @@ export default class MainListener extends Listener {
   public async onReady() {                
     setInterval(() => 
       this.client.user.setPresence({
-        status: 'idle',
+        status: "idle",
         activity: {
-          name:`@Foxy help │ ${Number(this.client.users.cache.size).toLocaleString()} user's! ❤ │ Skr skr skr 777 bro faz sol! │ ${Number(this.client.guilds.cache.size).toLocaleString()} guild's 👌`        
+          name:`@Foxy help │ ${Number(this.client.users.cache.size).toLocaleString()} user"s! ❤ │ Skr skr skr 777 bro faz sol! │ ${Number(this.client.guilds.cache.size).toLocaleString()} guild"s 👌`        
         }
       })            
     , 6000);
     
-    console.log("[ReadyEvent] Bot online :)");        
+    this.client.log("Foxy online!", { tags: ["DiscordConnected"] })    
   }    
   
   public async onMessage(message: Message) {                
@@ -48,7 +48,7 @@ export default class MainListener extends Listener {
       
       if(message.content.match(GET_MENTION(this.client.user.id))) return message.channel.send(`oi **${message.author.username}** seu totoso.`).catch(() => { });    
             
-      if(typeof verifyPrefix === 'string' && (message.content.length > verifyPrefix.length)) {                  
+      if(typeof verifyPrefix === "string" && (message.content.length > verifyPrefix.length)) {                  
         const args = message.content.slice(verifyPrefix.length).trim().split(" ");
         const name = args.shift();
         const command = this.client.commands.find(command => command.name === name || command.aliases.includes(name));
