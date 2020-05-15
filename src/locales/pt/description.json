@@ -25,7 +25,9 @@
       "list": "Lista negra de todos os usuários maus."    
     },
     "welcome": {
-      "set": "Defina o canal para enviar uma mensagem de boas vindas."
+      "set": "Defina o canal para enviar uma mensagem de boas vindas.",
+      "remove": "Reseta o sistema de boas vindas, removendo as configurações salvas.",
+      "message": "Escreva uma mensagem de boas vindas."
     }
   }   
 }

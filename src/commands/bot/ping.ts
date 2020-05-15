@@ -11,6 +11,6 @@ export default class PingCommand extends Command {
   }
 
   public async command(ctx: CommandContext) {      
-    return ctx.channel.send(`📡 **Ping**: **\`${parseInt(this.client.ws.ping)}ms\`**`)
+    return ctx.channel.send(ctx.t("commands:ping", { ms: parseInt(this.client.ws.ping) }))
   }
 }

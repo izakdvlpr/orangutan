@@ -4,8 +4,7 @@
     "module": "commonjs",
     "outDir": "build",
     "baseUrl": "src",    
-    "esModuleInterop": true,
-    "removeComments": true,    
+    "esModuleInterop": true,     
     "paths": {
       "@base": ["base"]
     }

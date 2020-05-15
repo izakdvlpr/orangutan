@@ -1,4 +1,4 @@
-import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
+import { DiscordClient, Command, CommandContext } from "../../";
 
 import { MessageAttachment } from "discord.js";
 
@@ -6,18 +6,18 @@ export default class ScreenShotCommand extends Command {
   constructor(name, client: DiscordClient) {
     super(name, client);
     
-    this.aliases = ["ss"];    
+    this.aliases = ["ss"];
     this.category = "image";
-    this.usage = "<link>";          
+    this.usage = "<link>";
   }  
   
   public async command(ctx: CommandContext, args: string[]) {
-    const query = args.join(" ");    
-    const buffer = await this.getScreenShot(ctx, (query.startsWith("http://") || query.startsWith("https://")) ? query : `http://${query}`);
+    const input = args.join(" ");    
+    const buffer = await this.getScreenShot((input.startsWith("http://") || input.startsWith("https://")) ? input : `http://${input}`);
     const attachment = new MessageAttachment(buffer, "screenshot.png");
     
-    if(!query) return ctx.channel.send(`**${ctx.author.username}**, você precisa inserir um site válido. Para mais informações use: \`${ctx.prefix + "help" + " " + this.name}\``);  
-    if(buffer === "INVALID_URL") return ctx.channel.send(`**${ctx.author.username}**, está URL é inválida.`);        
+    if(!input) return ctx.channel.send(ctx.t("commands:screenshot.noArgs", { user: ctx.author.username }));  
+    if(buffer === "INVALID_URL") return ctx.channel.send(ctx.t("commands:screenshot.invalidUrl", { user: ctx.author.username }));        
     
     return ctx.channel.send(attachment)
   }     

@@ -57,7 +57,7 @@ export default new Schema({
           on: false,
         },
         message: null,
-        embed: false,    
+        embed: false,   
       },
       leave: {
         on: false,

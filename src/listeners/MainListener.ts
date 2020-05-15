@@ -1,8 +1,10 @@
-import { DiscordClient, CommandContext, Listener, DiscordEmbed } from "@base";
+import { DiscordClient, CommandContext, Listener, DiscordEmbed, Constants } from "../";
 
 import { Message } from "discord.js";
 
-const GET_MENTION = (id) => { return new RegExp(`^<@!?${id}>( |)$`) }
+const GET_MENTION = (id) => {
+  return new RegExp(`^<@!?${id}>( |)$`)
+};
 
 export default class MainListener extends Listener {
   public client: DiscordClient;
@@ -16,16 +18,28 @@ export default class MainListener extends Listener {
   }    
   
   public async onReady() {                
-    setInterval(() => 
-      this.client.user.setPresence({
-        status: "idle",
-        activity: {
-          name:`@Foxy help │ ${Number(this.client.users.cache.size).toLocaleString()} users! ❤ │ Skr skr skr 777 bro faz sol! │ ${Number(this.client.guilds.cache.size).toLocaleString()} guilds 👌`        
-        }
-      })            
-    , 6000);
+    const presences: string[] | any = [{        
+      activity: {
+        name: `${this.client.guilds.cache.size} Guilds | @Foxy help`,
+        type: "LISTENING",          
+      }
+    }, {        
+      activity: {
+        name: `${this.client.users.cache.size} Users | @Foxy help`,
+        type: "WATCHING",          
+      }
+    }, {        
+      activity: {
+        name: process.env.SUPPORT_LINK,
+        type: "LISTENING",          
+      }
+    }];
     
-    this.client.log("Foxy online!", { tags: ["DiscordConnected"] })    
+    setInterval(() => {
+      this.client.user.setPresence(presences[Math.floor(Math.random() * presences.length)])            
+    }, 7000);
+    
+    this.client.log("Foxy online!", { tags: ["DiscordConnected"] });            
   }    
   
   public async onMessage(message: Message) {                
@@ -46,14 +60,14 @@ export default class MainListener extends Listener {
       const prefixes = [prefix, `<@${this.client.user.id}>`, `<@!${this.client.user.id}>`];
       const verifyPrefix = prefixes.find(prefix => message.content.startsWith(prefix));
       
-      if(message.content.match(GET_MENTION(this.client.user.id))) return message.channel.send(`oi **${message.author.username}** seu totoso.`).catch(() => { });    
+      if(message.content.match(GET_MENTION(this.client.user.id))) return message.channel.send(this.client.language.t("events:clientMention", { emoji: Constants.FOXY_EMOJI, user: message.author.username, prefix })).catch(() => { });    
             
       if(typeof verifyPrefix === "string" && (message.content.length > verifyPrefix.length)) {                  
         const args = message.content.slice(verifyPrefix.length).trim().split(" ");
         const name = args.shift();
         const command = this.client.commands.find(command => command.name === name || command.aliases.includes(name));
   
-        const { aproved, because, sendEmbed, colorEmbed, cooldownDeleteMessage } = await this.commandVerify({ blacklisted, developer }, message, args, command);
+        const { aproved, because, sendEmbed, colorEmbed, cooldownDeleteMessage } = await this.commandVerify({ blacklisted, developer }, message, command);
         const context = new CommandContext({ client: this.client, prefix, developer, language, message, command, args });
         
         if(command) {

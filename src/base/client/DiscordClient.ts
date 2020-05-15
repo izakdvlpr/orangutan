@@ -28,7 +28,7 @@ export default class DiscordClient extends Client {
     this.inicializeLoaders();
   }  
   
-  public async start(token = process.env.DISCORD_TOKEN) {    
+  public async start(token = process.env.DISCORD_TOKEN) {        
     await super.login(token);      
   }
   
@@ -53,7 +53,7 @@ export default class DiscordClient extends Client {
       await loader.load();
     }));    
     
-    return this.log(`Loading a total of ${files.length} events.`, { tags: ["DiscordLoaders"] });
+    return this.log(`Loading a total of ${files.length} files.`, { tags: ["DiscordLoaders"] });
   }
 }
 

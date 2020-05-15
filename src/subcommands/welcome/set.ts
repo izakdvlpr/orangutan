@@ -19,12 +19,17 @@ export default class WelcomeSet extends Command {
     
     await this.client.controllers.config.welcome(ctx.guild, { 
       on: true,     
-      channel: { on: true, id: channel.id, },
-      private: { on: false, },
+      channel: {
+        on: true,
+        id: channel.id
+      },
+      private: {
+        on: false
+      },
       message: ctx.t("events:guildMemberAddMessageDefault"),
       embed: false 
     });
     
-    return ctx.channel.send(ctx.t("commands:welcome.set.saved", { user: ctx.author.username, channel: channel.id }))    
+    return ctx.channel.send(ctx.t("commands:welcome.set.saved", { user: ctx.author.username, channel: channel.id }));
   }
 }

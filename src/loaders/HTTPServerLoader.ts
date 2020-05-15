@@ -11,8 +11,8 @@ export default class HTTPServerLoader {
     return this.inicializeHTTPServer();    
   }
   
-  private inicializeHTTPServer(HTTPWrapper = HTTPServer): any {
+  private async inicializeHTTPServer(HTTPWrapper = HTTPServer) {
     this.client.httpserver = new HTTPWrapper(this.client);            
-    this.client.httpserver.start();    
+    this.client.httpserver.start();            
   }
 }

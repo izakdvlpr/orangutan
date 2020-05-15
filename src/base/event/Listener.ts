@@ -50,7 +50,7 @@ export default class Listener {
         await this.client.database.commands.add({ _id: command.name });
       }
       
-      this.messagesRandom(message);
+      // this.messagesRandom(message);
       
       return this.client.database.commands.update(command.name, { $inc: { usages: 1 } })
     } catch (err) {
@@ -63,12 +63,12 @@ export default class Listener {
       return message.channel.send(
         new DiscordEmbed()
           .setAuthor(this.client.user.username, this.client.user.displayAvatarURL(), process.env.VOTE_LINK)
-          .setDescription(this.client.language.t("events:messagesRandom.vote", { emoji: Constants.FOXY_EMOJI, user: message.author.username, link: process.env.VOTE_LINK }))
+          .setDescription(this.client.language.t("events:messagesRandom.vote", { user: message.author.username, link: process.env.VOTE_LINK }))
       )
     }
   }
   
-  public async commandVerify({ blacklisted, developer }, message, args, command, verify = false) {
+  public async commandVerify({ blacklisted, developer }, message, command, verify = false) {
     verify = await this.client.database.commands.verify(command.name);
     
     try {

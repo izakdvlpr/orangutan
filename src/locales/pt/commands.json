@@ -1,4 +1,5 @@
 {  
+  "ping": "📡 **Ping**: **`{{ms}}ms`**",
   "configs": {
     "ctx": "Painel de configurações",
     "config": {         
@@ -45,7 +46,7 @@
           "none": "Nenhum"
         },
         "message": {
-          "text": "↳ *Texto*: {{message}}",
+          "text": "↳ *Texto*: {{text}}",
           "none": "Nenhum"
         },
         "embed": "↳ *Embed*? {{embed}}",
@@ -69,7 +70,33 @@
       "noArgs": "**{{user}}**, mencione um canal para poder setar o welcome.",
       "noChannel": "**{{user}}**, canal não encontrado.",
       "saved": "**{{user}}**, welcome setado com sucesso no canal: <#{{channel}}>"
-    }
+    },
+    "message": {
+      "verify": "**{{user}}**, o sistema de boas vindas está desativado neste servidor.\nPara ativar, use: `{{prefix}}{{parent}} set #channel`",
+      "noArgs": {
+        "content": "**{{user}}**, por favor, cite a mensagem de entrada que deseja\nVeja alguns exemplos de mensagens, use: `{{prefix}}{{parent}} examples`",
+        "title": "Use sua creatividade para colocar uma mensagem de boas vindas no serividor ;)",
+        "field": {
+          "title": "Variáveis",
+          "description": "```{userMention} - Menciona o Usuário;\n{guildName} - Mostra o nome do Servidor;\n{usertag} - Mostra a Tag do Usuário;\n{userName} - Nome do Usuário;\n{usersSize} - Quantidade de Membros no Servidor.```",
+          "footer": "Para mais informações use: {{prefix}}help [nome do comando]"
+        }
+      },
+      "noChannel": "**{{user}}**, canal não encontrado.",
+      "saved": "**{{user}}**, mensagem salvada setado com sucesso no canal: <#{{channel}}>"
+    },
+    "remove": {
+      "verify": "**{{user}}**, o sistema de boas vindas está desativado neste servidor.\nPara ativar, use: `{{prefix}}{{parent}} set #channel`",
+      "noArgs": "**{{user}}**, mencione um canal para poder setar o welcome.",
+      "noChannel": "**{{user}}**, canal não encontrado.",
+      "saved": "**{{user}}**, welcome setado com sucesso no canal: <#{{channel}}>"
+    },
+    "test": {},
+    "examples": {}
+  },
+  "screenshot": {
+    "noArgs": "**{{user}}**, você precisa inserir um site válido.",
+    "invalidUrl": "**{{user}}**, está URL é inválida, tente novamente."
   },
   "help": {    
     "description": "**Use `{{prefix}}` para cada comando**.\nCustumize meu prefixo, use: `{{prefix}}prefix`",
@@ -101,7 +128,7 @@
       }          
     },    
     "footer": "Para mais informações use: {{prefix}}help [nome do comando]"
-  },
+  },  
   "prefix": {
     "set": {
       "noArgs": "**{{user}}**, insira meu novo prefixo.",
@@ -109,14 +136,13 @@
       "saved": "**{{user}}**, meu prefixo foi alterado para: `{{input}}`, agora só irei responder por ele."
     },
     "reset": {
-      "saved": "*{{user}}**, meu prefixo foi resetado para padrão."
+      "saved": "**{{user}}**, meu prefixo foi resetado para padrão."
     }
   },
   "blacklist": {
     "ban": {
       "noArgs": "**{{user}}**, diga o usuários que perderá os privilégios.",
-      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",
-      "userNotVerify": "**{{user}}**, este usuário não foi registrado no banco de dados.",
+      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",      
       "userIsDev": "**{{user}}**, este usuário é um desenvolvedor.",
       "bannedBefore": "**{{user}}**, este usuário já foi banido antes.",
       "noReason": "**{{user}}**, insira uma razão para concluir o banimento.",
@@ -129,8 +155,7 @@
     },
     "unban": {
       "noArgs": "**{{user}}**, diga o usuários que terá seus privilégios devolta.",
-      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",
-      "userNotVerify": "**{{user}}**, este usuário não foi registrado no banco de dados.",
+      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",      
       "unbannedUser": "O usuário `{{target}}` voltou a ter todos meus privilégios."
     }
   },
