@@ -14,13 +14,12 @@ export default class CommandUtils extends CommandManager {
     this.client = client;
   }    
   
-  public getChannel(ctx: CommandContext, input: string[]) {
-    const guildChannel = ctx.guild.channels.cache.find(c => c.id.includes(input.join(" ").replace(/<|#|>/g, ""))) || ctx.message.guild.channels.cache.find(c => c.name.toLowerCase().includes(input.join(" ").toLowerCase())) || ctx.message.guild.channels.cache.get(input.join(" ")) || false;
-    
-    return guildChannel;
-  }         
-  
-  public getRole(): void {}
+  public getChannel(ctx: CommandContext, args: string[]) {
+    return ctx.guild.channels.cache.find(c => c.id.includes(args.join(" ").replace(/<|#|>/g, ""))) ||
+      ctx.message.guild.channels.cache.find(c => c.name.toLowerCase().includes(args.join(" ").toLowerCase())) ||
+      ctx.message.guild.channels.cache.get(args.join(" ")) ||
+      false;
+  }             
   
   public async getScreenShot(url: string) {
     const browser = puppeteer.launch({ args: ["--no-sandbox"] });    

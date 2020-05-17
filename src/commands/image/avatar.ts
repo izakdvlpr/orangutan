@@ -12,7 +12,7 @@ export default class AvatarCommand extends Command {
   }
   
   public async command(ctx: CommandContext, args: string[]): Promise<void> {
-    const user: any = await this.getUser(args);
+    const user = this.client.users.cache.find(u => u.id.includes(args[0].replace(/<|#|>/g, ""))) || this.client.users.cache.get(args[0]) || this.client.users.cache.find(u => u.username.toLowerCase().includes(args[0].toLowerCase())) || this.client.users.cache.find(u => u.tag.toLowerCase().includes(args[0].toLowerCase())) || ctx.author;
     const buffer = await CanvasTemplates.avatar(user.displayAvatarURL({ dynamic: true, format: "png" }));    
         
     let avatar: any = {

@@ -53,9 +53,39 @@ export default class Command extends CommandVerify {
     try {
       return await this.verify(context, args);
     } catch (err) {
-      this.client.logError("COMMAND", err)
+      this.client.logError("CommandError", err)
       
       return context.channel.send(context.t("errors:commandError", { user: context.author.username, type: err.message }));
     }
-  }          
+  }
+  
+  asJSON(t, command = this) {    
+    const { name, aliases, category, guildOnly } = command;    
+    
+    const defaultPrefix = process.env.DEFAULT_PREFIX;    
+    
+    const getUsage = (cmd, subcommand = false) => {
+      if(subcommand)
+        return `${defaultPrefix + name} ${cmd.name}`;
+      else 
+        return defaultPrefix + command.name;
+    }
+    
+    const subCommands = command.subCommands.length > 0 ? command.subCommands.map(subcommand => ({
+      name: subcommand.name,
+      description: t(`description:subcommands.${name}.${subcommand.name}`),      
+      usage: getUsage(subcommand, true),
+      aliases: subcommand.aliases && subcommand.aliases.length ? subcommand.aliases : undefined
+    })) : undefined;
+
+    return {
+      name,
+      description: t(`description:commands.${name}`),
+      usage: getUsage(command),
+      category,
+      needGuild: guildOnly,
+      aliases: aliases && aliases.length ? aliases : undefined,
+      subCommands      
+    }
+  }
 }

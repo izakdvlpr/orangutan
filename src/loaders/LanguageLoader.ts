@@ -22,6 +22,7 @@ export default class LanguageLoader {
   private async inicializeLanguage(dirPath = "locales") {        
     i18next.use(backend);
     i18next.init({
+      lng: "pt",
       ns: [
         "commands",
         "events",
