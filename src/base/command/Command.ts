@@ -60,7 +60,7 @@ export default class Command extends CommandVerify {
   }
   
   asJSON(t, command = this) {    
-    const { name, aliases, category, guildOnly } = command;    
+    const { name, aliases, category, guildOnly } = command;        
     
     const defaultPrefix = process.env.DEFAULT_PREFIX;    
     

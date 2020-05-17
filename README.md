@@ -9,15 +9,12 @@
 
 Foxy é um bot feito para Discord Inc. Sua função é gerenciar e proteger seu servidor com configurações de ponta, deixando seu cantinho mais alegre de pessoas espaçosas. O mesmo conta um poderoso e incrível paínel de controle que é facil e simples de ser usado.
 
-Existem diversas categorias cheias de incríveis comandos que vão alegrar seu servidor de uma forma incrível. Também possui um sistema de música, para se descontrarir no chat com a galera enquanto você toma um  café delicioso.
-
-Aqui estão algumas das categorias:
+Existem diversas categorias cheias de incríveis comandos que vão alegrar seu servidor de uma forma incrível. Aqui estão algumas das categorias que você irá encontrar no Foxy:
 
 - Configurações
 - Úteis
 - Informação
 - Economia
-- Música
 - Diversão
 - Níveis
 - RPG

@@ -44,8 +44,8 @@ export default class HelpCommand extends Command {
   }
   
   private async commandHelp(ctx, command, args) {
-    const { usages }: any = await this.client.database.commands.get(command.name, "usages");
     const { name, aliases, category, subCommandsOnly, guildOnly } = command;
+    const { usages }: any = await this.client.database.commands.get(name, "usages");
     
     const subcommands = this.client.commands.get(command.name).subCommands;
     
