@@ -2,6 +2,28 @@
   "ping": "📡 **Ping**: **`{{ms}}ms`**",
   "configs": {
     "ctx": "Painel de configurações",
+    "description": "Este é o painel de configurações. Aqui estarão o status de cada módulo do servidor.\nPara começar seleciona um módulo clicando no seu respectivo emoji.",
+    "menu": {
+      "autorole": "[{{emoji}}] ➜ **Cargo Automático**",
+      "counter": "[{{emoji}}] ➜ **Contador de Membros**",
+      "welcome": "[{{emoji}}] ➜ **Sistema de Entrada**",
+      "leave": "[{{emoji}}] ➜ **Sistema de Saída**",
+      "prefix": "[{{emoji}}] ➜ **Prefixo**",
+      "language": "[{{emoji}}] ➜ **Idioma**"
+    },
+    "module": {
+      "yes": "Sim",
+      "not": "Não",
+      "autorole": {
+        "ctx": "Cargo Automático",
+        "on": "**Estado**: {{on}}",
+        "role": {
+          "id": "**Cargo**: {{id}}",
+          "none": "Nenhum"
+        },
+        "howtouse": "Para configurar use: {{prefix}}autorole"
+      }
+    },
     "config": {         
       "yes": "Sim",
       "not": "Não",
@@ -77,19 +99,27 @@
         "content": "**{{user}}**, por favor, cite a mensagem de entrada que deseja\nVeja alguns exemplos de mensagens, use: `{{prefix}}{{parent}} examples`",
         "title": "Use sua creatividade para colocar uma mensagem de boas vindas no serividor ;)",
         "field": {
-          "title": "Variáveis",
-          "description": "```{userMention} - Menciona o Usuário;\n{guildName} - Mostra o nome do Servidor;\n{usertag} - Mostra a Tag do Usuário;\n{userName} - Nome do Usuário;\n{usersSize} - Quantidade de Membros no Servidor.```",
-          "footer": "Para mais informações use: {{prefix}}help [nome do comando]"
+          "howtouse": {
+            "title": "Modo de usar",
+            "description": "`{{prefix}}{{parent}} {{name}} <mensagem>`"
+          },
+          "variables": {
+            "title": "Variáveis",
+            "description": "```{userMention} - Menciona o Usuário;\n{guildName} - Mostra o nome do Servidor;\n{userTag} - Mostra a Tag do Usuário;\n{userName} - Nome do Usuário;\n{usersSize} - Quantidade de Membros no Servidor.```"
+          },
+          "example": {
+            "title": "Exemplo:",
+            "description": "`{{prefix}}{{parent}} {{name}} 👍 **{userMention}**, seja bem vindo ao servidor **{guildName}**.\n🪐 Agora temos **{usersSize}º** usuários.`"
+          },
+          "footer": "Para mais informações use: {{prefix}}help welcome message"
         }
       },
       "noChannel": "**{{user}}**, canal não encontrado.",
       "saved": "**{{user}}**, mensagem salvada setado com sucesso no canal: <#{{channel}}>"
     },
-    "remove": {
-      "verify": "**{{user}}**, o sistema de boas vindas está desativado neste servidor.\nPara ativar, use: `{{prefix}}{{parent}} set #channel`",
-      "noArgs": "**{{user}}**, mencione um canal para poder setar o welcome.",
-      "noChannel": "**{{user}}**, canal não encontrado.",
-      "saved": "**{{user}}**, welcome setado com sucesso no canal: <#{{channel}}>"
+    "reset": {
+      "verify": "**{{user}}**, o sistema de boas vindas está desativado neste servidor.\nPara ativar, use: `{{prefix}}{{parent}} set #channel`",      
+      "saved": "**{{user}}**, o sistem de boas vindas foi removido do servidor."
     },
     "test": {},
     "examples": {}

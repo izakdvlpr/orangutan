@@ -29,32 +29,32 @@ Foxy usa vários projetos de código aberto para funcionar corretamente (não ir
 * [mongoose] - ferramenta de modelagem de objeto do MongoDB projetada para funcionar em um ambiente assíncrono.
 * [Express] - estrutura rápida do aplicativo de rede node.js.
 
-E, claro, o próprio Foxy é de código aberto com um [repositório público](https://github.com/FoxyTheBot/FoxyBot) no GitHub.
+E, claro, o próprio Foxy é de código aberto com um [repositório público](https://github.com/FoxyTheBot/foxy) no GitHub.
 
 ## 👍 Contribuição
 
 Para contribuir com o Foxy primeiramente você precisará clonar este repositório para seu Github! Para fazer isso você precisa executar o seguinte comando no seu terminal:
 
 ```
-$ git clone https://github.com/<SeuGithub>/FoxyBot
+$ git clone https://github.com/<SeuGithub>/foxy
 ```
 Após alterações feitas no código fonte:
 ```
 $ git push
 ```
-E [abra um pull request](https://github.com/FoxyTheBot/FoxyBot/compare).
+E [abra um pull request](https://github.com/FoxyTheBot/foxy/compare).
 
 ## ❓ Ideias
 
-Você pode dar ideias para o Foxy de novos comandos, sistemas, etc [abrindo uma issue](https://github.com/FoxyTheBot/FoxyBot/issues) ou no [servidor principal dele](https://discord.gg/Z2sg7r6).
+Você pode dar ideias para o Foxy de novos comandos, sistemas, etc [abrindo uma issue](https://github.com/FoxyTheBot/foxy/issues) ou no [servidor principal dele](https://discord.gg/Z2sg7r6).
 
 ## 🆘 Bugs
 
-Ajudaria muito se você encontrasse bugs e falhas no sistema do Foxy, não abusar deles e reportar [abrindo uma issue](https://github.com/FoxyTheBot/FoxyBot/issues) ou reportando no [servidor principal do Foxy](https://discord.gg/Z2sg7r6). Os caçadores de bugs receberão recompensas e também um lindo emblema no perfil seu perfil ^^.
+Ajudaria muito se você encontrasse bugs e falhas no sistema do Foxy, não abusar deles e reportar [abrindo uma issue](https://github.com/FoxyTheBot/foxy/issues) ou reportando no [servidor principal do Foxy](https://discord.gg/Z2sg7r6). Os caçadores de bugs receberão recompensas e também um lindo emblema no perfil seu perfil ^^.
 
 ## 📝 License
 Copyright © 2020 [Zev](https://github.com/zevdvlpr).
-Este projeto é licenciado pelo [MIT](https://github.com/FoxyTheBot/FoxyBot/blob/master/LICENSE).
+Este projeto é licenciado pelo [MIT](https://github.com/FoxyTheBot/foxy/blob/master/LICENSE).
 
 ---
 
@@ -66,11 +66,11 @@ Este projeto é licenciado pelo [MIT](https://github.com/FoxyTheBot/FoxyBot/blob
 [discord-badge]: https://img.shields.io/discord/607379309249953793?color=7289d9&label=chat%20on%20discord&style=for-the-badge
 [discord-invite]: https://discord.gg/Z2sg7r6
 
-[codeclimate-badge]: https://img.shields.io/codeclimate/maintainability/FoxyTheBot/FoxyBot?style=for-the-badge
-[codeclimate-url]: https://codeclimate.com/github/FoxyTheBot/FoxyBot/maintainability
+[codeclimate-badge]: https://img.shields.io/codeclimate/maintainability/FoxyTheBot/foxy?style=for-the-badge
+[codeclimate-url]: https://codeclimate.com/github/FoxyTheBot/foxy/maintainability
 
-[license-badge]: https://img.shields.io/github/license/FoxyTheBot/FoxyBot?color=red&style=for-the-badge
-[license-url]: https://github.com/FoxyTheBot/FoxyBot/tree/master/LICENSE
+[license-badge]: https://img.shields.io/github/license/FoxyTheBot/foxy?color=red&style=for-the-badge
+[license-url]: https://github.com/FoxyTheBot/foxy/tree/master/LICENSE
 
 [twitter-badge]: https://img.shields.io/twitter/follow/FoxyTheBot?color=00f7ff&label=Follow%20%40FoxyTheBot%20in%20Twitter&style=for-the-badge
 [twitter-url]: https://twitter.com/FoxyTheBot

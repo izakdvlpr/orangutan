@@ -7,7 +7,7 @@ export default class WelcomeSet extends Command {
     this.parent = "welcome";
     this.aliases = ["setar"];
     this.category = "config";    
-    this.usage = "[name|ID|mention]"    
+    this.usage = "[name|ID|mention]";
   }     
   
   public async command(ctx: CommandContext, args: string[]) {    

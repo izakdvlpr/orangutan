@@ -51,11 +51,11 @@ export default class YoutubeSet extends Command {
           await msg.delete();          
           return ctx.channel.send(new DiscordEmbed().setDescription(`Cancelando...`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp()).then((last) => last.delete({ timeout: 3000 }));
         } else {
-          await msg.delete();                                        
+          await msg.delete();
         
           const num = parseInt(r.content) - 1;
           const snippets = result.map(r => r.raw.snippet);
-          const channelYoutube = snippets[num];                  
+          const channelYoutube = snippets[num];
           
           if(num > 10) {                      
             return ctx.channel.send(new DiscordEmbed().setDescription(`**${ctx.author.username}**, desculpe mais este número é muito grande tente um número de \`1\` a \`10\`.`).setFooter(ctx.author.tag, ctx.author.displayAvatarURL()).setTimestamp());
