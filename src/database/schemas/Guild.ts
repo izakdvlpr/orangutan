@@ -33,7 +33,7 @@ export default new Schema({
       },
       counter: {
         on: false,
-        channel: null,
+        id: null,
       },
       filter: {
         links: false,

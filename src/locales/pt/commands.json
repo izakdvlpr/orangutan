@@ -2,7 +2,7 @@
   "ping": "📡 **Ping**: **`{{ms}}ms`**",
   "configs": {
     "ctx": "Painel de configurações",
-    "description": "Este é o painel de configurações. Aqui estarão o status de cada módulo do servidor.\nPara começar seleciona um módulo clicando no seu respectivo emoji.",
+    "description": "Este é o painel de configurações. Aqui estarão o status de cada módulo do servidor.\nPara começar selecione um módulo clicando no seu respectivo emoji.",
     "menu": {
       "autorole": "[{{emoji}}] ➜ **Cargo Automático**",
       "counter": "[{{emoji}}] ➜ **Contador de Membros**",
@@ -22,6 +22,59 @@
           "none": "Nenhum"
         },
         "howtouse": "Para configurar use: {{prefix}}autorole"
+      },
+      "counter": {
+        "ctx": "Contador de Membros",
+        "on": "**Estado**: {{on}}",
+        "channel": {
+          "id": "**Canal**: {{id}}",
+          "none": "Nenhum"
+        },
+        "howtouse": "Para configurar use: {{prefix}}counter"
+      },
+      "welcome": {
+        "ctx": "Sistema de Entrada",
+        "on": "**Estado**: {{on}}",
+        "channel": {
+          "id": "**Canal**: {{id}}",
+          "none": "Nenhum"
+        },
+        "message": {
+          "text": "**Texto**: {{text}}",
+          "none": "Nenhum"
+        },
+        "embed": "**Embed**? {{embed}}",
+        "private": "**Enviar no privado**? {{private}}",
+        "howtouse": "Para configurar use: {{prefix}}welcome"
+      },
+      "leave": {
+        "ctx": "Sistema de Saída",
+        "on": "**Estado**: {{on}}",
+        "channel": {
+          "id": "**Canal**: {{id}}",
+          "none": "Nenhum"
+        },
+        "message": {
+          "text": "**Texto**: {{text}}",
+          "none": "Nenhum"
+        },
+        "embed": "**Embed**? {{embed}}",
+        "private": "**Enviar no privado**? {{private}}",
+        "howtouse": "Para configurar use: {{prefix}}leave"
+      },
+      "prefix": {
+        "ctx": "Prefixo",
+        "pfx": "**Prefixo neste servidor**: `{{prefix}}`",
+        "howtouse": "Para configurar use: {{prefix}}prefix"
+      },
+      "language": {
+        "ctx": "Idioma",
+        "lng": "**Idioma neste servidor**: `{{language}}`",
+        "languages": {
+          "pt": "Português",
+          "en": "Inglês"
+        },
+        "howtouse": "Para configurar use: {{prefix}}language"
       }
     },
     "config": {         
