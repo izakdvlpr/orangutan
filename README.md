@@ -2,7 +2,7 @@
   <img  src="https://cdn.discordapp.com/attachments/692797365358166088/705164173943767070/banner.jpg">  
     
   [![discord][discord-badge]][discord-invite]
-  [![codeclimate][codeclimate-badge]][codeclimate-url]
+  <!-- [![codeclimate][codeclimate-badge]][codeclimate-url] -->
   [![license][license-badge]][license-url]
   [![twitter][twitter-badge]][twitter-url]
 </div>
@@ -66,8 +66,8 @@ Este projeto é licenciado pelo [MIT](https://github.com/FoxyTheBot/foxy/blob/ma
 [discord-badge]: https://img.shields.io/discord/607379309249953793?color=7289d9&label=chat%20on%20discord&style=for-the-badge
 [discord-invite]: https://discord.gg/Z2sg7r6
 
-[codeclimate-badge]: https://img.shields.io/codeclimate/maintainability/FoxyTheBot/foxy?style=for-the-badge
-[codeclimate-url]: https://codeclimate.com/github/FoxyTheBot/foxy/maintainability
+<!-- [codeclimate-badge]: https://img.shields.io/codeclimate/maintainability/FoxyTheBot/foxy?style=for-the-badge
+[codeclimate-url]: https://codeclimate.com/github/FoxyTheBot/foxy/maintainability -->
 
 [license-badge]: https://img.shields.io/github/license/FoxyTheBot/foxy?color=red&style=for-the-badge
 [license-url]: https://github.com/FoxyTheBot/foxy/tree/master/LICENSE
