@@ -1,5 +1,7 @@
 import { DiscordClient, Command, CommandContext, DiscordEmbed } from "../../";
 
+import { Message } from "discord.js";
+
 export default class YoutubeList extends Command {
   constructor(name, client: DiscordClient) {
     super(name, client);
@@ -10,7 +12,7 @@ export default class YoutubeList extends Command {
     this.description = "Veja a lista dos canais que enviam notificações de vídeos novos.";
   }
   
-  public async command(ctx: CommandContext) {
+  public async command(ctx: CommandContext): Promise<Message> {
     let index = 0;    
     
     const { youtubeData }: any = await this.client.database.guilds.get(ctx.guild.id, "youtubeData");      

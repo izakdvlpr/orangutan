@@ -58,7 +58,7 @@ export default class Listener {
     }
   }
   
-  public messagesRandom(message) {
+  public messagesRandom(message): any {
     if(random.int(1, 9) === 1) {
       return message.channel.send(
         new DiscordEmbed()

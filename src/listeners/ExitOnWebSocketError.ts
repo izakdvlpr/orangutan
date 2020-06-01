@@ -9,7 +9,7 @@ export default class ExitOnWebSocketError {
     this.events = ["error"];
   }        
   
-  public async onError(error) {
+  public async onError(error): Promise<void> {
     console.log(error);    
     process.exit(1);
   }

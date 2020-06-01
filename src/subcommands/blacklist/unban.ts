@@ -1,4 +1,6 @@
-import { DiscordClient, Command, CommandContext } from "../..";
+import { DiscordClient, Command, CommandContext } from "../../";
+
+import { Message } from "discord.js";
 
 export default class BlacklistUnBan extends Command {    
   constructor(name, client: DiscordClient) {
@@ -10,7 +12,7 @@ export default class BlacklistUnBan extends Command {
     this.category = "config";         
   }     
   
-  public async command(ctx: CommandContext, args: string[]) {    
+  public async command(ctx: CommandContext, args: string[]): Promise<Message> {    
     const input = args.join(" ");    
     const user = this.client.users.cache.find(u => u.id.includes(args[0].replace(/<|#|>/g, ""))) || this.client.users.cache.get(args[0]) || this.client.users.cache.find(u => u.username.toLowerCase().includes(args[0].toLowerCase())) || this.client.users.cache.find(u => u.tag.toLowerCase().includes(args[0].toLowerCase())) || false;
     

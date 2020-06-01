@@ -7,11 +7,11 @@ export default class HTTPServerLoader {
     this.client = client;    
   }
   
-  public load() {    
+  public load(): Promise<void> {    
     return this.inicializeHTTPServer();    
   }
   
-  private async inicializeHTTPServer(HTTPWrapper = HTTPServer) {
+  private async inicializeHTTPServer(HTTPWrapper = HTTPServer): Promise<void> {
     this.client.httpserver = new HTTPWrapper(this.client);            
     this.client.httpserver.start();            
   }

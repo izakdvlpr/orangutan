@@ -1,6 +1,6 @@
 import { DiscordClient, Command, CommandContext } from "../../";
 
-import { MessageAttachment } from "discord.js";
+import { MessageAttachment, Message } from "discord.js";
 
 export default class ScreenShotCommand extends Command {
   constructor(name, client: DiscordClient) {
@@ -11,7 +11,7 @@ export default class ScreenShotCommand extends Command {
     this.usage = "<link>";
   }  
   
-  public async command(ctx: CommandContext, args: string[]) {
+  public async command(ctx: CommandContext, args: string[]): Promise<Message> {
     const input = args.join(" ");    
     const buffer = await this.getScreenShot((input.startsWith("http://") || input.startsWith("https://")) ? input : `http://${input}`);
     const attachment = new MessageAttachment(buffer, "screenshot.png");

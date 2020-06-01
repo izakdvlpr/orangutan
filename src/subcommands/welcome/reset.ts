@@ -1,5 +1,7 @@
 import { DiscordClient, Command, CommandContext } from "../..";
 
+import { Message } from "discord.js";
+
 export default class WelcomeReset extends Command {    
   constructor(name, client: DiscordClient) {
     super(name, client);
@@ -9,7 +11,7 @@ export default class WelcomeReset extends Command {
     this.category = "config";
   }     
   
-  public async command(ctx: CommandContext) {         
+  public async command(ctx: CommandContext): Promise<Message> {         
     const { config: { welcome } }: any = await this.client.database.guilds.get(ctx.guild.id, "config");
     
     if(!welcome.on) return ctx.channel.send(ctx.t("commands:welcome.reset.verify", { user: ctx.author.username, prefix: ctx.prefix, parent: this.parent }));    

@@ -1,5 +1,7 @@
 import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
 
+import { Message } from "discord.js";
+
 export default class WelcomeMessage extends Command {    
   constructor(name, client: DiscordClient) {
     super(name, client);
@@ -9,7 +11,7 @@ export default class WelcomeMessage extends Command {
     this.category = "config";
   }     
   
-  public async command(ctx: CommandContext, args: string[]) {    
+  public async command(ctx: CommandContext, args: string[]): Promise<Message> {    
     const input = args.join(" ");  
     const channel = await this.getChannel(ctx, args);
     const { config: { welcome } }: any = await this.client.database.guilds.get(ctx.guild.id, "config");    

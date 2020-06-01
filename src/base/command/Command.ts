@@ -49,7 +49,7 @@ export default class Command extends CommandVerify {
     }, this.cooldownTime);
   }
 
-  public async process(context: CommandContext, args: string[]) {                   
+  public async process(context: CommandContext, args: string[]): Promise<any> {                   
     try {
       return await this.verify(context, args);
     } catch (err) {
@@ -59,7 +59,7 @@ export default class Command extends CommandVerify {
     }
   }
   
-  asJSON(t, command = this) {    
+  public asJSON(t, command = this) {    
     const { name, aliases, category, guildOnly } = command;        
     
     const defaultPrefix = process.env.DEFAULT_PREFIX;    

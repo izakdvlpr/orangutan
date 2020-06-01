@@ -12,13 +12,13 @@ export default class ControllerLoader {
     this.controllers = {}
   }
   
-  public load() {
+  public load(): void {
     this.client.controllers = this.controllers
     
     return this.inicializeControllers();
   }
   
-  private inicializeControllers(dirPath = "controllers") {
+  private inicializeControllers(dirPath = "controllers"): void {
     readdir((join(__dirname, "..", dirPath)), async (err, files) => {
       await Promise.all(files.map(async file => {
         const required = (await import(join(__dirname, "..", dirPath, file))).default;

@@ -1,5 +1,7 @@
 import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
 
+import { Message } from "discord.js";
+
 export default class YoutubeRemove extends Command {
   constructor(name, client: DiscordClient) {
     super(name, client);
@@ -10,7 +12,7 @@ export default class YoutubeRemove extends Command {
     this.description = "Remova um canal da lista.";    
   }
   
-  public async command(ctx: CommandContext, args: string[]) {
+  public async command(ctx: CommandContext, args: string[]): Promise<Message> {
     const query = args[0];
     const { youtubeData }: any = await this.client.database.guilds.get(ctx.guild.id, "youtubeData");    
 

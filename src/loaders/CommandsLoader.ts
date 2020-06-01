@@ -10,12 +10,12 @@ export default class CommandsLoader {
     this.client = client;
   }
   
-  public load() {
+  public load(): void {
     this.inicializeCommands();    
     this.inicializeSubCommands();
   }
   
-  private inicializeCommands(path = "commands") {
+  private inicializeCommands(path = "commands"): void {
     readdir((join(__dirname, "..", path)), async (err, folders) => {      
       await Promise.all(folders.map(folder => {                             
         readdir((join(__dirname, "..", path, folder)), async (err, files) => {
@@ -33,7 +33,7 @@ export default class CommandsLoader {
     });       
   }
   
-  private inicializeSubCommands(path = "subcommands") {
+  private inicializeSubCommands(path = "subcommands"): void {
     readdir((join(__dirname, "..", path)), async (err, folders) => {      
       await Promise.all(folders.map(folder => {                
         readdir((join(__dirname, "..", path, folder)), async (err, files) => {

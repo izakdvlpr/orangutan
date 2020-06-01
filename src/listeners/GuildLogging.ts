@@ -11,7 +11,7 @@ export default class GuildLogging {
     this.events = ["guildCreate", "guildDelete"];
   }        
   
-  public async onGuildCreate(guild) {                
+  public async onGuildCreate(guild): Promise<void> {                
     const guildVerify = await this.client.database.guilds.verify(guild.id);
     if(!guildVerify) await this.client.database.guilds.add({ _id: guild.id, prefix: process.env.DEFAULT_PREFIX });        
 
@@ -21,7 +21,7 @@ export default class GuildLogging {
     if(embedChannel) embedChannel.send(new DiscordEmbed().setAuthor(this.client.language.t("events:guildCreate.ctx"), this.client.user.displayAvatarURL()).setDescription(this.client.language.t("events:guildCreate.description", { prefix: guildDB.config.prefix, link: process.env.SUPPORT_LINK })));
   }
   
-  public async onGuildDelete(guild: Guild) {                
+  public async onGuildDelete(guild: Guild): Promise<void> {                
     const guildVerify = await this.client.database.guilds.verify(guild.id);
     if(guildVerify) await this.client.database.guilds.remove(guild.id);
   }

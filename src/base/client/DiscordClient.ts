@@ -28,7 +28,7 @@ export default class DiscordClient extends Client {
     this.inicializeLoaders();
   }  
   
-  public async start(token = process.env.DISCORD_TOKEN) {        
+  public async start(token = process.env.DISCORD_TOKEN): Promise<void> {        
     await super.login(token);      
   }
   
@@ -38,13 +38,13 @@ export default class DiscordClient extends Client {
     console.log(...tags.map(t => `${chalk.green(timestamp)} ${chalk.blue(`[${t}]`)}`), colorFunction(message))
   }
   
-  public logError(...args) {    
+  public logError(...args): void {    
     const timestamp = `<${moment().format("YYYY-MM-DD HH:mm:ss")}>`;
     const tags = args.length > 1 ? args.slice(0, -1).map(t => `[${t}]`) : [];
     console.error(chalk.red("[ErrorLog]"), ...tags.map(t => `${chalk.green(timestamp)} ${chalk.blue(`[${t}]`)}`), args[args.length - 1]);
   }
   
-  private inicializeLoaders(dirPath = "loaders") {
+  private inicializeLoaders(dirPath = "loaders"): void {
     const files = readdirSync(join(__dirname, "..", "..", dirPath));
     Promise.all(files.map(async file => {
       const required = (await import(join(__dirname, "..", "..", dirPath, file))).default;

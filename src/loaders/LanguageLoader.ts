@@ -14,12 +14,12 @@ export default class LanguageLoader {
     this.language = i18next;
   }
   
-  public load() {    
+  public load(): Promise<void> {    
     this.client.language = this.language;      
     return this.inicializeLanguage().then(() => this.client.log(`System Language initialized!`, { tags: ["i18next"] }));
   }
   
-  private async inicializeLanguage(dirPath = "locales") {        
+  private async inicializeLanguage(dirPath = "locales"): Promise<void> {        
     i18next.use(backend);
     i18next.init({
       lng: "pt",

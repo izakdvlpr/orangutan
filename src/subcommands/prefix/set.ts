@@ -1,4 +1,6 @@
-import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
+import { DiscordClient, Command, CommandContext } from "../../";
+
+import { Message } from "discord.js";
 
 export default class PrefixSet extends Command {    
   constructor(name, client: DiscordClient) {
@@ -10,7 +12,7 @@ export default class PrefixSet extends Command {
     this.category = "config";    
   }     
   
-  public async command(ctx: CommandContext, args: string[]) {    
+  public async command(ctx: CommandContext, args: string[]): Promise<Message> {    
     const input = args.join(" ");
     
     if(!input) return ctx.channel.send(ctx.t("commands:prefix.set.noArgs", { user: ctx.author.username }));

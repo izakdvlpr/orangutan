@@ -7,7 +7,7 @@ export default class CommandVerify extends CommandUtils {
     super(client);
   }
   
-  public async verify(context: CommandContext, args: string[]) {
+  public async verify(context: CommandContext, args: string[]): Promise<any> {
     const ClientNeedPerm = ({ need: false, perms: [] });
     const UserNeedPerm = ({ need: false, perms: [] });
     
@@ -38,7 +38,7 @@ export default class CommandVerify extends CommandUtils {
     }
   }
   
-  private embedHelpSubCommand(context: CommandContext): any {          
+  private embedHelpSubCommand(context: CommandContext): DiscordEmbed {          
     const getUsage = (sub) => {
       if (sub.usage) {
         return `${context.prefix}${context.command.name} ${sub.name} ${sub.usage}`;
@@ -57,7 +57,7 @@ export default class CommandVerify extends CommandUtils {
       .setTimestamp();
   }
   
-  private clientPermission(perms, context, ClientNeedPerm, ERR_USAGE = "") {
+  private clientPermission(perms, context, ClientNeedPerm, ERR_USAGE = ""): any {
     for (const perm of perms) {
       if(!(context.channel.permissionsFor(this.client.user).has(perm))) {        
         ClientNeedPerm.perms.push(perm)
@@ -79,7 +79,7 @@ export default class CommandVerify extends CommandUtils {
     }
   }
   
-  private memberPermission(perms, context, UserNeedPerm, ERR_USAGE = "") {
+  private memberPermission(perms, context, UserNeedPerm, ERR_USAGE = ""): any {
     for (const perm of perms) {
       if(!(context.channel.permissionsFor(context.author).has(perm))) {
         UserNeedPerm.perms.push(perm);

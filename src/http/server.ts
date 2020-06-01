@@ -14,7 +14,7 @@ export default class HTTPServer {
     this.app = express();    
   }
   
-  public start(): any {
+  public start(): void {
     this.inicializeHTTPServer();
   }
   
@@ -27,14 +27,14 @@ export default class HTTPServer {
     });
   }
   
-  private middlewares() {  
+  private middlewares(): void {  
     this.app.use(cors());
     
     this.app.use(express.json());
     this.app.use(express.urlencoded({ extended: true })); 
   }
   
-  private whitelistRequests() {
+  private whitelistRequests(): void {
     const whitelist = process.env.WHITELIST_REQUESTS.split(", ");
     const corsOptions = {
       origin: function (origin, callback) {
@@ -49,7 +49,7 @@ export default class HTTPServer {
     this.app.use(cors(corsOptions));
   }
   
-  private routes(dir: string) {
+  private routes(dir: string): void {
     const files = readdirSync(join(__dirname, dir));
     
     files.forEach(async (file) => {      

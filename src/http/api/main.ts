@@ -12,7 +12,7 @@ export default class Main {
   
   public register(app: Application): void {
     app.get("/", (req: Request, res: Response , next: NextFunction) => {
-      res.json({ message: "http server is functioning right." })
+      res.send();
     });
   }
 }

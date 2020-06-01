@@ -1,7 +1,7 @@
 import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
 
-import YouTube from "simple-youtube-api";
 import { Message } from "discord.js";
+import YouTube from "simple-youtube-api";
 import RSS from "rss-parser";
 
 const rss = new RSS();

@@ -9,7 +9,7 @@ export default class HelpCommand extends Command {
     this.usage = "[commandName]";
   }
   
-  public async command(ctx: CommandContext, args: string[]) { 
+  public async command(ctx: CommandContext, args: string[]): Promise<any> { 
     const embed = new DiscordEmbed();
     const command = args[0] ? this.client.commands.filter(cmd => cmd.category !== "Developer").find(cmd => cmd.name.toLowerCase() === args[0].toLowerCase() || cmd.aliases && cmd.aliases.includes(args[0].toLowerCase())) : false;
       

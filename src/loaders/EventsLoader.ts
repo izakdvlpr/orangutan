@@ -10,7 +10,7 @@ export default class EventsLoader {
     this.client = client;      
   }
   
-  public load() {    
+  public load(): void {    
     this.inicializeEvents();
   }
   

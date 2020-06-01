@@ -1,5 +1,5 @@
 export default class DiscordUtils {
-  static cleanContent(str: string, ctx) {
+  static cleanContent(str: string, ctx): string {
     return str
       .replace(/@(everyone|here)/g, "\u200b$1")
       .replace(/<@!?[0-9]+>/g, input => {

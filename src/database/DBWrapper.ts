@@ -7,5 +7,5 @@ export default class Wrapper {
     this.options = options;
   }
   
-  public async start() {}
+  public async start(): Promise<void> {}
 }

@@ -17,7 +17,7 @@ export default class MainListener extends Listener {
     this.events = ["message", "ready"];
   }    
   
-  public async onReady() {                
+  public async onReady(): Promise<void> {                
     const presences: string[] | any = [{        
       activity: {
         name: `${this.client.guilds.cache.size} Guilds | @Foxy help`,
@@ -42,7 +42,7 @@ export default class MainListener extends Listener {
     this.client.log("Foxy online!", { tags: ["DiscordConnected"] });            
   }    
   
-  public async onMessage(message: Message) {                
+  public async onMessage(message: Message): Promise<void | Message> {                
     if(!(this.client.database.guilds || this.client.database.users) || message.author.bot) return;    
     
     const databaseVerify = await this.databaseView(message);

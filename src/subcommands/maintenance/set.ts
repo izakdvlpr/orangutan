@@ -1,5 +1,7 @@
 import { DiscordClient, Command, CommandContext } from "../../";
 
+import { Message } from "discord.js";
+
 export default class MaintenanceList extends Command {    
   constructor(name, client: DiscordClient) {
     super(name, client);
@@ -10,7 +12,7 @@ export default class MaintenanceList extends Command {
     this.category = "config";    
   }     
   
-  public async command(ctx: CommandContext, args: string[]) {    
+  public async command(ctx: CommandContext, args: string[]): Promise<Message> {    
     const input = args.join(" ");
     const command: any = args[0] ? this.client.commands.find(cmd => cmd.name.toLowerCase() === input.toLowerCase() || cmd.aliases && cmd.aliases.includes(input.toLowerCase())) : false;
     const commandVerify = await this.client.database.commands.verify(command.name);

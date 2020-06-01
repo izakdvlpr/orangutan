@@ -3,6 +3,7 @@ import { DiscordClient } from "@base";
 import CommandManager from "./CommandManager";
 import CommandContext from "./CommandContext";
 
+import { GuildChannel } from "discord.js";
 import puppeteer from "puppeteer";
 
 export default class CommandUtils extends CommandManager {
@@ -14,7 +15,7 @@ export default class CommandUtils extends CommandManager {
     this.client = client;
   }    
   
-  public getChannel(ctx: CommandContext, args: string[]) {
+  public getChannel(ctx: CommandContext, args: string[]): false | GuildChannel {
     return ctx.guild.channels.cache.find(c => c.id.includes(args.join(" ").replace(/<|#|>/g, ""))) ||
       ctx.message.guild.channels.cache.find(c => c.name.toLowerCase().includes(args.join(" ").toLowerCase())) ||
       ctx.message.guild.channels.cache.get(args.join(" ")) ||

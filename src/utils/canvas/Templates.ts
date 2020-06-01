@@ -2,7 +2,7 @@ import { createCanvas, loadImage } from "canvas";
 import fetch from "node-fetch";
 
 export default class CanvasTemplates {   
-  static async avatar(avatar) {
+  static async avatar(avatar): Promise<Buffer> {
     const canvas = createCanvas(128, 128);
     const ctx = canvas.getContext("2d");
 
@@ -14,7 +14,7 @@ export default class CanvasTemplates {
     return canvas.toBuffer();
   }
  
-  static async getImg(name, format, dir) {    
+  static async getImg(name, format, dir): Promise<Buffer> {    
     if(!name) throw new Error("Enter the name of the image.")
     if(!format.includes(["jpg", "jpeg", "png"])) throw new Error("Format invalid.");
     

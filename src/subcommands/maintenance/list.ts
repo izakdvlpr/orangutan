@@ -1,5 +1,7 @@
 import { DiscordClient, DiscordEmbed, Command, CommandContext } from "@base";
 
+import { Message } from "discord.js";
+
 export default class MaintenanceSet extends Command {    
   constructor(name, client: DiscordClient) {
     super(name, client);
@@ -9,7 +11,7 @@ export default class MaintenanceSet extends Command {
     this.category = "config";     
   }     
   
-  public async command(ctx: CommandContext) {    
+  public async command(ctx: CommandContext): Promise<Message> {    
     const _commands: any = await this.client.database.commands.findAll();
     const list = _commands.filter(m => m.maintenance === true).map(c => `\`${c._id}\` `).join(", ");
       

@@ -1,5 +1,6 @@
-import { DiscordClient, Command, CommandContext } from "../../";
-import { DiscordEmbed } from "@base";
+import { DiscordClient, DiscordEmbed, Command, CommandContext } from "../../";
+
+import { Message } from "discord.js";
 
 export default class BlacklistList extends Command {    
   constructor(name, client: DiscordClient) {
@@ -10,7 +11,7 @@ export default class BlacklistList extends Command {
     this.category = "config";     
   }     
   
-  public async command(ctx: CommandContext) {    
+  public async command(ctx: CommandContext): Promise<Message> {    
     const _users: any = await this.client.database.users.findAll();
     const list = _users.filter(user => user.blacklisted.blacklister === true).map(user => `\`${this.client.users.cache.get(user._id).tag}\``).join(", ");            
       

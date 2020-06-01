@@ -13,7 +13,7 @@ export default class AutoModerator {
     this.events = ["guildMemberAdd", "guildMemberRemove"];
   }        
   
-  public async onGuildMemberAdd(member: GuildMember) {
+  public async onGuildMemberAdd(member: GuildMember): Promise<any> {
     const { config: { welcome } }: any = await this.client.database.guilds.get(member.guild.id, "config");
     
     if(welcome.on) {
@@ -24,7 +24,7 @@ export default class AutoModerator {
     } else {}
   }
   
-  public async onGuildMemberRemove(member) {  
+  public async onGuildMemberRemove(member): Promise<any> {  
        
   }
 }
