@@ -11,6 +11,10 @@
     "blacklist": "Bane um usuário do meu sistema."
   },
   "subcommands": {
+    "youtube": {
+      "list": "Veja a lista dos canais que enviam notificações de vídeos novos.",
+      "remove": "Remova um canal da lista."
+    },
     "prefix": {    
       "reset": "Reseta o prefixo para o padrão.",  
       "set": "Defina meu novo prefixo do jeito que quiser."

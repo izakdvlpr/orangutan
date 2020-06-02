@@ -88,7 +88,7 @@ export default class Listener {
           aproved: false,
           because: this.client.language.t("events:userBlacklist", { user: message.author.username, reason: blacklisted.reason }),
           sendEmbed: false,
-          colorEmbed: Constants.FOXY_COLOR,
+          colorEmbed: Constants.COLORS.FOXY,
           cooldownDeleteMessage: 5000
         }              
       } else if(command.cooldown.has(message.author.id) && (!developer)) {      
@@ -96,7 +96,7 @@ export default class Listener {
           aproved: false,
           because: this.client.language.t("events:commandCooldown", { user: message.author.username, time: moment.utc(command.cooldownTime).format("s[s]") }),
           sendEmbed: false,
-          colorEmbed: Constants.FOXY_COLOR,
+          colorEmbed: Constants.COLORS.FOXY,
           cooldownDeleteMessage: 8000
         }      
       } else if(command.devOnly) {
@@ -105,7 +105,7 @@ export default class Listener {
             aproved: false,
             because: this.client.language.t("errors:devOnly", { user: message.author.username }),
             sendEmbed: false,
-            colorEmbed: Constants.FOXY_COLOR,
+            colorEmbed: Constants.COLORS.FOXY,
             cooldownDeleteMessage: 5000
           }
         }  
@@ -114,7 +114,7 @@ export default class Listener {
           aproved: false,
           because: this.client.language.t("errors:guildOnly", { user: message.author.username }),
           sendEmbed: true,
-          colorEmbed: Constants.FOXY_COLOR,
+          colorEmbed: Constants.COLORS.FOXY,
           cooldownDeleteMessage: 7000
         }            
       } else if(cmd.maintenance && (!developer)) {
@@ -122,7 +122,7 @@ export default class Listener {
           aproved: false,
           because: this.client.language.t("events:commandMaintenance", { user: message.author.username }),
           sendEmbed: true,
-          colorEmbed: Constants.FOXY_COLOR,
+          colorEmbed: Constants.COLORS.FOXY,
           cooldownDeleteMessage: 8000
         }
       } else if(clientUtils.maintenance && (!developer)) {
@@ -130,7 +130,7 @@ export default class Listener {
           aproved: false,
           because: this.client.language.t("events:clientMaintenance", { user: message.author.username }),
           sendEmbed: true,
-          colorEmbed: Constants.FOXY_COLOR,
+          colorEmbed: Constants.COLORS.FOXY,
           cooldownDeleteMessage: 10000
         }
       }

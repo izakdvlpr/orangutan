@@ -8,8 +8,7 @@ export default class YoutubeList extends Command {
     
     this.parent = "youtube";
     this.aliases = ["all", "listar", "todos"];
-    this.category = "config";  
-    this.description = "Veja a lista dos canais que enviam notificações de vídeos novos.";
+    this.category = "config";      
   }
   
   public async command(ctx: CommandContext): Promise<Message> {

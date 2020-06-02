@@ -8,8 +8,7 @@ export default class YoutubeRemove extends Command {
     
     this.parent = "youtube";
     this.aliases = ["del", "remover", "deletar"];
-    this.category = "config";  
-    this.description = "Remova um canal da lista.";    
+    this.category = "config";       
   }
   
   public async command(ctx: CommandContext, args: string[]): Promise<Message> {
