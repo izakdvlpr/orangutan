@@ -38,7 +38,7 @@ export default class CommandVerify extends CommandUtils {
     }
   }
   
-  private embedHelpSubCommand(context: CommandContext): DiscordEmbed {          
+  private embedHelpSubCommand(context: CommandContext) {          
     const getUsage = (sub) => {
       if (sub.usage) {
         return `${context.prefix}${context.command.name} ${sub.name} ${sub.usage}`;
@@ -49,9 +49,14 @@ export default class CommandVerify extends CommandUtils {
     
     return new DiscordEmbed(context.author)
       .setAuthor(context.t("errors:helpSubCommand.title", { name: context.command.name }), this.client.user.avatarURL())           
-      .setDescription(context.t(`description:commands.${context.command.name}`))
+      .setDescription(context.t("errors:helpSubCommand.info"))
+      .addField(context.t("errors:helpSubCommand.description"), context.t(`description:commands.${context.command.name}`))
       .addField(context.t("errors:helpSubCommand.fields.subCommnds"), context.command.subCommands.map((sub) => `\`${getUsage(sub)}\` ${context.t(`description:subcommands.${context.command.name}.${sub.name}`)}`).join("\n"))
-      .addField(context.t("errors:helpSubCommand.fields.help"), [context.command.subCommands.map((sub) => `\`${context.prefix}help ${context.command.name} ${sub.name}\``).join("\n"), " ", context.t("errors:helpSubCommand.support", { link: process.env.SUPPORT_LINK })].join("\n"))
+      .addField(context.t("errors:helpSubCommand.fields.help"), [
+        context.command.subCommands.map((sub) => `\`${context.prefix}help ${context.command.name} ${sub.name}\``).join("\n"), 
+        " ",
+        context.t("errors:helpSubCommand.support", { link: process.env.SUPPORT_LINK })
+      ].join("\n"))
       .setThumbnail(this.client.user.avatarURL())
       .setFooter(context.author.tag, context.author.displayAvatarURL())
       .setTimestamp();

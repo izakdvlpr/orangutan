@@ -1,4 +1,4 @@
-import mongoose, { Mongoose } from "mongoose";
+import mongoose, { Mongoose, Document } from "mongoose";
 import { config } from "dotenv";
 
 config();
@@ -21,11 +21,11 @@ export default class MongoDB extends DBWrapper {
     this.mongoose = mongoose;
   }
 
-  public async start(): Promise<void> {
+  public async start(): Promise<void> {    
     return mongoose.connect(process.env.MONGO_URL, {
       useNewUrlParser: true,
       useUnifiedTopology: true
-    }).then((m) => {            
+    }).then((m) => {             
       this.users = new Repo(m, m.model("Users", User));                     
       this.guilds = new Repo(m, m.model("Guilds", Guild));
       this.commands = new Repo(m, m.model("Commands", Command));

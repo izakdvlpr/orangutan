@@ -1,10 +1,11 @@
 import { DiscordClient, CommandContext, Listener, DiscordEmbed, Constants } from "../";
 
 import { Message } from "discord.js";
+import { PlayerManager } from "discord.js-lavalink";
 
 const GET_MENTION = (id) => {
   return new RegExp(`^<@!?${id}>( |)$`)
-};
+}
 
 export default class MainListener extends Listener {
   public client: DiscordClient;
@@ -39,7 +40,7 @@ export default class MainListener extends Listener {
       this.client.user.setPresence(presences[Math.floor(Math.random() * presences.length)])            
     }, 7000);
     
-    this.client.log("Foxy online!", { tags: ["DiscordConnected"] });            
+    this.client.log("Foxy online!", { tags: ["DiscordConnected"] });                  
   }    
   
   public async onMessage(message: Message): Promise<void | Message> {                
@@ -60,7 +61,7 @@ export default class MainListener extends Listener {
       const prefixes = [prefix, `<@${this.client.user.id}>`, `<@!${this.client.user.id}>`];
       const verifyPrefix = prefixes.find(prefix => message.content.startsWith(prefix));
       
-      if(message.content.match(GET_MENTION(this.client.user.id))) return message.channel.send(this.client.language.t("events:clientMention", { emoji: Constants.FOXY_EMOJI, user: message.author.username, prefix })).catch(() => { });    
+      if(message.content.match(GET_MENTION(this.client.user.id))) return message.channel.send(this.client.language.t("events:clientMention", { emoji: Constants.EMOJIS.FOXY.content, user: message.author.username, prefix })).catch(() => { });    
             
       if(typeof verifyPrefix === "string" && (message.content.length > verifyPrefix.length)) {                  
         const args = message.content.slice(verifyPrefix.length).trim().split(" ");

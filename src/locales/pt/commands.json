@@ -40,7 +40,7 @@
           "none": "Nenhum"
         },
         "message": {
-          "text": "**Texto**: {{text}}",
+          "text": "**Texto**: {{text}}",          
           "none": "Nenhum"
         },
         "embed": "**Embed**? {{embed}}",
@@ -76,68 +76,6 @@
         },
         "howtouse": "Para configurar use: {{prefix}}language"
       }
-    },
-    "config": {         
-      "yes": "Sim",
-      "not": "Não",
-      "autorole": {
-        "ctx": "`•` **Cargo Automático**:",
-        "on": "↳ *Estado*: {{on}}",
-        "role": {
-          "id": "↳ *Cargo*: {{id}}",
-          "none": "Nenhum"
-        },
-        "use": "↳ Para configurar use: {{prefix}}autorole"
-      },
-      "counter": {
-        "ctx": "`•` **Contador de Membros**",
-        "on": "↳ *Estado*: {{on}}",
-        "channel": {
-          "id": "↳ *Canal*: {{id}}",
-          "none": "Nenhum"
-        },
-        "use": "↳ Para configurar use: {{prefix}}counter"
-      },
-      "welcome": {
-        "ctx": "`•` **Sistema de Entrada**:",
-        "on": "↳ *Estado*: {{on}}",
-        "channel": {
-          "id": "↳ *Canal*: {{id}}",
-          "none": "Nenhum"
-        },
-        "message": {
-          "text": "↳ *Texto*: {{text}}",
-          "none": "Nenhum"
-        },
-        "embed": "↳ *Embed*? {{embed}}",
-        "private": "↳ *Enviar no privado*? {{private}}",        
-        "use": "↳ Para configurar use: {{prefix}}welcome"
-      },
-      "leave": {
-        "ctx": "`•` **Sistema de Saída**:",
-        "on": "↳ *Estado*: {{on}}",
-        "channel": {
-          "id": "↳ *Canal*: {{id}}",
-          "none": "Nenhum"
-        },
-        "message": {
-          "text": "↳ *Texto*: {{text}}",
-          "none": "Nenhum"
-        },
-        "embed": "↳ *Embed*? {{embed}}",
-        "private": "↳ *Enviar no privado*? {{private}}",
-        "use": "↳ Para configurar use: {{prefix}}leave"
-      },
-      "prefix": {
-        "ctx": "`•` **Prefixo**:",
-        "pfx": "↳ *Prefixo neste servidor*: **`{{prefix}}`**",
-        "use": "↳ Para configurar use: {{prefix}}prefix"
-      },
-      "language": {
-        "ctx": "`•` **Idioma**:",
-        "lng": "↳ *Idioma neste servidor*: **`{{language}}`**",
-        "use": "↳ Para configurar use: {{prefix}}language"
-      }      
     }
   },
   "welcome": {
@@ -166,13 +104,17 @@
           },
           "footer": "Para mais informações use: {{prefix}}help welcome message"
         }
-      },
-      "noChannel": "**{{user}}**, canal não encontrado.",
-      "saved": "**{{user}}**, mensagem salvada setado com sucesso no canal: <#{{channel}}>"
+      },      
+      "saved": "**{{user}}**, mensagem salvada. Agora toda vez que um membro novo entrar no servidor a mensagem será enviada no seu respectivo chat."
     },
     "reset": {
       "verify": "**{{user}}**, o sistema de boas vindas está desativado neste servidor.\nPara ativar, use: `{{prefix}}{{parent}} set #channel`",      
       "saved": "**{{user}}**, o sistem de boas vindas foi removido do servidor."
+    },
+    "state": {
+      "noArgs": "**{{user}}**, para ativar o sistema de boas vindas use o parâmetro `on`, assim: `{{prefix}}welcome state on`. Para desativar use o parâmetro `off`, assim: `{{prefix}}welcome state off`.",
+      "on": "**{{user}}**, o sistema de boas vindas foi **ativado**. As configurações salvas anterior mente foram ainda estão salvas. Para resetar use, `{{prefix}}welcome reset`.",
+      "off": "**{{user}}**, o sistema de boas vindas foi **desativado**."
     },
     "test": {},
     "examples": {}
@@ -239,7 +181,7 @@
     "unban": {
       "noArgs": "**{{user}}**, diga o usuários que terá seus privilégios devolta.",
       "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",      
-      "unbannedUser": "O usuário `{{target}}` voltou a ter todos meus privilégios."
+      "unbannedUser": "**{{user}}**, o usuário `{{target}}` voltou a ter todos meus privilégios."
     }
   },
   "maintenance": {

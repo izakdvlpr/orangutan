@@ -5,7 +5,7 @@ import CommandVerify from "./CommandVerify";
 export default class Command extends CommandVerify {
   public name: string;
   public parent: string | any;
-  public client: DiscordClient;  
+  public client: DiscordClient;
   public aliases: string[];  
   public category: string;  
   public subCommandsOnly: boolean;  

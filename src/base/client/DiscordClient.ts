@@ -3,6 +3,7 @@ import { Command, MongoDB, HTTPServer } from "../../";
 import { Client, Collection } from "discord.js";
 import { readdirSync } from "fs";
 import { i18n } from "i18next";
+import { PlayerManager } from "discord.js-lavalink";
 import { config } from "dotenv";
 import { join } from "path";
 import chalk from "chalk";
@@ -18,9 +19,10 @@ export default class DiscordClient extends Client {
   public httpserver: HTTPServer;  
   public controllers: any;
   public language: i18n;
+  public playerManager: PlayerManager;
   
   constructor(options = {}) {    
-    super(options);    
+    super(options);
         
     this.commands = new Collection();        
     this.events = [];
@@ -40,7 +42,7 @@ export default class DiscordClient extends Client {
   
   public logError(...args): void {    
     const timestamp = `<${moment().format("YYYY-MM-DD HH:mm:ss")}>`;
-    const tags = args.length > 1 ? args.slice(0, -1).map(t => `[${t}]`) : [];
+    const tags = args.length > 1 ? args.slice(0, -1).map(t => `${t}`) : [];
     console.error(chalk.red("[ErrorLog]"), ...tags.map(t => `${chalk.green(timestamp)} ${chalk.blue(`[${t}]`)}`), args[args.length - 1]);
   }
   

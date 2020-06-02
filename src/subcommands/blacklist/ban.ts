@@ -8,7 +8,7 @@ export default class BlacklistBan extends Command {
     
     this.parent = "blacklist";
     this.aliases = ["banir"];
-    this.usage = "[userId]";
+    this.usage = "<id>";
     this.category = "config";    
   }     
   
@@ -16,7 +16,7 @@ export default class BlacklistBan extends Command {
     const input = args.join(" ");
     const reason = args.slice(1).join(" ");
     
-    const user = this.client.users.cache.find(u => u.id.includes(args[0].replace(/<|#|>/g, ""))) || this.client.users.cache.get(args[0]) || this.client.users.cache.find(u => u.username.toLowerCase().includes(args[0].toLowerCase())) || this.client.users.cache.find(u => u.tag.toLowerCase().includes(args[0].toLowerCase())) || false;
+    const user = this.client.users.cache.get(args[0]) || false;
     
     if(!input) return ctx.channel.send(ctx.t("commands:blacklist.ban.noArgs", { user: ctx.author.username }));    
     if(user === false) return ctx.channel.send(ctx.t("commands:blacklist.ban.userNotFound", { user: ctx.author.username }));      

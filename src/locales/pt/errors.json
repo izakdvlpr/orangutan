@@ -16,6 +16,8 @@
   "userPermission": "**{{user}}**, você não tem a seguinte permissão(es): `{{permission}}`.",
   "helpSubCommand": {
     "title": "Informações do comando: \"{{name}}\"",
+    "info": "Parâmetros opcionais: **[**aparecem assim**]**\nParâmetros obrigatórios: **<**aparecem assim**>**",
+    "description": "Descrição",
     "fields": {
       "subCommnds": "SubComandos",
       "help": "Ajuda"

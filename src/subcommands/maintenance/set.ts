@@ -8,7 +8,7 @@ export default class MaintenanceList extends Command {
     
     this.parent = "maintenance";
     this.aliases = ["setar"];
-    this.usage = "[commandName]";
+    this.usage = "<commandName>";
     this.category = "config";    
   }     
   
