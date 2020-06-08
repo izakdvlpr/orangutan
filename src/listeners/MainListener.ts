@@ -1,7 +1,8 @@
 import { DiscordClient, CommandContext, Listener, DiscordEmbed, Constants } from "../";
 
+import FoxyPlayerManager from "../music/FoxyPlayerManager";
+
 import { Message } from "discord.js";
-import { PlayerManager } from "discord.js-lavalink";
 
 const GET_MENTION = (id) => {
   return new RegExp(`^<@!?${id}>( |)$`)
@@ -38,9 +39,9 @@ export default class MainListener extends Listener {
     
     setInterval(() => {
       this.client.user.setPresence(presences[Math.floor(Math.random() * presences.length)])            
-    }, 7000);
+    }, 7000);        
     
-    this.client.log("Foxy online!", { tags: ["DiscordConnected"] });                  
+    this.client.log("Foxy online!", { tags: ["DiscordConnected"] });          
   }    
   
   public async onMessage(message: Message): Promise<void | Message> {                

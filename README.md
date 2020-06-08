@@ -31,18 +31,12 @@ Foxy usa vários projetos de código aberto para funcionar corretamente (não ir
 
 E, claro, o próprio Foxy é de código aberto com um [repositório público](https://github.com/FoxyTheBot/foxy) no GitHub.
 
-## 👍 Contribuição
+## ♻️ Como Contribuir
 
-Para contribuir com o Foxy primeiramente você precisará clonar este repositório para seu Github! Para fazer isso você precisa executar o seguinte comando no seu terminal:
-
-```
-$ git clone https://github.com/<SeuGithub>/foxy
-```
-Após alterações feitas no código fonte:
-```
-$ git push
-```
-E [abra um pull request](https://github.com/FoxyTheBot/foxy/compare).
+* Faça um Fork deste repositório.
+* Crie uma branch com a sua feature: `git checkout -b my-feature`
+* Commit suas mudanças: `git commit -m 'feat: My new feature'`
+* Push a sua branch: `git push origin my-feature`
 
 ## ❓ Ideias
 
@@ -53,8 +47,7 @@ Você pode dar ideias para o Foxy de novos comandos, sistemas, etc [abrindo uma 
 Ajudaria muito se você encontrasse bugs e falhas no sistema do Foxy, não abusar deles e reportar [abrindo uma issue](https://github.com/FoxyTheBot/foxy/issues) ou reportando no [servidor principal do Foxy](https://discord.gg/Z2sg7r6). Os caçadores de bugs receberão recompensas e também um lindo emblema no perfil seu perfil ^^.
 
 ## 📝 License
-Copyright © 2020 [Zev](https://github.com/zevdvlpr).
-Este projeto é licenciado pelo [MIT](https://github.com/FoxyTheBot/foxy/blob/master/LICENSE).
+Esse projeto está sob a licença MIT. Veja o arquivo [LICENSE](https://github.com/FoxyTheBot/foxy/blob/master/LICENSE) para mais detalhes.
 
 ---
 

@@ -54,6 +54,7 @@
     "@types/i18next-node-fs-backend": "^2.1.0",
     "@types/lodash": "^4.14.154",
     "@types/mongoose": "^5.7.21",
+    "@types/node-fetch": "^2.5.7",
     "@types/puppeteer": "^3.0.0",
     "@types/random": "^2.1.1",
     "eslint": "^7.1.0",

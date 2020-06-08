@@ -3,7 +3,6 @@ import { Command, MongoDB, HTTPServer } from "../../";
 import { Client, Collection } from "discord.js";
 import { readdirSync } from "fs";
 import { i18n } from "i18next";
-import { PlayerManager } from "discord.js-lavalink";
 import { config } from "dotenv";
 import { join } from "path";
 import chalk from "chalk";
@@ -13,19 +12,18 @@ import _ from "lodash";
 config();
 
 export default class DiscordClient extends Client {      
-  public events: any[];
-  public commands: Collection<string, Command>;      
   public database: MongoDB;    
   public httpserver: HTTPServer;  
   public controllers: any;
-  public language: i18n;
-  public playerManager: PlayerManager;
+  public language: i18n;    
+  public events: any[];
+  public commands: Collection<string, Command>;         
   
   constructor(options = {}) {    
     super(options);
         
     this.commands = new Collection();        
-    this.events = [];
+    this.events = [];              
       
     this.inicializeLoaders();
   }  

@@ -15,7 +15,7 @@
       "yes": "Sim",
       "not": "Não",
       "autorole": {
-        "ctx": "Cargo Automático",
+        "ctx": "{{emoji}} Cargo Automático",
         "on": "**Estado**: {{on}}",
         "role": {
           "id": "**Cargo**: {{id}}",
@@ -24,7 +24,7 @@
         "howtouse": "Para configurar use: {{prefix}}autorole"
       },
       "counter": {
-        "ctx": "Contador de Membros",
+        "ctx": "{{emoji}} Contador de Membros",
         "on": "**Estado**: {{on}}",
         "channel": {
           "id": "**Canal**: {{id}}",
@@ -33,7 +33,7 @@
         "howtouse": "Para configurar use: {{prefix}}counter"
       },
       "welcome": {
-        "ctx": "Sistema de Entrada",
+        "ctx": "{{emoji}} Sistema de Entrada",
         "on": "**Estado**: {{on}}",
         "channel": {
           "id": "**Canal**: {{id}}",
@@ -48,7 +48,7 @@
         "howtouse": "Para configurar use: {{prefix}}welcome"
       },
       "leave": {
-        "ctx": "Sistema de Saída",
+        "ctx": "{{emoji}} Sistema de Saída",
         "on": "**Estado**: {{on}}",
         "channel": {
           "id": "**Canal**: {{id}}",
@@ -63,12 +63,12 @@
         "howtouse": "Para configurar use: {{prefix}}leave"
       },
       "prefix": {
-        "ctx": "Prefixo",
+        "ctx": "{{emoji}} Prefixo",
         "pfx": "**Prefixo neste servidor**: `{{prefix}}`",
         "howtouse": "Para configurar use: {{prefix}}prefix"
       },
       "language": {
-        "ctx": "Idioma",
+        "ctx": "{{emoji}} Idioma",
         "lng": "**Idioma neste servidor**: `{{language}}`",
         "languages": {
           "pt": "Português",
@@ -113,7 +113,7 @@
     },
     "state": {
       "noArgs": "**{{user}}**, para ativar o sistema de boas vindas use o parâmetro `on`, assim: `{{prefix}}welcome state on`. Para desativar use o parâmetro `off`, assim: `{{prefix}}welcome state off`.",
-      "on": "**{{user}}**, o sistema de boas vindas foi **ativado**. As configurações salvas anterior mente foram ainda estão salvas. Para resetar use, `{{prefix}}welcome reset`.",
+      "on": "**{{user}}**, o sistema de boas vindas foi **ativado**. As configurações salvas anteriormente ainda estão salvas. Para resetar use, `{{prefix}}welcome reset`.",
       "off": "**{{user}}**, o sistema de boas vindas foi **desativado**."
     },
     "test": {},
