@@ -74,7 +74,7 @@ Você pode dar ideias para o Foxy de novos comandos, sistemas, etc [abrindo uma 
 
 ## :sos: Bugs
 
-Ajudaria muito se você encontrasse bugs e falhas no sistema do Foxy, não abusar deles e reportar [abrindo uma issue](https://github.com/FoxyTheBot/foxy/issues) ou reportando no [servidor principal do Foxy](https://discord.gg/Z2sg7r6). Os caçadores de bugs receberão recompensas e também um lindo emblema no perfil seu perfil ^^.
+Ajudaria muito se você encontrasse bugs e falhas no sistema do Foxy, não abusar deles e reportar [abrindo uma issue](https://github.com/FoxyTheBot/foxy/issues) ou reportando no [servidor principal do Foxy](https://discord.gg/Z2sg7r6). Os caçadores de bugs receberão recompensas e também um lindo emblema no perfill ^^.
 
 ## :wrench: Creditos
 
