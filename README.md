@@ -38,7 +38,7 @@ Existem diversas categorias cheias de incríveis comandos que vão alegrar seu s
 
 ### Back-end
 
-- [JavaScript](https://developer.mozilla.org/pt-BR/docs/Web/JavaScript)
+- [TypeScript](https://www.typescriptlang.org)
 - [Node.js](https://nodejs.org/en/)
 
 **Dependências**
