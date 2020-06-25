@@ -3,10 +3,10 @@
    <p>
     <a href="#page_with_curl-sobre">Sobre</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
     <a href="#computer-tecnologias">Tecnologias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-    <a href="#recycle-como-contribuir">Como contribuir</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-     <a href="#wrench-creditos">Creditos</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-     <a href="#question-ideias">Ideias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+    <a href="#recycle-como-contribuir">Como contribuir</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;    
+    <a href="#question-ideias">Ideias</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
     <a href="#sos-bugs">Bugs</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+    <a href="#wrench-creditos">Creditos</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
     <a href="#customs-license">Licença</a>
   </p>
   <a href="https://discord.gg/Z2sg7r6">
@@ -78,8 +78,8 @@ Ajudaria muito se você encontrasse bugs e falhas no sistema do Foxy, não abusa
 
 ## :wrench: Creditos
 
-- [SwitchbladeTeam](https://github.com/SwitchbladeBot/switchblade)
 - [Rocketseat](https://www.youtube.com/rocketseat)
+- [Switchblade](https://github.com/SwitchbladeBot/switchblade)
 
 ## :customs: License
 Esse projeto está sob a licença MIT. Veja o arquivo [LICENSE](https://github.com/FoxyTheBot/foxy/blob/master/LICENSE) para mais detalhes.
