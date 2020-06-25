@@ -16,7 +16,7 @@
     <img src="https://img.shields.io/twitter/follow/FoxyTheBot?color=%23000000&label=Follow%20%40FoxyTheBot%20in%20Twitter&style=flat-square" alt="Twitter">
   </a>
   <a href="https://github.com/FoxyTheBot/foxy/tree/master/LICENSE">
-    <img src="https://img.shields.io/github/license/FoxyTheBot/foxy?color=%23000000&label=Licence&style=flat-square" alt="License">
+    <img src="https://img.shields.io/github/license/FoxyTheBot/foxy?color=%23000000&label=License&style=flat-square" alt="License">
   </a>
 </div>
 
