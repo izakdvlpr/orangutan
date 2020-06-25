@@ -43,23 +43,23 @@ Existem diversas categorias cheias de incríveis comandos que vão alegrar seu s
 
 **Dependências**
 
-- [axios]()
-- [discord.js]()
-- [express](https://expressjs.com/)
-- [i18next]()
-- [moment]()
-- [mongoose]()
-- [puppeteer]()
-- [simple-youtube-api]()
+- [axios](https://github.com/axios/axios)
+- [discord.js](https://github.com/discordjs/discord.js/)
+- [express](https://github.com/expressjs/express)
+- [i18next](https://github.com/i18next/i18next)
+- [moment](https://github.com/moment/moment)
+- [mongoose](https://github.com/Automattic/mongoose)
+- [puppeteer](https://github.com/puppeteer/puppeteer)
+- [simple-youtube-api](https://github.com/tjrgg/simple-youtube-api)
 
 **Dependências de desenvolvimento**
 
-- [eslint]()
-- [prettier]()
-- [rimraf]()
-- [ts-node-dev]()
-- [tsconfig-paths]()
-- [typescript]()
+- [eslint](https://github.com/eslint/eslint)
+- [prettier](https://github.com/prettier/prettier)
+- [rimraf](https://github.com/isaacs/rimraf)
+- [ts-node-dev](https://github.com/whitecolor/ts-node-dev)
+- [tsconfig-paths](https://github.com/dividab/tsconfig-paths)
+- [typescript](https://github.com/Microsoft/TypeScript)
 
 ## :recycle: Como Contribuir
 
