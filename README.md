@@ -34,7 +34,7 @@ Existem diversas categorias cheias de incríveis comandos que vão alegrar seu s
 - Níveis
 - RPG
 
-## :computer: Tecnológias
+## :computer: Tecnologias
 
 ### Back-end
 
