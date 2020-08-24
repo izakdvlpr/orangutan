@@ -9,11 +9,11 @@ export default class WelcomeMessage extends Command {
     this.parent = "welcome";
     this.aliases = ["msg"];
     this.category = "config";
-  }     
+  }
   
   public async command(ctx: CommandContext, args: string[]): Promise<Message> {                  
     const input = args.join(" ");    
-    const guildDB: any = await this.client.database.guilds.model.findOne({ _id: ctx.guild.id });
+    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, 'config');      
     
     if(!guildDB.config.welcome.on) return ctx.channel.send(ctx.t("commands:welcome.message.verify", { user: ctx.author.username, prefix: ctx.prefix, parent: this.parent }));
     if(!input) return ctx.channel.send(ctx.t("commands:welcome.message.noArgs.content", { user: ctx.author.username, prefix: ctx.prefix, parent: this.parent }),
@@ -26,8 +26,11 @@ export default class WelcomeMessage extends Command {
         .setFooter(ctx.t("commands:welcome.message.noArgs.field.footer", { prefix: ctx.prefix }))
     );
     
-    guildDB.config.welcome.message = input;
-    guildDB.save();            
+    await this.client.database.guilds.update(ctx.guild.id, {
+      $set: {
+        "config.welcome.message": input
+      }
+    });
     
     return ctx.channel.send(ctx.t("commands:welcome.message.saved", { user: ctx.author.username }));
   }    

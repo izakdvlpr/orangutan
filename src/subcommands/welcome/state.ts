@@ -12,26 +12,29 @@ export default class WelcomeState extends Command {
   
   public async command(ctx: CommandContext, args: string[]) {
     const input = args.join(" ");
-    const verifyArguments = ['on', 'off'].includes(input);
+    const verifyArguments = ["on", "off"].includes(input);
     
-    const guildDB: any = await this.client.database.guilds.model.findOne({ _id: ctx.guild.id });
+    const guildDB: any = await this.client.database.guilds.get(ctx.guild.id, "config");
     
     if(!verifyArguments) return ctx.channel.send(ctx.t("commands:welcome.state.noArgs", { user: ctx.author.username, prefix: ctx.prefix }))
     
     switch(input) {
       case "on":
-        if(!guildDB.config.welcome.channel.id === null) return ctx.channel.send("desculpe mais para ativar voce precisa setar um canal.")
+        if(guildDB.config.welcome.channel.id === null) return ctx.channel.send(ctx.t("commands:welcome.state.verifyChannelId", { user: ctx.author.username, prefix: ctx.prefix, parent: this.parent }))
+        if(guildDB.config.welcome.on === true) return ctx.channel.send(ctx.t("commands:welcome.state.verifyStatusOn", { user: ctx.author.username, prefix: ctx.prefix }));
       
-        guildDB.config.welcome.on = true;
-        guildDB.save();
-      
+        await this.client.database.guilds.update(ctx.guild.id, { $set: { "config.welcome.on": true } });
+        
         ctx.channel.send(ctx.t("commands:welcome.state.on", { user: ctx.author.username, prefix: ctx.prefix }));
+        
         break;
       case "off":
-        guildDB.config.welcome.on = false;
-        guildDB.save();  
+        if(guildDB.config.welcome.on === false) return ctx.channel.send(ctx.t("commands:welcome.state.verifyStatusOff", { user: ctx.author.username, prefix: ctx.prefix }));  
       
+        await this.client.database.guilds.update(ctx.guild.id, { $set: { "config.welcome.on": false } });
+        
         ctx.channel.send(ctx.t("commands:welcome.state.off", { user: ctx.author.username }));
+        
         break;
     }        
   }

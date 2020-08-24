@@ -32,7 +32,8 @@
       "set": "Defina o canal para enviar uma mensagem de boas vindas.",
       "state": "Ativa ou desativa o sistema de boas vindas do servidor.",
       "reset": "Reseta o sistema de boas vindas, removendo as configurações salvas.",
-      "message": "Escreva uma mensagem de boas vindas."
+      "message": "Escreva uma mensagem de boas vindas.",
+      "test": "Envie uma mensagem de teste, para ver como "
     }
   }   
 }

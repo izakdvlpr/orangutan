@@ -113,10 +113,15 @@
     },
     "state": {
       "noArgs": "**{{user}}**, para ativar o sistema de boas vindas use o parâmetro `on`, assim: `{{prefix}}welcome state on`. Para desativar use o parâmetro `off`, assim: `{{prefix}}welcome state off`.",
+      "verifyChannelId": "**{{user}}**, desculpe mais para ativar você precisa setar um canal.\nPara setar use: `{{prefix}}{{parent}} set #channel`",
+      "verifyStatusOn": "**{{user}}**, o sistema já está **ativado**. Para desativar, use: `{{prefix}}welcome state off`",      
+      "verifyStatusOff": "**{{user}}**, o sistema já está **desativado**. Para ativar, use: `{{prefix}}welcome state on`",
       "on": "**{{user}}**, o sistema de boas vindas foi **ativado**. As configurações salvas anteriormente ainda estão salvas. Para resetar use, `{{prefix}}welcome reset`.",
       "off": "**{{user}}**, o sistema de boas vindas foi **desativado**."
     },
-    "test": {},
+    "test": {
+      "noWelcome": "**{{user}}**, o sistema de boas vindas não foi setado neste servidor.\nPara setar use: `{{prefix}}{{parent}} set #channe`"
+    },
     "examples": {}
   },
   "screenshot": {

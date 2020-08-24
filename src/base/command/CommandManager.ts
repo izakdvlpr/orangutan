@@ -7,7 +7,7 @@ export default class CommandManager {
   
   constructor(client: DiscordClient) {
     this.client = client;    
-  }
+  }    
   
   public getRamUsage(): string {
     const MemoryHeapUsed = (((process.memoryUsage().heapUsed) / 1024 / 1024).toFixed(2))
