@@ -19,20 +19,20 @@ export default class DiscordClient extends discord.Client {
   }
 
   public async start(): Promise<void> {
-    await super
-      .login(process.env.DISCORD_TOKEN)
-      .then(() =>
-        this.logger.log("I'm currently connected to Discord API services", {
-          tags: ["OrangutanClient"],
-        })
-      );
+    await super.login(process.env.DISCORD_TOKEN).then(() =>
+      this.logger.log("I'm currently connected to Discord API services", {
+        tags: ["OrangutanClient"],
+      })
+    );
   }
 
-  private async inicializeLoaders(dirPath: string = "loaders") {
+  private async inicializeLoaders(
+    dirPath: string = "loaders"
+  ): Promise<Promise<void>[]> {
     const files = fs.readdirSync(path.resolve(__dirname, "..", "..", dirPath));
 
-    this.logger.ready(`A total of ${files.length} files were uploaded`, {
-      tags: ["Loaders"],
+    this.logger.ready(`Loading a total of ${files.length} files`, {
+      tags: ["OrangutanLoaders"],
     });
 
     return files.map(async (file) => {
