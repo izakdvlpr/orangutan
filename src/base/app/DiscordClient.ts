@@ -5,9 +5,15 @@ import discord from "discord.js";
 import fs from "fs";
 import path from "path";
 
+import Logger, { LoggerProps } from "@utils/logger";
+
 export default class DiscordClient extends discord.Client {
+  public logger: LoggerProps;
+
   constructor(options?: discord.ClientOptions) {
     super(options);
+
+    this.logger = Logger;
 
     this.inicializeLoaders();
   }
@@ -15,13 +21,19 @@ export default class DiscordClient extends discord.Client {
   public async start(): Promise<void> {
     await super
       .login(process.env.DISCORD_TOKEN)
-      .then(() => console.log("Bot iniciado"));
+      .then(() =>
+        this.logger.log("I'm currently connected to Discord API services", {
+          tags: ["OrangutanClient"],
+        })
+      );
   }
 
   private async inicializeLoaders(dirPath: string = "loaders") {
     const files = fs.readdirSync(path.resolve(__dirname, "..", "..", dirPath));
-    
-    console.log(`Carregados ${files.length}`)
+
+    this.logger.ready(`A total of ${files.length} files were uploaded`, {
+      tags: ["Loaders"],
+    });
 
     return files.map(async (file) => {
       const required = (await import(
