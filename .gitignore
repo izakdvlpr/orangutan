@@ -30,8 +30,10 @@ bower_components
 .lock-wscript
 
 # Compiled binary addons (https://nodejs.org/api/addons.html)
-build/
 build/Release
+
+# Build project directory
+dist/
 
 # Dependency directories
 node_modules/
@@ -49,7 +51,7 @@ typings/
 # Optional REPL history
 .node_repl_history
 
-# Output of "npm pack"
+# Output of 'npm pack'
 *.tgz
 
 # Yarn Integrity file
@@ -60,6 +62,3 @@ typings/
 
 # next.js build output
 .next
-
-# Lavalink
-lavalink-client-server/
