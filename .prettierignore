@@ -1,6 +1,9 @@
 # build paste
 dist/
 
+# babel config
+.babelrc
+
 # editor config
 .editorconfig
 

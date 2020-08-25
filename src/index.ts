@@ -1,4 +1,4 @@
-import { DiscordClient } from "@app";
+import { DiscordClient } from '@app';
 
 const client = new DiscordClient();
 

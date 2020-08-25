@@ -1,7 +1,7 @@
-import chalk from "chalk";
-import moment from "moment";
+import chalk from 'chalk';
+import moment from 'moment';
 
-const timestamp = `<${moment().format("YYYY-MM-DD HH:mm:ss")}>`;
+const timestamp = `<${moment().format('YYYY-MM-DD HH:mm:ss')}>`;
 
 interface LoggerOptions {
   tags?: string[];
@@ -17,63 +17,63 @@ export interface LoggerProps {
 }
 
 export default class Logger {
-  static log(ctx: string, { tags = [], color = "blue" }: LoggerOptions) {
+  static log(ctx: string, { tags = [], color = 'blue' }: LoggerOptions) {
     console.log(
       ...tags.map(
-        (t) =>
-          `${chalk.blue(timestamp)} ${chalk.bgBlue("[LOG]")} ${chalk.blue(
-            `[${t}]:`
-          )}`
+        t =>
+          `${chalk.blue(timestamp)} ${chalk.bgBlue('[LOG]')} ${chalk.blue(
+            `[${t}]:`,
+          )}`,
       ),
-      chalk[color](ctx)
+      chalk[color](ctx),
     );
   }
 
-  static error(ctx: string, { tags = [], color = "red" }: LoggerOptions) {
+  static error(ctx: string, { tags = [], color = 'red' }: LoggerOptions) {
     console.log(
       ...tags.map(
-        (t) =>
-          `${chalk.red(timestamp)} ${chalk.bgRed("[ERROR]")} ${chalk.red(
-            `[${t}]`
-          )}`
+        t =>
+          `${chalk.red(timestamp)} ${chalk.bgRed('[ERROR]')} ${chalk.red(
+            `[${t}]`,
+          )}`,
       ),
-      chalk[color](ctx)
+      chalk[color](ctx),
     );
   }
 
-  static warn(ctx: string, { tags = [], color = "yellow" }: LoggerOptions) {
+  static warn(ctx: string, { tags = [], color = 'yellow' }: LoggerOptions) {
     console.log(
       ...tags.map(
-        (t) =>
-          `${chalk.yellow(timestamp)} ${chalk.bgYellow("[WARN]")} ${chalk.yellow(
-            `[${t}]`
-          )}`
+        t =>
+          `${chalk.yellow(timestamp)} ${chalk.bgYellow(
+            '[WARN]',
+          )} ${chalk.yellow(`[${t}]`)}`,
       ),
-      chalk[color](ctx)
+      chalk[color](ctx),
     );
   }
-  
-  static debug(ctx: string, { tags = [], color = "green" }: LoggerOptions) {
+
+  static debug(ctx: string, { tags = [], color = 'green' }: LoggerOptions) {
     console.log(
       ...tags.map(
-        (t) =>
-          `${chalk.green(timestamp)} ${chalk.bgGreen("[DEBUG]")} ${chalk.green(
-            `[${t}]`
-          )}`
+        t =>
+          `${chalk.green(timestamp)} ${chalk.bgGreen('[DEBUG]')} ${chalk.green(
+            `[${t}]`,
+          )}`,
       ),
-      chalk[color](ctx)
+      chalk[color](ctx),
     );
   }
-  
-  static ready(ctx: string, { tags = [], color = "green" }: LoggerOptions) {
+
+  static ready(ctx: string, { tags = [], color = 'green' }: LoggerOptions) {
     console.log(
       ...tags.map(
-        (t) =>
-          `${chalk.green(timestamp)} ${chalk.green("[READY]")} ${chalk.green(
-            `[${t}]`
-          )}`
+        t =>
+          `${chalk.green(timestamp)} ${chalk.green('[READY]')} ${chalk.green(
+            `[${t}]`,
+          )}`,
       ),
-      chalk[color](ctx)
+      chalk[color](ctx),
     );
   }
 }

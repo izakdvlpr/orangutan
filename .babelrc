@@ -1,0 +1,25 @@
+{
+  "presets": [
+    [
+      "@babel/preset-env",
+      {
+        "targets": {
+          "node": "current"
+        }
+      }
+    ],
+    "@babel/preset-typescript"
+  ],
+  "plugins": [
+    [
+      "module-resolver",
+      {
+        "alias": {
+          "@app": "./src/base/app",
+          "@utils": "./src/utils"
+        }
+      }
+    ]
+  ],
+  "ignore": ["**/*.spec.ts"]
+}

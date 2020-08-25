@@ -1,11 +1,9 @@
-import "dotenv/config";
+import 'dotenv/config';
 
-import discord from "discord.js";
-
-import fs from "fs";
-import path from "path";
-
-import Logger, { LoggerProps } from "@utils/logger";
+import Logger, { LoggerProps } from '@utils/logger';
+import discord from 'discord.js';
+import fs from 'fs';
+import path from 'path';
 
 export default class DiscordClient extends discord.Client {
   public logger: LoggerProps;
@@ -21,24 +19,24 @@ export default class DiscordClient extends discord.Client {
   public async start(): Promise<void> {
     await super.login(process.env.DISCORD_TOKEN).then(() =>
       this.logger.log("I'm currently connected to Discord API services", {
-        tags: ["OrangutanClient"],
-      })
+        tags: ['OrangutanClient'],
+      }),
     );
   }
 
   private async inicializeLoaders(
-    dirPath: string = "loaders"
+    dirPath = 'loaders',
   ): Promise<Promise<void>[]> {
-    const files = fs.readdirSync(path.resolve(__dirname, "..", "..", dirPath));
+    const files = fs.readdirSync(path.resolve(__dirname, '..', '..', dirPath));
 
     this.logger.ready(`Loading a total of ${files.length} files`, {
-      tags: ["OrangutanLoaders"],
+      tags: ['OrangutanLoaders'],
     });
 
-    return files.map(async (file) => {
-      const required = (await import(
-        path.resolve(__dirname, "..", "..", dirPath, file)
-      )).default;
+    return files.map(async file => {
+      const required = (
+        await import(path.resolve(__dirname, '..', '..', dirPath, file))
+      ).default;
       const loader = new required(this);
 
       await loader.load();

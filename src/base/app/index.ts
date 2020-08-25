@@ -1,5 +1,3 @@
 import DiscordClient from './DiscordClient';
 
-export {
-  DiscordClient
-}
+export { DiscordClient };

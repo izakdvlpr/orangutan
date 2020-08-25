@@ -1,0 +1,27 @@
+# build paste
+dist/
+
+# babel config
+.babelrc
+
+# editor config
+.editorconfig
+
+#eslint
+.eslintignore
+.eslintrc.json
+
+# git ignore files/pastes
+.gitignore
+
+# prettier
+.prettierignore
+.prettierrc
+
+# configs
+package.json
+tsconfig.json
+
+# yarn files
+yarn.lock
+yarn-error.log*
