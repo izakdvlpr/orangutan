@@ -6,7 +6,6 @@ export default new Schema({
     type: String,
     default: process.env.PREFIX,
   },
-  coins: [String],
   level: {
     type: Boolean,
     default: false,

@@ -24,13 +24,13 @@ export default class DatabaseLoader {
     return this.client.database
       .start()
       .then(() =>
-        this.client.logger.log('Database connected.', {
-          tags: ['DatabaseLoader'],
+        this.client.logger.log('Database connected', {
+          tags: ['OrangutanDatabase'],
         }),
       )
       .catch(err =>
         this.client.logger.error(err.message, {
-          tags: ['DatabaseLoaderError'],
+          tags: ['OrangutanDatabaseError'],
         }),
       );
   }

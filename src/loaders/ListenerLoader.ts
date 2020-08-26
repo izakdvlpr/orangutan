@@ -18,7 +18,7 @@ export default class ListenerLoader {
     const files = fs.readdirSync(path.join(__dirname, '..', dirPath));
 
     this.client.logger.ready(
-      `All ${files.length} events were loaded without error.`,
+      `All ${files.length} events were loaded without error`,
       { tags: ['OrangutanListener'] },
     );
 

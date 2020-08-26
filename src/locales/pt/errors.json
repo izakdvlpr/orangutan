@@ -1,6 +1,6 @@
 {
   "commandError": "**{{user}}**, ocorreu um erro ao executar este comando!.\n```js\n{{type}}```",  
-  "devOnly": "**{{user}}**, este comando só pode ser usando pelo meu criador.",
+  "devOnly": "**{{user}}**, este comando só pode ser usando pelos meus desenvolvedores.",
   "guildOnly": "**{{user}}**, você só pode executar este comando em servidores.",
   "permissions": {
     "client": {

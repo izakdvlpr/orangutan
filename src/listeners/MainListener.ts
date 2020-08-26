@@ -1,18 +1,21 @@
 import { Message } from 'discord.js';
 
-import { DiscordClient } from '@app';
+import { DiscordClient, DiscordEmbed } from '@app';
 import { CommandContext } from '@command';
+import { Listener } from '@event';
 
 const GET_MENTION = (id: string) => {
   return new RegExp(`^<@!?${id}>( |)$`);
 };
 
-export default class MainListener {
+export default class MainListener extends Listener {
   public client: DiscordClient;
 
   public events: string[];
 
   constructor(client: DiscordClient) {
+    super(client);
+
     this.client = client;
     this.events = ['message', 'ready'];
   }
@@ -33,7 +36,7 @@ export default class MainListener {
       },
       {
         activity: {
-          name: `@Orangutan help | https://orangutanbot.ml`,
+          name: `@Orangutan help | orangutanbot.ml`,
           type: 'PLAYING',
         },
       },
@@ -51,8 +54,8 @@ export default class MainListener {
       );
     }, 7000);
 
-    this.client.logger.ready(
-      `I am currently connected to ${this.client.guilds.cache.size} servers helping ${this.client.users.cache.size} users on ${this.client.channels.cache.size} channels.`,
+    this.client.logger.log(
+      `I am currently connected to ${this.client.guilds.cache.size} servers helping ${this.client.users.cache.size} users on ${this.client.channels.cache.size} channels`,
       {
         tags: ['OrangutanReady'],
       },
@@ -60,47 +63,111 @@ export default class MainListener {
   }
 
   public async onMessage(message: Message): Promise<void | Message> {
-    const prefix: string = process.env.PREFIX;
+    if (message.author.bot || message.channel.type === 'dm') return;
 
-    const prefixes = [
-      prefix,
-      `<@${this.client.user.id}>`,
-      `<@!${this.client.user.id}>`,
-    ];
-    const verifyPrefix = prefixes.find(prefix =>
-      message.content.startsWith(prefix),
-    );
+    const databaseVerify = await this.databaseView(message);
 
-    if (message.content.match(GET_MENTION(this.client.user.id)))
-      return message.channel.send('cavalo voador');
-
-    if (
-      typeof verifyPrefix === 'string' &&
-      message.content.length > verifyPrefix.length
-    ) {
-      const args = message.content.slice(verifyPrefix.length).trim().split(' ');
-      const name = args.shift();
-      const command = this.client.commands.find(
-        command => command.name === name || command.aliases.includes(name),
+    if (databaseVerify) {
+      const userDocument: any = await this.client.database.users.model.findById(
+        message.author.id,
+      );
+      const guildDocument: any = await this.client.database.guilds.model.findById(
+        message.guild.id,
       );
 
-      const context = new CommandContext({
-        client: this.client,
-        prefix,
-        message,
-        command,
-        args,
-      });
+      const { blacklisted } = userDocument;
+      const { developer } = userDocument;
 
-      if (command) {
-        command.process(context, args).catch(e =>
-          this.client.logger.error(String(e), {
-            tags: ['OrangutanListenerError'],
+      const prefix = guildDocument.prefix || process.env.PREFIX;
+      const prefixes = [
+        prefix,
+        `<@${this.client.user.id}>`,
+        `<@!${this.client.user.id}>`,
+      ];
+      const verifyPrefix = prefixes.find(prefix =>
+        message.content.startsWith(prefix),
+      );
+
+      if (message.content.match(GET_MENTION(this.client.user.id)))
+        return message.channel.send(
+          this.client.language.t('events:clientMention', {
+            emoji: '🦧',
+            user: message.author.username,
+            prefix,
           }),
         );
 
-        if (command.cooldownTime > 0) command.startCooldown(message.author.id);
+      if (
+        typeof verifyPrefix === 'string' &&
+        message.content.length > verifyPrefix.length
+      ) {
+        const args = message.content
+          .slice(verifyPrefix.length)
+          .trim()
+          .split(' ');
+        const name = args.shift();
+        const command = this.client.commands.find(
+          command => command.name === name || command.aliases.includes(name),
+        );
+
+        const context = new CommandContext({
+          client: this.client,
+          prefix,
+          message,
+          command,
+          args,
+        });
+
+        const {
+          aproved,
+          because,
+          sendEmbed,
+          deleteMessage,
+          cooldownDeleteMessage,
+        } = await this.commandVerify(
+          { blacklisted, developer },
+          message,
+          command,
+        );
+
+        if (command) {
+          if (!aproved) {
+            return (() => {
+              if ((blacklisted.blacklister && because) || because) {
+                message.channel
+                  .send(
+                    sendEmbed
+                      ? new DiscordEmbed(message.author)
+                          .setDescription(because)
+                          .setTimestamp()
+                      : because,
+                  )
+                  .then(last => {
+                    return (
+                      deleteMessage &&
+                      last.delete({
+                        timeout: cooldownDeleteMessage || 5000,
+                      })
+                    );
+                  });
+              }
+            })();
+          }
+
+          this.userUtils(message.author).then(() => this.commandUtils(command));
+
+          command.process(context, args).catch(e =>
+            this.client.logger.error(String(e), {
+              tags: ['OrangutanListenerError'],
+            }),
+          );
+
+          if (command.cooldownTime > 0)
+            command.startCooldown(message.author.id);
+        }
       }
+
+      this.setExperienceUser(message, userDocument, guildDocument);
     }
   }
 }

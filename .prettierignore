@@ -1,19 +1,6 @@
 # build paste
 dist/
 
-# babel config
-.babelrc
-
-# editor config
-.editorconfig
-
-# git ignore files/pastes
-.gitignore
-
-# configs
-package.json
-tsconfig.json
-
 # yarn files
 yarn.lock
 yarn-error.log*

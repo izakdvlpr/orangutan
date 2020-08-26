@@ -1,17 +1,19 @@
-import mongoose, { Mongoose, Model, Document } from 'mongoose';
+import mongoose, { Mongoose } from 'mongoose';
 
+import Repository from './Repository';
 import { ClientUtils, Command, Guild, User } from './schemas';
+import {} from './schemas/types';
 
 export default class MongoDB {
   public mongoose: Mongoose;
 
-  public users: Model<Document>;
+  public users: Repository;
 
-  public guilds: Model<Document>;
+  public guilds: Repository;
 
-  public commands: Model<Document>;
+  public commands: Repository;
 
-  public clientUtils: Model<Document>;
+  public clientUtils: Repository;
 
   constructor() {
     this.mongoose = mongoose;
@@ -24,10 +26,13 @@ export default class MongoDB {
         useUnifiedTopology: true,
       })
       .then(m => {
-        this.users = m.model('users', User);
-        this.guilds = m.model('guilds', Guild);
-        this.commands = m.model('commands', Command);
-        this.clientUtils = m.model('clientUtils', ClientUtils);
+        this.users = new Repository(m, m.model('users', User));
+        this.guilds = new Repository(m, m.model('guilds', Guild));
+        this.commands = new Repository(m, m.model('commands', Command));
+        this.clientUtils = new Repository(
+          m,
+          m.model('clientUtils', ClientUtils),
+        );
       });
   }
 }
