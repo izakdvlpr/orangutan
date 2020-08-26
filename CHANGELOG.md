@@ -1,0 +1,10 @@
+# Changelog
+
+All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+## 1.1.0 (2020-08-26)
+
+
+### Features
+
+* add new feat ([6d736fa](https://github.com/OrangutanBot/orangutan/commit/6d736fa6933a81ac4a19e90147759b959ba5e5b6))
