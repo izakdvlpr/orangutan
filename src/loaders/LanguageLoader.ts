@@ -19,7 +19,7 @@ export default class LanguageLoader {
     this.client.language = this.language;
     return this.inicializeLanguage().then(() =>
       this.client.logger.log(`System Language initialized!`, {
-        tags: ['i18next'],
+        tags: ['OrangutanLanguage'],
       }),
     );
   }
