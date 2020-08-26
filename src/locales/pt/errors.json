@@ -1,0 +1,27 @@
+{
+  "commandError": "**{{user}}**, ocorreu um erro ao executar este comando!.\n```js\n{{type}}```",  
+  "devOnly": "**{{user}}**, este comando só pode ser usando pelo meu criador.",
+  "guildOnly": "**{{user}}**, você só pode executar este comando em servidores.",
+  "permissions": {
+    "client": {
+      "multiple": "**{{user}}**, o meu cargo o precisa ter as seguintes permissões: **`{{permission}}`**, para tudo funcionar corretamente.",
+      "one": "**{{user}}**, o meu cargo o precisa ter a seguinte permissão: **`{{permission}}`**, para tudo funcionar corretamente."
+    },
+    "user": {
+      "multiple": "**{{user}}**, você precisa ter as seguintes permissões: **`{{permission}}`**, para tudo funcionar corretamente.",
+      "one": "**{{user}}**, você precisar ter a seguinte permissão: **`{{permission}}`**, para tudo funcionar corretamente."
+    }
+  },
+  "clientPermission": "**{{user}}**, o meu cargo o precisa ter a seguinte permissão(es): `{{permission}}`, para tudo funcionar corretamente.",
+  "userPermission": "**{{user}}**, você não tem a seguinte permissão(es): `{{permission}}`.",
+  "helpSubCommand": {
+    "title": "Informações do comando: \"{{name}}\"",
+    "info": "Parâmetros opcionais: **[**aparecem assim**]**\nParâmetros obrigatórios: **<**aparecem assim**>**",
+    "description": "Descrição",
+    "fields": {
+      "subCommnds": "SubComandos",
+      "help": "Ajuda"
+    },
+    "support": "Possui alguma dúvida sobre meus comandos? Entre no meu [suporte]({{link}}) e envie no chat de dúvidas sua dúvida."
+  }
+}

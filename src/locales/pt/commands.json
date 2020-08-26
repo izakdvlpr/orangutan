@@ -1,0 +1,206 @@
+{  
+  "ping": "📡 **Ping**: **`{{ms}}ms`**",
+  "configs": {
+    "ctx": "Painel de configurações",
+    "description": "Este é o painel de configurações. Aqui estarão o status de cada módulo do servidor.\nPara começar selecione um módulo clicando no seu respectivo emoji.",
+    "menu": {
+      "autorole": "[{{emoji}}] ➜ **Cargo Automático**",
+      "counter": "[{{emoji}}] ➜ **Contador de Membros**",
+      "welcome": "[{{emoji}}] ➜ **Sistema de Entrada**",
+      "leave": "[{{emoji}}] ➜ **Sistema de Saída**",
+      "prefix": "[{{emoji}}] ➜ **Prefixo**",
+      "language": "[{{emoji}}] ➜ **Idioma**"
+    },
+    "module": {
+      "yes": "Sim",
+      "not": "Não",
+      "autorole": {
+        "ctx": "{{emoji}} Cargo Automático",
+        "on": "**Estado**: {{on}}",
+        "role": {
+          "id": "**Cargo**: {{id}}",
+          "none": "Nenhum"
+        },
+        "howtouse": "Para configurar use: {{prefix}}autorole"
+      },
+      "counter": {
+        "ctx": "{{emoji}} Contador de Membros",
+        "on": "**Estado**: {{on}}",
+        "channel": {
+          "id": "**Canal**: {{id}}",
+          "none": "Nenhum"
+        },
+        "howtouse": "Para configurar use: {{prefix}}counter"
+      },
+      "welcome": {
+        "ctx": "{{emoji}} Sistema de Entrada",
+        "on": "**Estado**: {{on}}",
+        "channel": {
+          "id": "**Canal**: {{id}}",
+          "none": "Nenhum"
+        },
+        "message": {
+          "text": "**Texto**: {{text}}",          
+          "none": "Nenhum"
+        },
+        "embed": "**Embed**? {{embed}}",
+        "private": "**Enviar no privado**? {{private}}",
+        "howtouse": "Para configurar use: {{prefix}}welcome"
+      },
+      "leave": {
+        "ctx": "{{emoji}} Sistema de Saída",
+        "on": "**Estado**: {{on}}",
+        "channel": {
+          "id": "**Canal**: {{id}}",
+          "none": "Nenhum"
+        },
+        "message": {
+          "text": "**Texto**: {{text}}",
+          "none": "Nenhum"
+        },
+        "embed": "**Embed**? {{embed}}",
+        "private": "**Enviar no privado**? {{private}}",
+        "howtouse": "Para configurar use: {{prefix}}leave"
+      },
+      "prefix": {
+        "ctx": "{{emoji}} Prefixo",
+        "pfx": "**Prefixo neste servidor**: `{{prefix}}`",
+        "howtouse": "Para configurar use: {{prefix}}prefix"
+      },
+      "language": {
+        "ctx": "{{emoji}} Idioma",
+        "lng": "**Idioma neste servidor**: `{{language}}`",
+        "languages": {
+          "pt": "Português",
+          "en": "Inglês"
+        },
+        "howtouse": "Para configurar use: {{prefix}}language"
+      }
+    }
+  },
+  "welcome": {
+    "set": {
+      "noArgs": "**{{user}}**, mencione um canal para poder setar o welcome.",
+      "noChannel": "**{{user}}**, canal não encontrado.",
+      "saved": "**{{user}}**, welcome setado com sucesso no canal: <#{{channel}}>"
+    },
+    "message": {
+      "verify": "**{{user}}**, o sistema de boas vindas está desativado neste servidor.\nPara ativar, use: `{{prefix}}{{parent}} set #channel`",
+      "noArgs": {
+        "content": "**{{user}}**, por favor, cite a mensagem de entrada que deseja\nVeja alguns exemplos de mensagens, use: `{{prefix}}{{parent}} examples`",
+        "title": "Use sua creatividade para colocar uma mensagem de boas vindas no serividor ;)",
+        "field": {
+          "howtouse": {
+            "title": "Modo de usar",
+            "description": "`{{prefix}}{{parent}} {{name}} <mensagem>`"
+          },
+          "variables": {
+            "title": "Variáveis",
+            "description": "```{userMention} - Menciona o Usuário;\n{guildName} - Mostra o nome do Servidor;\n{userTag} - Mostra a Tag do Usuário;\n{userName} - Nome do Usuário;\n{usersSize} - Quantidade de Membros no Servidor.```"
+          },
+          "example": {
+            "title": "Exemplo:",
+            "description": "`{{prefix}}{{parent}} {{name}} 👍 **{userMention}**, seja bem vindo ao servidor **{guildName}**.\n🪐 Agora temos **{usersSize}º** usuários.`"
+          },
+          "footer": "Para mais informações use: {{prefix}}help welcome message"
+        }
+      },      
+      "saved": "**{{user}}**, mensagem salvada. Agora toda vez que um membro novo entrar no servidor a mensagem será enviada no seu respectivo chat."
+    },
+    "reset": {
+      "verify": "**{{user}}**, o sistema de boas vindas está desativado neste servidor.\nPara ativar, use: `{{prefix}}{{parent}} set #channel`",      
+      "saved": "**{{user}}**, o sistem de boas vindas foi removido do servidor."
+    },
+    "state": {
+      "noArgs": "**{{user}}**, para ativar o sistema de boas vindas use o parâmetro `on`, assim: `{{prefix}}welcome state on`. Para desativar use o parâmetro `off`, assim: `{{prefix}}welcome state off`.",
+      "verifyChannelId": "**{{user}}**, desculpe mais para ativar você precisa setar um canal.\nPara setar use: `{{prefix}}{{parent}} set #channel`",
+      "verifyStatusOn": "**{{user}}**, o sistema já está **ativado**. Para desativar, use: `{{prefix}}welcome state off`",      
+      "verifyStatusOff": "**{{user}}**, o sistema já está **desativado**. Para ativar, use: `{{prefix}}welcome state on`",
+      "on": "**{{user}}**, o sistema de boas vindas foi **ativado**. As configurações salvas anteriormente ainda estão salvas. Para resetar use, `{{prefix}}welcome reset`.",
+      "off": "**{{user}}**, o sistema de boas vindas foi **desativado**."
+    },
+    "test": {
+      "noWelcome": "**{{user}}**, o sistema de boas vindas não foi setado neste servidor.\nPara setar use: `{{prefix}}{{parent}} set #channe`"
+    },
+    "examples": {}
+  },
+  "screenshot": {
+    "noArgs": "**{{user}}**, você precisa inserir um site válido.",
+    "invalidUrl": "**{{user}}**, está URL é inválida, tente novamente."
+  },
+  "help": {    
+    "description": "**Use `{{prefix}}` para cada comando**.\nCustumize meu prefixo, use: `{{prefix}}prefix`",
+    "command": {
+      "name": "**Nome**: {{name}}",
+      "usages": "**Usos**: `{{usages}}`",
+      "category": "**Categoria**: {{category}}",
+      "aliases": {
+        "ctx": "**Alternativas**: {{aliases}}",
+        "none": "Nenhuma."
+      },
+      "description": {
+        "ctx": "{{description}}",
+        "none": "Nenhuma."
+      },            
+      "usage": {
+        "ctx": "**Utilização**: {{usage}}",
+        "none": "Não Definido"
+      },
+      "needGuild": {
+        "ctx": "**Responde DM**: {{guildOnly}}",
+        "true": "Não",
+        "false": "Sim"
+      },
+      "subcommands": {
+        "ctx": "**SubComandos**: {{subcommands}}",
+        "none": "Nenhum",
+        "usage": "Utilize {{prefix}}help {{name}} [subcommand] para saber mais!"
+      }          
+    },    
+    "footer": "Para mais informações use: {{prefix}}help [nome do comando]"
+  },  
+  "prefix": {
+    "set": {
+      "noArgs": "**{{user}}**, insira meu novo prefixo.",
+      "prefixLimit": "**{{user}}**, o prefix que você escreveu é maior do que `3` caractéres, tente novamente.",
+      "saved": "**{{user}}**, meu prefixo foi alterado para: `{{input}}`, agora só irei responder por ele."
+    },
+    "reset": {
+      "saved": "**{{user}}**, meu prefixo foi resetado para padrão."
+    }
+  },
+  "blacklist": {
+    "ban": {
+      "noArgs": "**{{user}}**, diga o usuários que perderá os privilégios.",
+      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",      
+      "userIsDev": "**{{user}}**, este usuário é um desenvolvedor.",
+      "bannedBefore": "**{{user}}**, este usuário já foi banido antes.",
+      "noReason": "**{{user}}**, insira uma razão para concluir o banimento.",
+      "userBanned": "**{{user}}**, o usuário `{{target}}` perdeu todos meus privilégios, agora ele será condenado."
+    },
+    "list": {
+      "title": "Lista Negra:",
+      "description": "Está é a lista que será enviada para papai noel, os individos que estão nela não receberão presentes este ano.",
+      "noList": "**{{user}}**, nenhum usuário foi condenado a lista negra ainda."      
+    },
+    "unban": {
+      "noArgs": "**{{user}}**, diga o usuários que terá seus privilégios devolta.",
+      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",      
+      "unbannedUser": "**{{user}}**, o usuário `{{target}}` voltou a ter todos meus privilégios."
+    }
+  },
+  "maintenance": {
+    "list": {
+      "title": "Comandos em Manutenção:",
+      "description": "Está é a lista dos comandos que serão verificados pela minha equipe de desenvolvimento.",
+      "noList": "**{{user}}**, nenhum comando está em manutenção no momento."
+    },
+    "set": {
+      "noArgs": "**{{user}}**, diga o comando que será condenado a manutenção.",
+      "commandNotFound": "**{{user}}**, esse comando não foi encontrado, tente novamente.",
+      "commandNotVerify": "**{{user}}**, esse comando não foi registrado no banco de dados.",
+      "maintenanceFalse": "**{{user}}**, o comando `{{command}}` saiu da manutenção.",
+      "maintenanceTrue": "**{{user}}**, o comando `{{command}}` entrou para a manutenção."
+    }
+  }
+}

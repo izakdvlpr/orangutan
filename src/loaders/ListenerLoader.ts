@@ -15,7 +15,7 @@ export default class ListenerLoader {
   }
 
   async inicializeListeners(dirPath = 'listeners') {
-    const files = fs.readdirSync(path.resolve(__dirname, '..', dirPath));
+    const files = fs.readdirSync(path.join(__dirname, '..', dirPath));
 
     this.client.logger.ready(
       `All ${files.length} events were loaded without error.`,
@@ -23,9 +23,8 @@ export default class ListenerLoader {
     );
 
     return files.map(async file => {
-      const required = (
-        await import(path.resolve(__dirname, '..', dirPath, file))
-      ).default;
+      const required = (await import(path.join(__dirname, '..', dirPath, file)))
+        .default;
 
       const evt = new required(this.client);
       const capitalize = (str: string) =>

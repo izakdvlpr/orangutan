@@ -14,7 +14,7 @@ export default class MainListener {
 
   constructor(client: DiscordClient) {
     this.client = client;
-    this.events = ['ready'];
+    this.events = ['message', 'ready'];
   }
 
   public async onReady(): Promise<void> {
@@ -60,9 +60,7 @@ export default class MainListener {
   }
 
   public async onMessage(message: Message): Promise<void | Message> {
-    if (message.author.bot) return;
-
-    const prefix = '!';
+    const prefix = process.env.DISCORD_PREFIX;
 
     const prefixes = [
       prefix,

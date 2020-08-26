@@ -27,7 +27,7 @@ export default class CommandLoader {
         await Promise.all(
           folders.map(async folder => {
             fs.readdir(
-              path.resolve(__dirname, '..', dirPath, folder),
+              path.join(__dirname, '..', dirPath, folder),
 
               async (err, files) => {
                 if (err)
@@ -51,7 +51,9 @@ export default class CommandLoader {
 
                     const name = file.replace(/.ts/g, '').toLowerCase();
 
-                    const command = new required(this.client);
+                    const command = new required(name, this.client);
+
+                    console.log(command.name);
 
                     this.client.commands.set(name, command);
                   }),
