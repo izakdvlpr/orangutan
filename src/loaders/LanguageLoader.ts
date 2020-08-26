@@ -25,7 +25,7 @@ export default class LanguageLoader {
     );
   }
 
-  private async inicializeLanguage(dirPath = 'locales'): Promise<void> {
+  private async inicializeLanguage(dirPath = 'locales') {
     i18next.use(backend).init(
       {
         lng: 'pt',

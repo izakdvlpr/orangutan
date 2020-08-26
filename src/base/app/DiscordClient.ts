@@ -1,6 +1,7 @@
 import 'dotenv/config';
 
-import discord from 'discord.js';
+import { Client, ClientOptions, Collection } from 'discord.js';
+import { Application } from 'express';
 import fs from 'fs';
 import { i18n } from 'i18next';
 import path from 'path';
@@ -9,25 +10,29 @@ import { Command } from '@command';
 
 import MongoDB from '@database/MongoDB';
 
-import Logger, { LoggerProps } from '@utils/logger';
+import Logger, { LoggerProps } from '@utils/Logger';
 
-export default class DiscordClient extends discord.Client {
+export default class DiscordClient extends Client {
   public language: i18n;
 
   public database: MongoDB;
 
-  public logger: LoggerProps;
+  public httpServer: Application;
+
+  public httpRoutes: string[];
 
   public events: string[];
 
-  public commands: discord.Collection<string, Command>;
+  public commands: Collection<string, Command>;
 
-  constructor(options?: discord.ClientOptions) {
+  public logger: LoggerProps;
+
+  constructor(options?: ClientOptions) {
     super(options);
 
     this.logger = Logger;
 
-    this.commands = new discord.Collection();
+    this.commands = new Collection();
     this.events = [];
 
     this.inicializeLoaders();
@@ -54,7 +59,7 @@ export default class DiscordClient extends discord.Client {
       const required = (
         await import(path.join(__dirname, '..', '..', dirPath, file))
       ).default;
-      // eslint-disable-next-line new-cap
+
       const loader = new required(this);
 
       await loader.load();

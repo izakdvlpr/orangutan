@@ -18,7 +18,7 @@ export default class DatabaseLoader {
     return this.inicializeDatabase();
   }
 
-  private inicializeDatabase(): Promise<void> {
+  private inicializeDatabase() {
     this.client.database = new MongoDB();
 
     return this.client.database
