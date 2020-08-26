@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.3.0](https://github.com/OrangutanBot/orangutan/compare/v1.2.1...v1.3.0) (2020-08-26)
+
+
+### Features
+
+* create http server ([844b0fe](https://github.com/OrangutanBot/orangutan/commit/844b0fe55a81a3ff269d9820f3e289128f7dae3d))
+
 ### [1.2.1](https://github.com/OrangutanBot/orangutan/compare/v1.2.0...v1.2.1) (2020-08-26)
 
 
