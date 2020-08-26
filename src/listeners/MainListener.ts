@@ -60,7 +60,7 @@ export default class MainListener {
   }
 
   public async onMessage(message: Message): Promise<void | Message> {
-    const prefix = process.env.DISCORD_PREFIX;
+    const prefix = process.env.PREFIX;
 
     const prefixes = [
       prefix,
