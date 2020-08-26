@@ -13,15 +13,5 @@
     }
   },
   "clientPermission": "**{{user}}**, o meu cargo o precisa ter a seguinte permissão(es): `{{permission}}`, para tudo funcionar corretamente.",
-  "userPermission": "**{{user}}**, você não tem a seguinte permissão(es): `{{permission}}`.",
-  "helpSubCommand": {
-    "title": "Informações do comando: \"{{name}}\"",
-    "info": "Parâmetros opcionais: **[**aparecem assim**]**\nParâmetros obrigatórios: **<**aparecem assim**>**",
-    "description": "Descrição",
-    "fields": {
-      "subCommnds": "SubComandos",
-      "help": "Ajuda"
-    },
-    "support": "Possui alguma dúvida sobre meus comandos? Entre no meu [suporte]({{link}}) e envie no chat de dúvidas sua dúvida."
-  }
+  "userPermission": "**{{user}}**, você não tem a seguinte permissão(es): `{{permission}}`."  
 }

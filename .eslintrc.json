@@ -35,10 +35,11 @@
     "no-useless-return": "off",
     "no-restricted-syntax": "off",
 
-    "@typescript-eslint/no-var-requires": "off",
     "@typescript-eslint/explicit-module-boundary-types": "off",
+    "@typescript-eslint/no-var-requires": "off",
     "@typescript-eslint/no-explicit-any": "off",
     "@typescript-eslint/no-empty-function": "off",
+    "@typescript-eslint/no-non-null-assertion": "off",
 
     "import/no-cycle": "off",
     "import/prefer-default-export": "off",
@@ -52,7 +53,8 @@
         "groups": [
           "module",
           "/^@(app|command)/",
-          "/^@utils/",
+          "/^@database/",
+          "/^@utils/",          
           ["parent", "sibling", "index"]
         ]
       }

@@ -17,6 +17,7 @@ export default class LanguageLoader {
 
   public load() {
     this.client.language = this.language;
+
     return this.inicializeLanguage().then(() =>
       this.client.logger.log(`System Language initialized!`, {
         tags: ['OrangutanLanguage'],

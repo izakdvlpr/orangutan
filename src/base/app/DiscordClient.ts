@@ -7,10 +7,14 @@ import path from 'path';
 
 import { Command } from '@command';
 
+import MongoDB from '@database/MongoDB';
+
 import Logger, { LoggerProps } from '@utils/logger';
 
 export default class DiscordClient extends discord.Client {
   public language: i18n;
+
+  public database: MongoDB;
 
   public logger: LoggerProps;
 

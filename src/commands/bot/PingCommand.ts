@@ -12,7 +12,9 @@ export default class PingCommand extends Command {
   }
 
   public async command(ctx: CommandContext): Promise<Message> {
-    // eslint-disable-next-line radix
-    return ctx.channel.send(`${parseInt(String(this.client.ws.ping))}`);
+    return ctx.channel.send(
+      // eslint-disable-next-line radix
+      ctx.t('commands:ping', { ms: parseInt(String(this.client.ws.ping)) }),
+    );
   }
 }

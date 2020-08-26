@@ -9,31 +9,5 @@
     "screenshot": "Tire screenshots de um site.",
     "avatar": "Veja o avatar de alguem.",
     "blacklist": "Bane um usuário do meu sistema."
-  },
-  "subcommands": {
-    "youtube": {
-      "list": "Veja a lista dos canais que enviam notificações de vídeos novos.",
-      "remove": "Remova um canal da lista."
-    },
-    "prefix": {    
-      "reset": "Reseta o prefixo para o padrão.",  
-      "set": "Defina meu novo prefixo do jeito que quiser."
-    },  
-    "maintenance": {
-      "list": "Lista todos os comandos que estão em manutenção.",
-      "set": "Julgar o comando." 
-    },
-    "blacklist": {    
-      "ban": "Seta o usuário que perderá os meus privilégios.",
-      "unban": "Perdoa um usuário e o mesmo volta a ter privilégios.",
-      "list": "Lista negra de todos os usuários maus."    
-    },
-    "welcome": {
-      "set": "Defina o canal para enviar uma mensagem de boas vindas.",
-      "state": "Ativa ou desativa o sistema de boas vindas do servidor.",
-      "reset": "Reseta o sistema de boas vindas, removendo as configurações salvas.",
-      "message": "Escreva uma mensagem de boas vindas.",
-      "test": "Envie uma mensagem de teste, para ver como "
-    }
-  }   
+  }
 }

@@ -18,7 +18,10 @@ export default class Command extends CommandVerify {
 
   public guildOnly: boolean;
 
-  public permissions: { client: string[]; user: string[] };
+  public permissions: {
+    client: string[];
+    user: string[];
+  };
 
   public cooldownTime: number;
 
@@ -79,6 +82,4 @@ export default class Command extends CommandVerify {
       aliases: aliases && aliases.length ? aliases : undefined,
     };
   }
-
-  public command(context: CommandContext, args: string[]): void {}
 }

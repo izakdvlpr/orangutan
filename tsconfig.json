@@ -17,7 +17,10 @@
     "baseUrl": ".",
     "paths": {
       "@app": ["./src/base/app"],
-      "@command": ["./src/base/command"],
+      "@command": ["./src/base/command"],      
+      
+      "@database/*": ["./src/database/*"],
+      
       "@utils/*": ["./src/utils/*"]
     }
   },

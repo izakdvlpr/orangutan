@@ -44,7 +44,7 @@ export default class CommandVerify extends CommandUtils {
     context,
     ClientNeedPerm,
     ERR_USAGE = '',
-  ): any {    
+  ): any {
     for (const perm of perms) {
       if (!context.channel.permissionsFor(this.client.user).has(perm)) {
         ClientNeedPerm.perms.push(perm);
@@ -100,5 +100,6 @@ export default class CommandVerify extends CommandUtils {
     return true;
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   public command(context: CommandContext, args: string[]): void {}
 }

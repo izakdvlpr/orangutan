@@ -51,16 +51,16 @@ export default class MainListener {
       );
     }, 7000);
 
-    this.client.logger.log(
+    this.client.logger.ready(
       `I am currently connected to ${this.client.guilds.cache.size} servers helping ${this.client.users.cache.size} users on ${this.client.channels.cache.size} channels.`,
       {
-        tags: ['OrangutanConnected'],
+        tags: ['OrangutanReady'],
       },
     );
   }
 
   public async onMessage(message: Message): Promise<void | Message> {
-    const prefix = process.env.PREFIX;
+    const prefix: string = process.env.PREFIX;
 
     const prefixes = [
       prefix,
@@ -93,11 +93,11 @@ export default class MainListener {
       });
 
       if (command) {
-        command
-          .process(context, args)
-          .catch(e =>
-            this.client.logger.error(String(e), { tags: ['ListenersError'] }),
-          );
+        command.process(context, args).catch(e =>
+          this.client.logger.error(String(e), {
+            tags: ['OrangutanListenerError'],
+          }),
+        );
 
         if (command.cooldownTime > 0) command.startCooldown(message.author.id);
       }
