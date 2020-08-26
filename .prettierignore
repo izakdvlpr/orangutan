@@ -7,16 +7,8 @@ dist/
 # editor config
 .editorconfig
 
-#eslint
-.eslintignore
-.eslintrc.json
-
 # git ignore files/pastes
 .gitignore
-
-# prettier
-.prettierignore
-.prettierrc
 
 # configs
 package.json

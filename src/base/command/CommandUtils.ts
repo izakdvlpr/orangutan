@@ -1,11 +1,13 @@
 import { DiscordClient } from '@app';
 
-export default class ListenersLoader {
+import CommandManager from './CommandManager';
+
+export default class CommandUtils extends CommandManager {
   public client: DiscordClient;
 
   constructor(client: DiscordClient) {
+    super(client);
+
     this.client = client;
   }
-
-  public load(): void {}
 }

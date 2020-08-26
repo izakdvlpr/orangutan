@@ -17,6 +17,7 @@
     "baseUrl": ".",
     "paths": {
       "@app": ["./src/base/app"],
+      "@command": ["./src/base/command"],
       "@utils/*": ["./src/utils/*"]
     }
   },

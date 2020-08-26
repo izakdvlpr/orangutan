@@ -1,17 +1,27 @@
 import 'dotenv/config';
 
-import Logger, { LoggerProps } from '@utils/logger';
 import discord from 'discord.js';
 import fs from 'fs';
 import path from 'path';
 
+import { Command } from '@command';
+
+import Logger, { LoggerProps } from '@utils/logger';
+
 export default class DiscordClient extends discord.Client {
   public logger: LoggerProps;
+
+  public events: string[];
+
+  public commands: discord.Collection<string, Command>;
 
   constructor(options?: discord.ClientOptions) {
     super(options);
 
     this.logger = Logger;
+
+    this.commands = new discord.Collection();
+    this.events = [];
 
     this.inicializeLoaders();
   }
@@ -37,6 +47,7 @@ export default class DiscordClient extends discord.Client {
       const required = (
         await import(path.resolve(__dirname, '..', '..', dirPath, file))
       ).default;
+      // eslint-disable-next-line new-cap
       const loader = new required(this);
 
       await loader.load();
