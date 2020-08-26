@@ -52,7 +52,7 @@ export default class MainListener {
     }, 7000);
 
     this.client.logger.log(
-      `I am currently connected to ${this.client.guilds.cache.size} server (s) helping ${this.client.users.cache.size} users on ${this.client.channels.cache.size} channels.`,
+      `I am currently connected to ${this.client.guilds.cache.size} servers helping ${this.client.users.cache.size} users on ${this.client.channels.cache.size} channels.`,
       {
         tags: ['OrangutanConnected'],
       },
