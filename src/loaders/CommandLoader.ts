@@ -53,8 +53,6 @@ export default class CommandLoader {
 
                     const command = new required(name, this.client);
 
-                    console.log(command.name);
-
                     this.client.commands.set(name, command);
                   }),
                 );

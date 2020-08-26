@@ -44,7 +44,7 @@ export default class CommandVerify extends CommandUtils {
     context,
     ClientNeedPerm,
     ERR_USAGE = '',
-  ): any {
+  ): any {    
     for (const perm of perms) {
       if (!context.channel.permissionsFor(this.client.user).has(perm)) {
         ClientNeedPerm.perms.push(perm);

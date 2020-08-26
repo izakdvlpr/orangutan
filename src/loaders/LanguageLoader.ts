@@ -50,7 +50,8 @@ export default class LanguageLoader {
         },
         returnEmptyString: false,
       },
-      (err, _) => {
+      // eslint-disable-next-line @typescript-eslint/no-unused-vars
+      (err, t) => {
         if (err) throw new Error(err);
       },
     );
