@@ -58,6 +58,7 @@
           "/^@(app|command|event)/",
           "/^@database/",
           "/^@(structures|utils)/",
+          "/^@(interfaces|types)/",
           ["parent", "sibling", "index"]
         ]
       }

@@ -1,14 +1,12 @@
-import { Application } from 'express';
-
 import { DiscordClient } from '@app';
 
-interface ParentRouteProps {
+interface parentRouteProps {
   path: string;
 }
 
 interface RouteOptions {
   name: string;
-  parentRoute?: ParentRouteProps;
+  parentRoute?: parentRouteProps;
 }
 
 export default class Route {
@@ -16,27 +14,16 @@ export default class Route {
 
   public name: string;
 
-  public parentRoute: ParentRouteProps;
+  public parentRoute?: parentRouteProps;
 
   constructor(options: RouteOptions, client: DiscordClient) {
     this.client = client;
 
     this.name = options.name;
-    this.parentRoute = {
-      path: options.parentRoute.path,
-    };
+    this.parentRoute = options.parentRoute;
   }
 
   get path() {
-    return `${this.parentRoute ? '' : '/api'}${
-      this.parentRoute ? this.parentRoute.path : ''
-    }/${this.name}`;
+    return `${this.parentRoute ? this.parentRoute.path : '/api'}/${this.name}`;
   }
-
-  _register(app: Application) {
-    this.register(app);
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  register(app: Application) {}
 }

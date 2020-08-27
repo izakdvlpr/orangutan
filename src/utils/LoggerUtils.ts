@@ -3,17 +3,9 @@ import moment from 'moment';
 
 const timestamp = `<${moment().format('YYYY-MM-DD HH:mm:ss')}>`;
 
-interface LoggerOptions {
+export interface LoggerOptions {
   tags?: string[];
   color?: string;
-}
-
-export interface LoggerProps {
-  readonly log: (ctx: string, { tags, color }: LoggerOptions) => void;
-  readonly error: (ctx: string, { tags, color }: LoggerOptions) => void;
-  readonly warn: (ctx: string, { tags, color }: LoggerOptions) => void;
-  readonly debug: (ctx: string, { tags, color }: LoggerOptions) => void;
-  readonly ready: (ctx: string, { tags, color }: LoggerOptions) => void;
 }
 
 export default class Logger {

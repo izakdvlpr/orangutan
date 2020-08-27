@@ -20,8 +20,10 @@
       "@command": ["./src/base/command"],
       "@event": ["./src/base/event"],
       "@database/*": ["./src/database/*"],
-      "@structures/*": ["./src/structures/*"],
-      "@utils/*": ["./src/utils/*"]
+      "@interfaces": ["./src/interfaces"],
+      "@structures": ["./src/structures"],
+      "@types": ["./src/types"],
+      "@utils": ["./src/utils"]
     }
   },
   "include": ["src/**/*"]

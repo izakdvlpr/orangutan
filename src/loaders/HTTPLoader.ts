@@ -7,7 +7,7 @@ import path from 'path';
 
 import { DiscordClient } from '@app';
 
-import Route from '@structures/Route';
+import { Route } from '@structures';
 
 export default class HTTPLoader {
   public client: DiscordClient;
@@ -79,10 +79,7 @@ export default class HTTPLoader {
     return files.map(async file => {
       const required = (await import(path.join(__dirname, '..', dirPath, file)))
         .default;
-
-      const name = file.replace(/.ts/g, '').toLowerCase();
-
-      const router = new required(name, this.client);
+      const router = new required(this.client);
 
       this.addRoute(router);
     });
@@ -95,7 +92,7 @@ export default class HTTPLoader {
       });
     }
 
-    router._register(this.app);
+    router.register(this.app);
 
     this.httpRoutes.push(router);
   }

@@ -10,7 +10,9 @@ import { Command } from '@command';
 
 import MongoDB from '@database/MongoDB';
 
-import Logger, { LoggerProps } from '@utils/Logger';
+import { LoggerUtils } from '@utils';
+
+import { ILoggerUtils } from '@interfaces';
 
 export default class DiscordClient extends Client {
   public language: i18n;
@@ -25,12 +27,12 @@ export default class DiscordClient extends Client {
 
   public commands: Collection<string, Command>;
 
-  public logger: LoggerProps;
+  public logger: ILoggerUtils;
 
   constructor(options?: ClientOptions) {
     super(options);
 
-    this.logger = Logger;
+    this.logger = LoggerUtils;
 
     this.commands = new Collection();
     this.events = [];
