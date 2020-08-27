@@ -7,6 +7,8 @@ import path from 'path';
 
 import { DiscordClient } from '@app';
 
+import Route from '@structures/Route';
+
 export default class HTTPLoader {
   public client: DiscordClient;
 
@@ -78,14 +80,22 @@ export default class HTTPLoader {
       const required = (await import(path.join(__dirname, '..', dirPath, file)))
         .default;
 
-      const router = new required(this.client);
+      const name = file.replace(/.ts/g, '').toLowerCase();
+
+      const router = new required(name, this.client);
 
       this.addRoute(router);
     });
   }
 
   private addRoute(router) {
-    router.register(this.app);
+    if (!(router instanceof Route)) {
+      this.client.logger.error(`${router.name} failed to load - Not a Route`, {
+        tags: ['HTTP'],
+      });
+    }
+
+    router._register(this.app);
 
     this.httpRoutes.push(router);
   }

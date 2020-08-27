@@ -6,8 +6,8 @@
   "author": "Orangutan Team",
   "license": "MIT",
   "scripts": {
+    "start": "run-s clean compile run",
     "dev": "tsnd -r tsconfig-paths/register --respawn --transpile-only --ignore-watch node_modules --no-notify src/index.ts",
-    "prod": "run-s clean compile run",
     "clean": "rimraf dist",
     "compile": "babel src --extensions \".js,.ts\" --out-dir dist --copy-files --no-copy-ignored",
     "run": "node dist",

@@ -1,25 +1,33 @@
-import express from 'express';
+import { Application, Router } from 'express';
 
 import { DiscordClient } from '@app';
 
-export default class Web {
+import Route from '@structures/Route';
+
+export default class Web extends Route {
   public client: DiscordClient;
 
-  public category: string;
+  public name: string;
 
-  constructor(client: DiscordClient) {
-    this.client = client;
-
-    this.category = '/web';
+  constructor(name: string, client: DiscordClient) {
+    super(
+      {
+        name: 'session',
+        parentRoute: {
+          path: '/api',
+        },
+      },
+      client,
+    );
   }
 
-  register(app: express.Application) {
-    const router = express.Router();
+  register(app: Application) {
+    const router = Router();
 
     router.get('/', (req, res) => {
       res.json({ ok: true });
     });
 
-    app.use(this.category, router);
+    app.use(this.path, router);
   }
 }

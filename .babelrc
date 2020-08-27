@@ -19,6 +19,7 @@
           "@command": "./src/base/command",
           "@event": "./src/base/event",          
           "@database": "./src/database",          
+          "@structures": "./src/structures",
           "@utils": "./src/utils"
         }
       }
