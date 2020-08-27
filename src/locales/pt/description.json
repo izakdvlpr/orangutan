@@ -1,0 +1,13 @@
+{
+  "commands": {
+    "help": "Veja a lista de meus comandos.",
+    "ping": "Veja o tempo de respota que eu tenho para responder a meus comandos.",
+    "prefix": "Fique a vontade para poder mudar meu prefix, estou a disposição em lhe ajudar :)",
+    "welcome": "Defina uma mensagem e um canal, quando um usuário entrar no servidor uma mensagem personalizada será enviada no canal de boas vindas.",
+    "youtube": "Envia no chat definido as notificações de vídeos novos de um certo canal predeterminado.",
+    "maintenance": "Ativa ou desativa comandos da lista.",
+    "screenshot": "Tire screenshots de um site.",
+    "avatar": "Veja o avatar de alguem.",
+    "blacklist": "Bane um usuário do meu sistema."
+  }
+}
