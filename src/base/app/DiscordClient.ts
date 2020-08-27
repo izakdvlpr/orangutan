@@ -10,7 +10,7 @@ import { Command } from '@command';
 
 import MongoDB from '@database/MongoDB';
 
-import Logger, { LoggerProps } from '@utils/Logger';
+import Logger, { LoggerProps } from '@utils/loggerUtils';
 
 export default class DiscordClient extends Client {
   public language: i18n;
