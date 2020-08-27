@@ -1,3 +1,6 @@
+# node modules paste
+node_modules/
+
 # build paste
 dist/
 

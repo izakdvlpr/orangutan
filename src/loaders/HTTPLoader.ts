@@ -54,7 +54,9 @@ export default class HTTPLoader {
 
     this.app.use(
       morgan(
-        `${chalk.bgYellow('[WARN]')} ${chalk.yellow('[OrangutanHTTPServer]')} ${chalk.yellow(
+        `${chalk.bgYellow('[WARN]')} ${chalk.yellow(
+          '[OrangutanHTTPServer]',
+        )} ${chalk.yellow(
           ':method :url - IP :remote-addr - Code :status - Size :res[content-length] B - Handled in :response-time ms',
         )}`,
       ),
