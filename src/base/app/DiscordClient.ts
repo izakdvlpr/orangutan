@@ -8,7 +8,7 @@ import path from 'path';
 
 import { Command } from '@command';
 
-// import MongoDB from '@database/MongoDB';
+import MongoDB from '@database/MongoDB';
 
 import { LoggerUtils } from '@utils';
 
@@ -17,7 +17,7 @@ import { ILoggerUtils } from '@interfaces';
 export default class DiscordClient extends Client {
   public language: i18n;
 
-  // public database: MongoDB;
+  public database: MongoDB;
 
   public httpServer: Application;
 
