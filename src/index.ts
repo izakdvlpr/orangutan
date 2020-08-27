@@ -1,11 +1,5 @@
-import 'dotenv/config';
+import { DiscordClient } from '@app';
 
-import express from "express";
+const client = new DiscordClient();
 
-const app = express();
-
-app.get('/', (req, res) => {
-  res.json({ ok: true, project: 'orangutan' })
-})
-
-app.listen(3000, () => console.log("Seresvidordfdsfsdfsdf onlin" + process.env.TEST_MS));
+client.start();
