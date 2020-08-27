@@ -19,7 +19,7 @@
       "@app": ["./src/base/app"],
       "@command": ["./src/base/command"],
       "@event": ["./src/base/event"],
-      "@database/*": ["./src/database/*"],
+      // "@database/*": ["./src/database/*"],
       "@interfaces": ["./src/interfaces"],
       "@structures": ["./src/structures"],
       "@types": ["./src/types"],
