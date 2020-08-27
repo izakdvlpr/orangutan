@@ -4,7 +4,7 @@ import moment from 'moment';
 import { DiscordClient } from '@app';
 import { Command } from '@command';
 
-import { IUser, IGuild } from '@database/schemas/types';
+import { IUser, IGuild } from '../../database/schemas/types';
 
 export default class Listener {
   public client: DiscordClient;

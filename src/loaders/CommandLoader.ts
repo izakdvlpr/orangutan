@@ -36,11 +36,6 @@ export default class CommandLoader {
                   });
                 if (!files) return;
 
-                // this.client.logger.ready(
-                //   `All ${files.length} commands were loaded without error.`,
-                //   { tags: ['OrangutanCommand'] },
-                // );
-
                 await Promise.all(
                   files.map(async file => {
                     const required = (
@@ -49,7 +44,10 @@ export default class CommandLoader {
                       )
                     ).default;
 
-                    const name = file.replace(/Command.ts/g, '').toLowerCase();
+                    const name = file
+                      .replace(/Command.ts/g, '')
+                      .replace(/Command.js/g, '')
+                      .toLowerCase();
 
                     const command = new required(name, this.client);
 
