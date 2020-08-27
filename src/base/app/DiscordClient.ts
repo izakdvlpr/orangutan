@@ -8,7 +8,7 @@ import path from 'path';
 
 import { Command } from '@command';
 
-import MongoDB from '@database/MongoDB';
+import MongoDB from '@db/MongoDB';
 
 import { LoggerUtils } from '@utils';
 

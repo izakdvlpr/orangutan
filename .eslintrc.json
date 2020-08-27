@@ -56,7 +56,7 @@
         "groups": [
           "module",
           "/^@(app|command|event)/",
-          "/^@database/",
+          "/^@db/",
           "/^@(structures|utils)/",
           "/^@(interfaces|types)/",
           ["parent", "sibling", "index"]

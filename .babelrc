@@ -18,7 +18,7 @@
           "@app": "./src/base/app",
           "@command": "./src/base/command",
           "@event": "./src/base/event",
-          "@database": "./src/database",
+          "@db": "./src/db",
           "@interfaces": "./src/interfaces",
           "@structures": "./src/structures",
           "@types": "./src/types",
