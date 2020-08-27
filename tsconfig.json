@@ -15,16 +15,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "baseUrl": ".",
-    "paths": {
-      "@app": ["./src/base/app"],
-      "@command": ["./src/base/command"],
-      "@event": ["./src/base/event"],
-      "@database/*": ["./src/database/*"],
-      "@interfaces": ["./src/interfaces"],
-      "@structures": ["./src/structures"],
-      "@types": ["./src/types"],
-      "@utils": ["./src/utils"]
-    }
+    "paths": {}
   },
   "include": ["src/**/*"]
 }
