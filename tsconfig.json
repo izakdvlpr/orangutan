@@ -18,8 +18,7 @@
     "paths": {
       "@app": ["./src/base/app"],
       "@command": ["./src/base/command"],
-      "@event": ["./src/base/event"],
-      "@db/*": ["./src/db/*"],
+      "@event": ["./src/base/event"],      
       "@interfaces": ["./src/interfaces"],
       "@structures": ["./src/structures"],
       "@types": ["./src/types"],

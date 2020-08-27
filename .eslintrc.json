@@ -55,8 +55,7 @@
         "alphabetize": { "order": "asc", "ignoreCase": true },
         "groups": [
           "module",
-          "/^@(app|command|event)/",
-          "/^@db/",
+          "/^@(app|command|event)/",          
           "/^@(structures|utils)/",
           "/^@(interfaces|types)/",
           ["parent", "sibling", "index"]

@@ -8,11 +8,11 @@ import path from 'path';
 
 import { Command } from '@command';
 
-import MongoDB from '@db/MongoDB';
-
 import { LoggerUtils } from '@utils';
 
 import { ILoggerUtils } from '@interfaces';
+
+import MongoDB from '../../database/MongoDB';
 
 export default class DiscordClient extends Client {
   public language: i18n;

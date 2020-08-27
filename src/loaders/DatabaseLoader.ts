@@ -1,6 +1,6 @@
 import { DiscordClient } from '@app';
 
-import MongoDB from '@db/MongoDB';
+import MongoDB from '../database/MongoDB';
 
 export default class DatabaseLoader {
   public client: DiscordClient;
