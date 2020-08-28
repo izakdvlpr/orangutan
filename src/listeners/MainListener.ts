@@ -75,6 +75,7 @@ export default class MainListener extends Listener {
         message.guild.id,
       );
 
+      const { language } = guildDocument;
       const { blacklisted } = userDocument;
       const { developer } = userDocument;
 
@@ -113,7 +114,9 @@ export default class MainListener extends Listener {
         const context = new CommandContext({
           client: this.client,
           prefix,
+          developer,
           message,
+          language,
           command,
           args,
         });

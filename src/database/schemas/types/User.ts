@@ -2,14 +2,16 @@ import { Document } from 'mongoose';
 
 export default interface IUser extends Document {
   _id: string;
-  blacklisted: {
-    reason: string;
-    blacklister: boolean;
-  };
+  money: number;
+  lastDaily: number;
+  globalXp: number;
+  globalLevel: number;
+  personalText: string;
+  usedCommands: number;
   developer: boolean;
   vip: boolean;
-  usedCommands: number;
-  coins: number;
-  xp: number;
-  level: number;
+  blacklisted: { reason: string; blacklister: boolean };
+  favColor: string;
+  rep: number;
+  lastRep: number;
 }

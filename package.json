@@ -7,9 +7,10 @@
   "license": "MIT",
   "scripts": {
     "prod": "cross-env NODE_ENV=production run-s clean compile run",
-    "dev": "cross-env NODE_ENV=development tsnd -r tsconfig-paths/register --respawn --transpile-only --ignore-watch node_modules --no-notify src/index.ts",
+    "dev": "cross-env NODE_ENV=development run-s clean run:dev",
     "clean": "rimraf dist",
     "compile": "babel src --extensions \".js,.ts\" --out-dir dist --copy-files --no-copy-ignored",
+    "run:dev": "tsnd -r tsconfig-paths/register --respawn --transpile-only --ignore-watch node_modules --no-notify src/index.ts",
     "run": "node dist",
     "lint": "eslint ./ --ext ts,tsx",
     "lint:fix": "eslint ./ --ext ts,tsx --fix",

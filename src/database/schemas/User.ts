@@ -1,36 +1,24 @@
 import { Schema } from 'mongoose';
 
 export default new Schema({
-  _id: String,
-  blacklisted: {
-    type: Object,
-    default: {
-      reason: null,
-      blacklister: false,
-    },
+  _id: { type: String, required: true },
+  money: { type: Number, default: 0 },
+  lastDaily: { type: Number, default: 0 },
+  globalXp: { type: Number, default: 0 },
+  globalLevel: { type: Number, default: 0 },
+  personalText: {
+    type: String,
+    default:
+      'Edite está mensagem no dashboard do site ou usando o comando personaltext.',
   },
-  developer: {
-    type: Boolean,
-    default: false,
+  usedCommands: { type: Number, default: 0 },
+  developer: { type: Boolean, default: false },
+  vip: { type: Boolean, default: false },
+  blacklisted: { type: Object, default: { reason: null, blacklister: false } },
+  favColor: {
+    type: String,
+    default: '#E26000',
   },
-  vip: {
-    type: Boolean,
-    default: false,
-  },
-  usedCommands: {
-    type: Number,
-    default: 0,
-  },
-  coins: {
-    type: Number,
-    default: 0,
-  },
-  xp: {
-    type: Number,
-    default: 0,
-  },
-  level: {
-    type: Number,
-    default: 0,
-  },
+  rep: { type: Number, default: 0 },
+  lastRep: { type: Number, default: 0 },
 });

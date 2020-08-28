@@ -83,15 +83,16 @@ export default class Listener {
 
     if (!delay.has(message.author.id)) {
       if (guildDocument.level) {
-        const unBug = 910 * userDocument.level + 1;
+        const unBug = 910 * userDocument.globalLevel + 1;
         const xpRandom = Math.round(Math.random() * 15);
 
-        if (userDocument.xp > unBug) {
-          userDocument.xp += xpRandom - unBug;
-          userDocument.level += 1;
+        if (userDocument.globalXp > unBug) {
+          userDocument.globalXp += xpRandom - unBug;
+          userDocument.globalLevel += 1;
           userDocument.save();
 
           delay.add(message.author.id);
+
           setTimeout(() => {
             delay.delete(message.author.id);
           }, 30 * 1000);
@@ -99,14 +100,15 @@ export default class Listener {
           message.channel.send(
             this.client.language.t('events:levelUp', {
               emoji: '✨',
-              level: userDocument.level,
+              level: userDocument.globalLevel,
             }),
           );
         } else {
-          userDocument.xp += xpRandom;
+          userDocument.globalXp += xpRandom;
           userDocument.save();
 
           delay.add(message.author.id);
+
           setTimeout(() => {
             delay.delete(message.author.id);
           }, 30 * 1000);
