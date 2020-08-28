@@ -1,10 +1,8 @@
 {
   "name": "orangutan",
   "version": "1.0.0",
-  "main": "index.js",
-  "repository": "https://github.com/OrangutanBot/orangutan.git",
-  "author": "Orangutan Team",
-  "license": "MIT",
+  "description": "A Bot with control panel and protection systems for your Discord Server.",
+  "main": "src/index.ts",
   "scripts": {
     "prod": "cross-env NODE_ENV=production run-s clean compile run",
     "dev": "cross-env NODE_ENV=development run-s clean run:dev",
@@ -17,6 +15,25 @@
     "prettier": "prettier --check ./**/*.{ts,tsx}",
     "prettier:fix": "prettier --write ./**/*.{ts,tsx}"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OrangutanBot/orangutan.git"
+  },
+  "keywords": [
+    "nodejs",
+    "typescript",    
+    "discordjs",
+    "bot"    
+  ],
+  "author": {
+    "name": "Zev",
+    "url": "https://github.com/OrangutanBot"
+  },
+  "license": "GPL-3.0",
+  "bugs": {
+    "url": "https://github.com/OrangutanBot/orangutan/issues"
+  },
+  "homepage": "https://github.com/OrangutanBot/orangutan#readme",
   "dependencies": {
     "chalk": "^4.1.0",
     "cors": "^2.8.5",
