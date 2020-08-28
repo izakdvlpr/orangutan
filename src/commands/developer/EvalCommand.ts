@@ -1,4 +1,3 @@
-import { Message } from 'discord.js';
 import { inspect } from 'util';
 
 import { DiscordClient } from '@app';
@@ -13,7 +12,7 @@ export default class EvalCommand extends Command {
     this.devOnly = true;
   }
 
-  public async command(ctx: CommandContext, args: string[]): Promise<Message> {
+  public async command(ctx: CommandContext, args: string[]) {
     if (args[0]) {
       try {
         const code = args.join(' ');

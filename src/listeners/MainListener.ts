@@ -20,7 +20,7 @@ export default class MainListener extends Listener {
     this.events = ['message', 'ready'];
   }
 
-  public async onReady(): Promise<void> {
+  public async onReady() {
     const presences: any = [
       {
         activity: {
@@ -62,7 +62,7 @@ export default class MainListener extends Listener {
     );
   }
 
-  public async onMessage(message: Message): Promise<void | Message> {
+  public async onMessage(message: Message) {
     if (message.author.bot || message.channel.type === 'dm') return;
 
     const databaseVerify = await this.databaseView(message);

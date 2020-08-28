@@ -1,5 +1,3 @@
-import { Message } from 'discord.js';
-
 import { DiscordClient } from '@app';
 import { Command, CommandContext } from '@command';
 
@@ -11,7 +9,7 @@ export default class PingCommand extends Command {
     this.category = 'bot';
   }
 
-  public async command(ctx: CommandContext): Promise<Message> {
+  public async command(ctx: CommandContext) {
     return ctx.channel.send(
       // eslint-disable-next-line radix
       ctx.t('commands:ping', { ms: parseInt(String(this.client.ws.ping)) }),

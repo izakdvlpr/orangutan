@@ -19,7 +19,7 @@ export default class MongoDB {
     this.mongoose = mongoose;
   }
 
-  public async start(): Promise<void> {
+  public async start() {
     return mongoose
       .connect(process.env.MONGO_URL, {
         useNewUrlParser: true,

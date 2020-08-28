@@ -8,7 +8,7 @@ export default class CommandVerify extends CommandUtils {
     super(client);
   }
 
-  public async verify(context: CommandContext, args: string[]): Promise<any> {
+  public async verify(context: CommandContext, args: string[]) {
     const ClientNeedPerm = { need: false, perms: [] };
     const UserNeedPerm = { need: false, perms: [] };
 
@@ -39,12 +39,7 @@ export default class CommandVerify extends CommandUtils {
     return false;
   }
 
-  private clientPermission(
-    perms,
-    context,
-    ClientNeedPerm,
-    ERR_USAGE = '',
-  ): any {
+  private clientPermission(perms, context, ClientNeedPerm, ERR_USAGE = '') {
     for (const perm of perms) {
       if (!context.channel.permissionsFor(this.client.user).has(perm)) {
         ClientNeedPerm.perms.push(perm);
@@ -72,7 +67,7 @@ export default class CommandVerify extends CommandUtils {
     return true;
   }
 
-  private memberPermission(perms, context, UserNeedPerm, ERR_USAGE = ''): any {
+  private memberPermission(perms, context, UserNeedPerm, ERR_USAGE = '') {
     for (const perm of perms) {
       if (!context.channel.permissionsFor(context.author).has(perm)) {
         UserNeedPerm.perms.push(perm);
@@ -101,5 +96,5 @@ export default class CommandVerify extends CommandUtils {
   }
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  public command(context: CommandContext, args: string[]): void {}
+  public command(context: CommandContext, args: string[]) {}
 }

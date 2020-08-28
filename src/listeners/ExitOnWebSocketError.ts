@@ -12,7 +12,7 @@ export default class ExitOnWebSocketError {
     this.events = ['error'];
   }
 
-  public async onError(err: ErrorEvent): Promise<void> {
+  public async onError(err: ErrorEvent) {
     this.client.logger.error(String(err), {
       tags: ['DiscordExitOnWebSocketError'],
     });

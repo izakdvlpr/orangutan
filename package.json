@@ -6,7 +6,7 @@
   "author": "Orangutan Team",
   "license": "MIT",
   "scripts": {
-    "start": "cross-env NODE_ENV=production run-s clean compile run",
+    "prod": "cross-env NODE_ENV=production run-s clean compile run",
     "dev": "cross-env NODE_ENV=development tsnd -r tsconfig-paths/register --respawn --transpile-only --ignore-watch node_modules --no-notify src/index.ts",
     "clean": "rimraf dist",
     "compile": "babel src --extensions \".js,.ts\" --out-dir dist --copy-files --no-copy-ignored",

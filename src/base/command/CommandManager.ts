@@ -9,7 +9,7 @@ export default class CommandManager {
     this.client = client;
   }
 
-  public getRamUsage(): string {
+  public getRamUsage() {
     const MemoryHeapUsed = (
       process.memoryUsage().heapUsed /
       1024 /

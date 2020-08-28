@@ -1,3 +1,5 @@
+import { TFunction } from 'i18next';
+
 import { DiscordClient } from '@app';
 
 import CommandContext from './CommandContext';
@@ -53,7 +55,7 @@ export default class Command extends CommandVerify {
     }, this.cooldownTime);
   }
 
-  public async process(context: CommandContext, args: string[]): Promise<any> {
+  public async process(context: CommandContext, args: string[]) {
     try {
       return this.verify(context, args);
     } catch (err) {
@@ -68,7 +70,7 @@ export default class Command extends CommandVerify {
     }
   }
 
-  public asJSON(t, command = this) {
+  public asJSON(t: TFunction, command = this) {
     const { name, aliases, category, guildOnly } = command;
 
     const defaultPrefix = process.env.PREFIX;
