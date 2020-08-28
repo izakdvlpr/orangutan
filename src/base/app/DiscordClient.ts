@@ -1,5 +1,3 @@
-import 'dotenv/config';
-
 import { Client, ClientOptions, Collection } from 'discord.js';
 import { Application } from 'express';
 import fs from 'fs';
