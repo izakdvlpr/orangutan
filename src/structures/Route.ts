@@ -24,6 +24,6 @@ export default class Route {
   }
 
   get path() {
-    return `${this.parentRoute ? this.parentRoute.path : '/api'}/${this.name}`;
+    return `${this.parentRoute ? this.parentRoute.path : ''}/${this.name}`;
   }
 }

@@ -41,6 +41,7 @@ export default class EndpointUtils {
     return this._requestDiscord('/users/@me/guilds', token).then(gs =>
       gs.map(g => {
         g.common = client.guilds.cache.has(g.id);
+
         return g;
       }),
     );
