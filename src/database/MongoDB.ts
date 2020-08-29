@@ -2,7 +2,6 @@ import mongoose, { Mongoose } from 'mongoose';
 
 import Repository from './Repository';
 import { ClientUtils, Command, Guild, User } from './schemas';
-import {} from './schemas/types';
 
 export default class MongoDB {
   public mongoose: Mongoose;
