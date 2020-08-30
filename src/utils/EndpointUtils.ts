@@ -15,33 +15,44 @@ export default class EndpointUtils {
       const token = req.get('Authorization');
 
       if (token) {
-          const data = await this._fetchUser(token);
+        const data = await this._fetchUser(client, token);
 
-          req.user = data;
+        req.user = data;
 
-          // if (fetchGuilds) req.guilds = await this._fetchGuilds(client, token);
+        if (fetchGuilds) req.guilds = await this._fetchGuilds(client, token);
 
-          return next();
-        // try {
-        // } catch (err) {
-          // return res.status(401).json({ ok: false });
-        // }
+        return next();
       }
 
       return res.status(400).json({ ok: false });
     };
   }
 
-  static _fetchUser(token: string) {
-    return this._requestDiscord('/users/@me', token);
+  static _fetchUser(client: DiscordClient, token: string) {
+    return this._requestDiscord('/users/@me', token).then(async user => {
+      const db = await client.database.users.get(String(user.id));
+      const _userget = async (id: string, _discordAPI?: boolean) => {
+        return _discordAPI
+          ? client.users.cache.get(id)
+          : await client.users.fetch(id);
+      };
+
+      user.bot = (await _userget(db._id)).bot;
+      user.tag = (await _userget(db._id)).tag;
+      user.avatarURL = user.avatar
+        ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}`
+        : 'https://discordapp.com/assets/322c936a8c8be1b803cd94861bdfa868.png';
+
+      return { ...user, ...db._doc };
+    });
   }
 
   static async _fetchGuilds(client: DiscordClient, token: string) {
-    return this._requestDiscord('/users/@me/guilds', token).then(gs =>
-      gs.map(g => {
-        g.common = client.guilds.cache.has(g.id);
+    return this._requestDiscord('/users/@me/guilds', token).then(list =>
+      list.map(guild => {
+        guild.common = client.guilds.cache.has(guild.id);
 
-        return g;
+        return guild;
       }),
     );
   }
