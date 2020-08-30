@@ -19,7 +19,7 @@ export default class EndpointUtils {
 
           req.user = data;
 
-          // if (fetchGuilds) req.guilds = await this._fetchGuilds(client, accessToken);
+          // if (fetchGuilds) req.guilds = await this._fetchGuilds(client, token);
 
           return next();
         // try {
