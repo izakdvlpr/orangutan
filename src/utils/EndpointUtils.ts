@@ -15,18 +15,17 @@ export default class EndpointUtils {
       const token = req.get('Authorization');
 
       if (token) {
-        try {
           const data = await this._fetchUser(token);
 
           req.user = data;
 
-          if (fetchGuilds)
-            req.guilds = await this._fetchGuilds(client, accessToken);
+          // if (fetchGuilds) req.guilds = await this._fetchGuilds(client, accessToken);
 
           return next();
-        } catch (err) {
-          return res.status(401).json({ ok: false });
-        }
+        // try {
+        // } catch (err) {
+          // return res.status(401).json({ ok: false });
+        // }
       }
 
       return res.status(400).json({ ok: false });
