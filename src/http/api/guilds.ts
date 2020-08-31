@@ -73,6 +73,8 @@ export default class Guilds extends Route {
       });
     });
 
+    // test
+
     router.patch('/:guildId/config', async (req, res) => {
       const { guildId } = req.params;
       if (!guildId)
