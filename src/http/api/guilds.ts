@@ -28,24 +28,30 @@ export default class Guilds extends Route {
       if (!guildId)
         return res.status(404).json({ message: 'Id was not provided' });
 
-      const guild = this.client.guilds.cache.find(
+      const guildVerify = this.client.guilds.cache.find(
         guild => guild.id === guildId,
       );
-      if (!guild) return res.status(404).json({ message: 'Guild not found!' });
+      if (!guildVerify)
+        return res.status(404).json({ message: 'Guild not found!' });
 
       const db = await this.client.database.guilds.get(String(guildId));
+      const guild = this.client.guilds.cache.get(db._id);
+
       const {
         id,
         name,
         icon,
-        members,
-        memberCount,
+        members: {
+          cache: { size },
+        },
         channels,
         roles,
         verificationLevel,
         ownerID,
         region,
-      } = this.client.guilds.cache.get(db._id);
+      } = guild;
+      const userMembers = guild.members.cache.filter(m => !m.user.bot).size;
+      const botMembers = size - userMembers;
 
       return res.status(201).json({
         id,
@@ -53,8 +59,9 @@ export default class Guilds extends Route {
         iconURL: icon
           ? `https://cdn.discordapp.com/icons/${id}/${icon}`
           : 'https://discordapp.com/assets/322c936a8c8be1b803cd94861bdfa868.png',
-        members: members.cache,
-        memberCount,
+        totalMembers: size,
+        userMembers,
+        botMembers,
         channels: channels.cache,
         roles: roles.cache,
         verificationLevel,
