@@ -31,17 +31,17 @@ export default class EndpointUtils {
   static _fetchUser(client: DiscordClient, token: string) {
     return this._requestDiscord('/users/@me', token).then(async user => {
       const db = await client.database.users.get(String(user.id));
-      const _userget = async (id: string, _discordAPI?: boolean) => {
+      const _discordApi = async (id: string, _discordAPI?: boolean) => {
         return _discordAPI
           ? client.users.cache.get(id)
           : await client.users.fetch(id);
       };
 
-      user.bot = (await _userget(db._id)).bot;
-      user.tag = (await _userget(db._id)).tag;
+      user.bot = (await _discordApi(db._id)).bot;
+      user.tag = (await _discordApi(db._id)).tag;
       user.avatarURL = user.avatar
         ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}`
-        : 'https://discordapp.com/assets/322c936a8c8be1b803cd94861bdfa868.png';
+        : 'https://discordapp.com/assets/322c936a8c8be1b803cd94861bdfa868.png?size=2048';      
 
       return { ...user, ...db._doc };
     });
@@ -51,6 +51,9 @@ export default class EndpointUtils {
     return this._requestDiscord('/users/@me/guilds', token).then(list =>
       list.map(guild => {
         guild.common = client.guilds.cache.has(guild.id);
+        guild.iconURL = guild.icon
+          ? `https://cdn.discordapp.com/icons/${guild.id}/${guild.icon}`
+          : 'https://discordapp.com/assets/322c936a8c8be1b803cd94861bdfa868.png?size=2048';
 
         return guild;
       }),
