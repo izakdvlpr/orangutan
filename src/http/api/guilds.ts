@@ -25,12 +25,14 @@ export default class Guilds extends Route {
 
     router.get('/:guildId/members', async (req, res) => {
       const { guildId } = req.params;
+
       if (!guildId)
         return res.status(404).json({ message: 'Id was not provided' });
 
       const guildVerify = this.client.guilds.cache.find(
         guild => guild.id === guildId,
       );
+
       if (!guildVerify)
         return res.status(404).json({ message: 'Guild not found!' });
 
@@ -69,6 +71,21 @@ export default class Guilds extends Route {
         region,
         ...db._doc,
       });
+    });
+
+    router.patch('/:guildId/config', async (req, res) => {
+      const { guildId } = req.params;
+      if (!guildId)
+        return res.status(404).json({ message: 'Id was not provided' });
+
+      const guild = this.client.guilds.cache.find(
+        guild => guild.id === guildId,
+      );
+      if (!guild) return res.status(404).json({ message: 'No guild' });
+
+      await this.client.database.guilds.update(guild.id, req.body);
+
+      res.status(201).send();
     });
 
     app.use(this.path, router);
