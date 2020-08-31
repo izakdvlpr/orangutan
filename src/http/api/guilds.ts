@@ -73,21 +73,38 @@ export default class Guilds extends Route {
       });
     });
 
-    // test
-
-    router.patch('/:guildId/config', async (req, res) => {
+    router.get('/:guildId/config', async (req, res) => {
       const { guildId } = req.params;
+
       if (!guildId)
         return res.status(404).json({ message: 'Id was not provided' });
 
       const guild = this.client.guilds.cache.find(
         guild => guild.id === guildId,
       );
+
+      if (!guild) return res.status(404).json({ message: 'No guild' });
+
+      const db = await this.client.database.guilds.get(guild.id);
+
+      return res.status(201).json({ ...db._doc });
+    });
+
+    router.patch('/:guildId/config', async (req, res) => {
+      const { guildId } = req.params;
+
+      if (!guildId)
+        return res.status(404).json({ message: 'Id was not provided' });
+
+      const guild = this.client.guilds.cache.find(
+        guild => guild.id === guildId,
+      );
+
       if (!guild) return res.status(404).json({ message: 'No guild' });
 
       await this.client.database.guilds.update(guild.id, req.body);
 
-      res.status(201).send();
+      return res.status(201).send();
     });
 
     app.use(this.path, router);
