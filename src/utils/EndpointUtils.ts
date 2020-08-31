@@ -41,7 +41,7 @@ export default class EndpointUtils {
       user.tag = (await _discordApi(db._id)).tag;
       user.avatarURL = user.avatar
         ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}`
-        : 'https://discordapp.com/assets/322c936a8c8be1b803cd94861bdfa868.png?size=2048';      
+        : 'https://discordapp.com/assets/322c936a8c8be1b803cd94861bdfa868.png?size=2048';
 
       return { ...user, ...db._doc };
     });

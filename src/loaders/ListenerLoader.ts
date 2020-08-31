@@ -14,29 +14,41 @@ export default class ListenerLoader {
     this.inicializeListeners();
   }
 
-  async inicializeListeners(dirPath = 'listeners') {
-    const files = fs.readdirSync(path.join(__dirname, '..', dirPath));
+  private inicializeListeners(dirPath = 'listeners'): void {
+    return fs.readdir(
+      path.resolve(__dirname, '..', dirPath),
+      async (err, files) => {
+        if (err)
+          return this.client.logger.error(String(err), {
+            tags: ['OrangutanListener'],
+          });
+        if (!files) return;
 
-    this.client.logger.ready(
-      `All ${files.length} events were loaded without error`,
-      { tags: ['OrangutanListener'] },
-    );
-
-    return files.map(async file => {
-      const required = (await import(path.join(__dirname, '..', dirPath, file)))
-        .default;
-
-      const evt = new required(this.client);
-      const capitalize = (str: string) =>
-        str.charAt(0).toUpperCase() + str.slice(1);
-
-      evt.events.forEach((event: string) => {
-        this.client.on(event, (...args) =>
-          evt[`on${capitalize(event)}`](...args),
+        this.client.logger.ready(
+          `All ${files.length} events were loaded without error`,
+          { tags: ['OrangutanListener'] },
         );
-      });
 
-      this.client.events.push(evt);
-    });
+        await Promise.all(
+          files.map(async file => {
+            const required = (
+              await import(path.join(__dirname, '..', dirPath, file))
+            ).default;
+
+            const evt = new required(this.client);
+            const capitalize = (str: string) =>
+              str.charAt(0).toUpperCase() + str.slice(1);
+
+            evt.events.forEach((event: string) => {
+              this.client.on(event, (...args) =>
+                evt[`on${capitalize(event)}`](...args),
+              );
+            });
+
+            this.client.events.push(evt);
+          }),
+        );
+      },
+    );
   }
 }

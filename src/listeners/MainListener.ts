@@ -68,18 +68,20 @@ export default class MainListener extends Listener {
     const databaseVerify = await this.databaseView(message);
 
     if (databaseVerify) {
-      const userDocument: any = await this.client.database.users.model.findById(
+      const userDocument: any = await this.client.database.users.get(
         message.author.id,
+        'blacklisted developer globalXp globalLevel',
       );
-      const guildDocument: any = await this.client.database.guilds.model.findById(
+      const guildDocument: any = await this.client.database.guilds.get(
         message.guild.id,
+        'config',
       );
 
-      const { language } = guildDocument;
-      const { blacklisted } = userDocument;
-      const { developer } = userDocument;
+      const language =
+        guildDocument.config.language || process.env.DEFAULT_LANGUAGE;
+      const { blacklisted, developer } = userDocument;
 
-      const prefix = guildDocument.prefix || process.env.PREFIX;
+      const prefix = guildDocument.config.prefix || process.env.DEFAULT_PREFIX;
       const prefixes = [
         prefix,
         `<@${this.client.user.id}>`,
@@ -134,6 +136,12 @@ export default class MainListener extends Listener {
         );
 
         if (command) {
+          if (
+            guildDocument.config.deleteMessage &&
+            message.guild.me.hasPermission(['MANAGE_MESSAGES'])
+          )
+            message.delete();
+
           if (!aproved) {
             return (() => {
               if ((blacklisted.blacklister && because) || because) {

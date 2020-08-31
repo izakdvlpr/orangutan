@@ -21,6 +21,8 @@ export default class DiscordClient extends Client {
 
   public httpRoutes: string[];
 
+  public controllers: object;
+
   public events: string[];
 
   public commands: Collection<string, Command>;

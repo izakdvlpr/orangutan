@@ -16,9 +16,7 @@ export default class Listener {
   async databaseView(message: Message) {
     try {
       if (!(await this.client.database.users.verify(message.author.id))) {
-        await this.client.database.users.model.create({
-          _id: message.author.id,
-        });
+        await this.client.database.users.add({ _id: message.author.id });
       }
 
       if (
@@ -26,7 +24,7 @@ export default class Listener {
           ? await this.client.database.guilds.verify(message.guild.id)
           : true)
       ) {
-        await this.client.database.guilds.model.create({
+        await this.client.database.guilds.add({
           _id: message.guild.id,
           prefix: process.env.PREFIX,
         });
@@ -45,13 +43,12 @@ export default class Listener {
 
     try {
       if (!verify) {
-        await this.client.database.users.model.create({ _id: user.id });
+        await this.client.database.users.add({ _id: user.id });
       }
 
-      return this.client.database.users.model.updateOne(
-        { _id: user.id },
-        { $inc: { usedCommands: 1 } },
-      );
+      return this.client.database.users.update(user.id, {
+        $inc: { usedCommands: 1 },
+      });
     } catch (err) {
       this.client.logger.error(err, { tags: ['OrangutanListener'] });
     }
@@ -62,13 +59,12 @@ export default class Listener {
 
     try {
       if (!verify) {
-        await this.client.database.commands.model.create({ _id: command.name });
+        await this.client.database.commands.add({ _id: command.name });
       }
 
-      return this.client.database.commands.model.updateOne(
-        { _id: command.name },
-        { $inc: { usages: 1 } },
-      );
+      return this.client.database.commands.update(command.name, {
+        $inc: { usages: 1 },
+      });
     } catch (err) {
       console.error(err);
     }
@@ -82,7 +78,7 @@ export default class Listener {
     const delay = new Set();
 
     if (!delay.has(message.author.id)) {
-      if (guildDocument.level) {
+      if (guildDocument.config.level.on) {
         const unBug = 910 * userDocument.globalLevel + 1;
         const xpRandom = Math.round(Math.random() * 15);
 
@@ -98,10 +94,9 @@ export default class Listener {
           }, 30 * 1000);
 
           message.channel.send(
-            this.client.language.t('events:levelUp', {
-              emoji: '✨',
-              level: userDocument.globalLevel,
-            }),
+            guildDocument.config.level.message
+              .replace(/{userName}/g, `${message.author.username}`)
+              .replace(/{level}/g, `${userDocument.globalLevel}`),
           );
         } else {
           userDocument.globalXp += xpRandom;
@@ -127,25 +122,21 @@ export default class Listener {
 
     try {
       if (!verify) {
-        await this.client.database.commands.model.create({
-          _id: command.name,
-        });
+        await this.client.database.commands.add({ _id: command.name });
       }
 
       if (
-        !(await this.client.database.clientUtils.verify(
-          String(this.client.user.id),
-        ))
+        !(await this.client.database.clientUtils.verify(this.client.user.id))
       ) {
-        await this.client.database.clientUtils.model.create({
+        await this.client.database.clientUtils.add({
           _id: this.client.user.id,
         });
       }
 
-      const clientUtils: any = await this.client.database.clientUtils.model.findById(
+      const clientUtils: any = await this.client.database.clientUtils.get(
         this.client.user.id,
       );
-      const commandDocument: any = await this.client.database.commands.model.findById(
+      const commandDocument: any = await this.client.database.commands.get(
         command.name,
       );
 
