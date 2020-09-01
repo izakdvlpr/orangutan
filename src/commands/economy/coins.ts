@@ -9,7 +9,7 @@ export default class CoinsCommand extends Command {
     this.category = 'economy';
   }
 
-  public async command(ctx: CommandContext, args: string[]) {
+  public async command(ctx: CommandContext) {
     const mentioned = ctx.message.mentions.users.first()
       ? ctx.message.mentions.users.first()
       : ctx.author;
