@@ -27,6 +27,7 @@
     "class-methods-use-this": "off",
     "consistent-return": "off",
     "new-cap": "off",
+    "radix": "off",
 
     "no-shadow": "off",
     "no-console": "off",
@@ -37,6 +38,7 @@
     "no-eval": "off",
     "no-return-await": "off",
     "no-underscore-dangle": "off",
+    "no-nested-ternary": "off",
 
     "@typescript-eslint/explicit-module-boundary-types": "off",
     "@typescript-eslint/no-var-requires": "off",

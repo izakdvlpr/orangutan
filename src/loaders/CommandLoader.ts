@@ -45,8 +45,8 @@ export default class CommandLoader {
                     ).default;
 
                     const name = file
-                      .replace(/Command.ts/g, '')
-                      .replace(/Command.js/g, '')
+                      .replace(/.ts/g, '')
+                      .replace(/.js/g, '')
                       .toLowerCase();
 
                     const command = new required(name, this.client);

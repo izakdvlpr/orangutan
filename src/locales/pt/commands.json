@@ -1,9 +1,9 @@
-{  
+{
   "ping": "📡 **Ping**: **`{{ms}}ms`**",
   "blacklist": {
     "ban": {
       "noArgs": "**{{user}}**, diga o usuários que perderá os privilégios.",
-      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",      
+      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",
       "userIsDev": "**{{user}}**, este usuário é um desenvolvedor.",
       "bannedBefore": "**{{user}}**, este usuário já foi banido antes.",
       "noReason": "**{{user}}**, insira uma razão para concluir o banimento.",
@@ -12,11 +12,11 @@
     "list": {
       "title": "Lista Negra:",
       "description": "Está é a lista que será enviada para papai noel, os individos que estão nela não receberão presentes este ano.",
-      "noList": "**{{user}}**, nenhum usuário foi condenado a lista negra ainda."      
+      "noList": "**{{user}}**, nenhum usuário foi condenado a lista negra ainda."
     },
     "unban": {
       "noArgs": "**{{user}}**, diga o usuários que terá seus privilégios devolta.",
-      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",      
+      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",
       "unbannedUser": "**{{user}}**, o usuário `{{target}}` voltou a ter todos meus privilégios."
     }
   },
@@ -32,6 +32,12 @@
       "commandNotVerify": "**{{user}}**, esse comando não foi registrado no banco de dados.",
       "maintenanceFalse": "**{{user}}**, o comando `{{command}}` saiu da manutenção.",
       "maintenanceTrue": "**{{user}}**, o comando `{{command}}` entrou para a manutenção."
+    }
+  },
+  "money": {
+    "mention": {
+      "yes": "**{{user}}**, este usuário possui em mãos`{{coins}}` coins.",
+      "no": "**{{user}}**, você possui em mãos `{{coins}}` coins."
     }
   }
 }
