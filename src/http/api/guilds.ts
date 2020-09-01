@@ -36,8 +36,7 @@ export default class Guilds extends Route {
       if (!guildVerify)
         return res.status(404).json({ message: 'Guild not found!' });
 
-      const db = await this.client.database.guilds.get(String(guildId));
-      const guild = this.client.guilds.cache.get(db._id);
+      const guild = this.client.guilds.cache.get(guildId);
 
       const {
         id,
@@ -69,7 +68,6 @@ export default class Guilds extends Route {
         verificationLevel,
         ownerID,
         region,
-        ...db._doc,
       });
     });
 
