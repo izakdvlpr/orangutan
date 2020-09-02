@@ -1,21 +1,71 @@
-import Canvas from 'canvas';
+import { createCanvas, loadImage, Image } from 'canvas';
+
+import { ALIGN, measureText } from './CanvasUtils';
+import Constants from './Constants';
 
 export default class CanvasTemplate {
   static async profile(user) {
+    const WIDTH = 1000;
+    const HEIGHT = 900;
+
+    const AVATAR_SIZE = 300;
+
+    const INNER_MARGIN = 20;
+
+    const FONTS = (() => {
+      const BOLD = '"Exo 2 Bold"';
+      const MEDIUM = '"Exo 2 Medium"';
+      const REGULAR = '"Exo 2 Regular"';
+
+      return {
+        USERNAME: `45px ${BOLD}`,
+        DISCRIMINATOR: `45px ${REGULAR}`,
+        XP_LABEL: `30px ${BOLD}`,
+        INFO_LABEL: `25px ${MEDIUM}`,
+        INFO_VALUE: `30px ${BOLD}`,
+        ABOUT_LABEL: `35px ${BOLD}`,
+        ABOUT_VALUE: `25px ${REGULAR}`,
+      };
+    })();
+
+    const IMAGE_ASSETS = Promise.all([
+      Image.from(user.displayAvatarURL({ format: 'png' })),
+      Image.from(Constants.COINS_PNG, true),
+      Image.from(Constants.MEDAL_PNG, true),
+      Image.from(Constants.LEVEL_PNG, true),
+      Image.from(Constants.DEFAULT_BACKGROUND_PNG, true),
+    ]);
+
+    const canvas = createCanvas(WIDTH, HEIGHT);
+    const ctx = canvas.getContext('2d');
+
+    const [
+      avatarImage,
+      coinsImage,
+      medalImage,
+      levelIamge,
+      backgroundImage,
+    ] = await IMAGE_ASSETS;
+
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.drawImage(backgroundImage, 0, 0, WIDTH, HEIGHT);
+
+    return canvas.toBuffer();
+  }
+
+  static async rank(user) {
     const width = 934;
     const height = 282;
 
-    const canvas = await Canvas.createCanvas(width, height);
+    const canvas = await createCanvas(width, height);
     const ctx = canvas.getContext('2d');
 
-    const user_img = await Canvas.loadImage(
-      user.displayAvatarURL({ format: 'png' }),
-    );
+    const user_img = await loadImage(user.displayAvatarURL({ format: 'png' }));
 
-    const bg_main = await Canvas.loadImage(
+    const bg_main = await loadImage(
       'https://cdn.discordapp.com/attachments/622562065642553344/623296962393014282/background.png',
     );
-    const sub_bg = await Canvas.loadImage(
+    const sub_bg = await loadImage(
       'https://cdn.discordapp.com/attachments/623259790839119928/623314110448402452/sub_background.png',
     );
 

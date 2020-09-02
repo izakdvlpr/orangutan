@@ -1,4 +1,10 @@
-import { CanvasRenderingContext2D, registerFont, createCanvas } from 'canvas';
+import {
+  CanvasRenderingContext2D,
+  registerFont,
+  createCanvas,
+  loadImage,
+  Image,
+} from 'canvas';
 import path from 'path';
 
 const ALIGN = {
@@ -35,6 +41,10 @@ export default class ProtoTypes {
         family: 'Exo 2 Regular',
       },
     );
+
+    Image.from = function (url, localFile = false) {
+      return loadImage(path.resolve(__dirname, '..', url));
+    };
 
     CanvasRenderingContext2D.prototype.roundImage = function (
       img,

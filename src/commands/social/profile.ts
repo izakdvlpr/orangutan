@@ -1,8 +1,9 @@
 import { MessageAttachment } from 'discord.js';
-import CanvasTemplates from 'src/utils/CanvasTemplates';
 
 import { DiscordClient } from '@app';
 import { Command, CommandContext } from '@command';
+
+import { CanvasTemplates } from '@utils';
 
 export default class ProfileCommand extends Command {
   constructor(name: string, client: DiscordClient) {

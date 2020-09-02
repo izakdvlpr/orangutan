@@ -7,7 +7,7 @@ import path from 'path';
 
 import { DiscordClient } from '@app';
 
-import CanvasUtils from './utils/CanvasUtils';
+import { CanvasUtils } from './utils';
 
 let canvasLoaded = false;
 try {
