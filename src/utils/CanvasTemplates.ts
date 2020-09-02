@@ -1,4 +1,5 @@
 import { createCanvas, loadImage, Image } from 'canvas';
+import path from 'path';
 
 import { ALIGN, measureText } from './CanvasUtils';
 import Constants from './Constants';
@@ -29,11 +30,11 @@ export default class CanvasTemplate {
     })();
 
     const IMAGE_ASSETS = Promise.all([
-      Image.from(user.displayAvatarURL({ format: 'png' })),
-      Image.from(Constants.COINS_PNG, true),
-      Image.from(Constants.MEDAL_PNG, true),
-      Image.from(Constants.LEVEL_PNG, true),
-      Image.from(Constants.DEFAULT_BACKGROUND_PNG, true),
+      loadImage(user.displayAvatarURL({ format: 'png' })),
+      loadImage(path.resolve(__dirname, '..', Constants.COINS_PNG)),
+      loadImage(path.resolve(__dirname, '..', Constants.MEDAL_PNG)),
+      loadImage(path.resolve(__dirname, '..', Constants.LEVEL_PNG)),
+      loadImage(path.resolve(__dirname, '..', Constants.DEFAULT_BACKGROUND_PNG)),
     ]);
 
     const canvas = createCanvas(WIDTH, HEIGHT);
@@ -47,8 +48,14 @@ export default class CanvasTemplate {
       backgroundImage,
     ] = await IMAGE_ASSETS;
 
-    ctx.globalCompositeOperation = 'destination-over';
-    ctx.drawImage(backgroundImage, 0, 0, WIDTH, HEIGHT);
+    // Background image
+    ctx.globalCompositeOperation = 'destination-over'
+    ctx.drawImage(backgroundImage, 0, 0, WIDTH, HEIGHT)
+
+    // Modal
+    ctx.fillStyle = '#FFFFFF'
+    ctx.globalCompositeOperation = 'destination-in'
+    ctx.roundRect(0, 0, WIDTH, HEIGHT, 10, true)
 
     return canvas.toBuffer();
   }

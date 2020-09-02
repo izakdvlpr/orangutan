@@ -42,10 +42,6 @@ export default class ProtoTypes {
       },
     );
 
-    Image.from = function (url, localFile = false) {
-      return loadImage(path.resolve(__dirname, '..', url));
-    };
-
     CanvasRenderingContext2D.prototype.roundImage = function (
       img,
       x,
