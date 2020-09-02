@@ -1,5 +1,5 @@
 import { MessageAttachment } from 'discord.js';
-import { CanvasTemplates } from 'src/utils/canvas';
+import CanvasTemplates from 'src/utils/CanvasTemplates';
 
 import { DiscordClient } from '@app';
 import { Command, CommandContext } from '@command';

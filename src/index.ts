@@ -1,11 +1,25 @@
+import 'moment-duration-format';
+import 'canvas';
+
+import { ClientOptions } from 'discord.js';
 import dotenv from 'dotenv';
 import path from 'path';
 
 import { DiscordClient } from '@app';
 
-import { CanvasTypes } from './utils/canvas';
+import CanvasUtils from './utils/CanvasUtils';
 
-CanvasTypes.start();
+let canvasLoaded = false;
+try {
+  CanvasUtils.initializeHelpers();
+  canvasLoaded = true;
+} catch (e) {}
+
+const CLIENT_OPTIONS: ClientOptions = {
+  // fetchAllMembers: false,
+  disableMentions: 'everyone',
+  canvasLoaded,
+};
 
 if (process.env && process.env.NODE_ENV) {
   dotenv.config({
@@ -15,6 +29,6 @@ if (process.env && process.env.NODE_ENV) {
   dotenv.config({ path: path.join(__dirname, '..', '.env.development') });
 }
 
-const client = new DiscordClient();
+const client = new DiscordClient(CLIENT_OPTIONS);
 
 client.start();

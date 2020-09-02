@@ -1,5 +1,3 @@
-import 'moment-duration-format';
-
 import moment from 'moment';
 
 import { DiscordClient, DiscordEmbed } from '@app';

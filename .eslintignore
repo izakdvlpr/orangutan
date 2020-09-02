@@ -4,9 +4,6 @@ node_modules/
 # build paste
 dist/
 
-# canvas
-src/utils/canvas/CanvasTypes.ts
-
 # yarn files
 yarn.lock
 yarn-error.log*

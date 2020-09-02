@@ -1,4 +1,14 @@
 export default class Color {
+  public _rgba: string[];
+
+  static RGB_REGEX: any;
+
+  static HEX_REGEX: any;
+
+  static SIMPLE_HEX_REGEX: any;
+
+  static HSL_REGEX: any;
+
   constructor(color) {
     this.setColor(color);
   }
@@ -22,7 +32,6 @@ export default class Color {
     return !!this._rgba;
   }
 
-  // RGB
   rgbArray(hex = false) {
     if (!this.valid) return;
     const rgb = this._rgba.slice(0, 3);
@@ -37,7 +46,6 @@ export default class Color {
       : null;
   }
 
-  // RGBA
   rgbaArray(hex = false) {
     if (!this.valid) return;
     const rgba = this._rgba.slice(0, 4);
@@ -53,7 +61,6 @@ export default class Color {
       : null;
   }
 
-  // HSL
   static calcHue(R, G, B, M, C) {
     let H = 0;
     if (C !== 0) {
@@ -102,7 +109,6 @@ export default class Color {
     return this.valid ? `hsl(${this.hslArray().join(', ')})` : null;
   }
 
-  // Luminance
   get colorLuminance() {
     if (!this.valid) return 0;
     const [R, G, B] = this.rgbArray(false)

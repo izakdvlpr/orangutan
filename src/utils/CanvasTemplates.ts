@@ -45,12 +45,12 @@ export default class CanvasTemplate {
     // Name
     ctx.font = '50px Arial;';
     ctx.fillStyle = '#ffffff';
-    ctx.fillText(user.username, 250, 130, 200, 200);
+    ctx.fillText(user.username, 250, 130, 200);
 
     // Driscriminator
     ctx.font = '30px Arial;';
     ctx.fillStyle = '#7f8384';
-    ctx.fillText(`#${user.discriminator}`, 250, 170, 200, 200);
+    ctx.fillText(`#${user.discriminator}`, 250, 170, 200);
 
     return canvas.toBuffer();
   }
