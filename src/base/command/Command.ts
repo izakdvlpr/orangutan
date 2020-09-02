@@ -21,8 +21,8 @@ export default class Command extends CommandVerify {
   public guildOnly: boolean;
 
   public permissions: {
-    client: string[];
-    user: string[];
+    client?: string[];
+    user?: string[];
   };
 
   public cooldownTime: number;

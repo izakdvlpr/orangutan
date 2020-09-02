@@ -168,11 +168,7 @@ export default class MainListener extends Listener {
 
           this.userUtils(message.author).then(() => this.commandUtils(command));
 
-          command.process(context, args).catch(e =>
-            this.client.logger.error(String(e), {
-              tags: ['OrangutanListenerError'],
-            }),
-          );
+          command.process(context, args).catch(e => console.error(e));
 
           if (command.cooldownTime > 0)
             command.startCooldown(message.author.id);

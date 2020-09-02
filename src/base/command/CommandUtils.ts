@@ -25,7 +25,7 @@ export default class CommandUtils extends CommandManager {
     );
   }
 
-  async getUser(args, ctx, userGuild = false) {
+  async getUser(ctx, args, userGuild = false) {
     args = args && Array.isArray(args) ? args.join(' ') : args || false;
     let user = false;
 

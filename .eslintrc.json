@@ -23,7 +23,7 @@
   "plugins": ["import", "prettier", "import-helpers", "@typescript-eslint"],
   "rules": {
     "prettier/prettier": "error",
-
+    "camelcase": "off",
     "class-methods-use-this": "off",
     "consistent-return": "off",
     "new-cap": "off",
