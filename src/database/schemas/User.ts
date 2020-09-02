@@ -3,7 +3,7 @@ import { Schema } from 'mongoose';
 export default new Schema({
   _id: { type: String, required: true },
   money: { type: Number, default: 0 },
-  lastDaily: { type: Number, default: 0 },
+  lastDaily: { type: String, default: '0000000000000' },
   globalXp: { type: Number, default: 0 },
   globalLevel: { type: Number, default: 0 },
   personalText: {

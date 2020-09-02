@@ -6,6 +6,6 @@ export default class DiscordEmbed extends MessageEmbed {
 
     this.setColor(process.env.EMBED_COLOR).setTimestamp();
 
-    if (user) this.setFooter(user?.username, user?.displayAvatarURL());
+    if (user) this.setFooter(user?.tag, user?.displayAvatarURL());
   }
 }

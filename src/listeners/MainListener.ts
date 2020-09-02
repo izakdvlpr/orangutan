@@ -63,7 +63,8 @@ export default class MainListener extends Listener {
   }
 
   public async onMessage(message: Message) {
-    if (message.author.bot || message.channel.type === 'dm') return;
+    if (message.author.bot) return;
+    if (message.channel.type === 'dm') return;
 
     const databaseVerify = await this.databaseView(message);
 

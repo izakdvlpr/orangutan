@@ -1,11 +1,11 @@
-import { DiscordClient } from '@app';
+import { DiscordClient, DiscordEmbed } from '@app';
 import { Command, CommandContext } from '@command';
 
-export default class CoinsCommand extends Command {
+export default class MoneyCommand extends Command {
   constructor(name: string, client: DiscordClient) {
     super(name, client);
 
-    this.aliases = ['moedas'];
+    this.aliases = ['balance'];
     this.category = 'economy';
   }
 
@@ -13,6 +13,14 @@ export default class CoinsCommand extends Command {
     const mentioned = ctx.message.mentions.users.first()
       ? ctx.message.mentions.users.first()
       : ctx.author;
+
+    if (!mentioned.bot) {
+      return ctx.channel.send(
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:money.isBot'),
+        ),
+      );
+    }
 
     const userDB = await this.client.database.users.get(ctx.author.id, 'money');
     const mentionedDB = await this.client.database.users.get(
@@ -22,14 +30,14 @@ export default class CoinsCommand extends Command {
 
     const message = ctx.message.mentions.users.first()
       ? ctx.t('commands:money.mention.yes', {
-          user: mentioned.username,
           coins: mentionedDB.money,
         })
       : ctx.t('commands:money.mention.no', {
-          user: ctx.author.username,
           coins: userDB.money,
         });
 
-    return ctx.channel.send(message);
+    return ctx.channel.send(
+      new DiscordEmbed(ctx.author).setDescription(message),
+    );
   }
 }

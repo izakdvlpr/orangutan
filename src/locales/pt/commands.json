@@ -20,6 +20,10 @@
       "unbannedUser": "**{{user}}**, o usuário `{{target}}` voltou a ter todos meus privilégios."
     }
   },
+  "personalText": {
+    "noArgs": "Informe o texto, para por como descrição do seu perfil.",    
+    "success": "Texto pessoal alterado com sucesso."
+  },
   "maintenance": {
     "list": {
       "title": "Comandos em Manutenção:",
@@ -35,9 +39,14 @@
     }
   },
   "money": {
+    "isBot": "Você precisa mencionar um usuário.",
     "mention": {
-      "yes": "**{{user}}**, este usuário possui em mãos`{{coins}}` coins.",
-      "no": "**{{user}}**, você possui em mãos `{{coins}}` coins."
+      "yes": "Este usuário possui em mãos **{{coins}} coins**.",
+      "no": "Você possui em mãos **{{coins}} coins**."
     }
+  },
+  "daily": {
+    "collected": "Você coletou **{{money}} coins**.",
+    "lastDate": "Desculpe mais você precisa esperar `{{lastDate}}` para coletar seus coins novamente."
   }
 }
