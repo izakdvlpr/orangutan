@@ -20,6 +20,7 @@
       "unbannedUser": "**{{user}}**, o usuário `{{target}}` voltou a ter todos meus privilégios."
     }
   },
+  "avatar": "Imagem do **{{user}}**",
   "personalText": {
     "noArgs": "Informe o texto, para por como descrição do seu perfil.",    
     "success": "Texto pessoal alterado com sucesso."

@@ -35,6 +35,7 @@
   },
   "homepage": "https://github.com/OrangutanBot/orangutan#readme",
   "dependencies": {
+    "canvas": "^2.6.1",
     "chalk": "^4.1.0",
     "cors": "^2.8.5",
     "discord.js": "^12.3.1",
