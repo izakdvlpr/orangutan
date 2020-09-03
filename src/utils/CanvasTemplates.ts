@@ -7,6 +7,7 @@ import { rgba, shade } from 'polished';
 import CanvasUtils, { ALIGN } from './CanvasUtils';
 import Constants from './Constants';
 import MiscUtils from './MiscUtils';
+import { level } from 'chalk';
 
 export default class CanvasTemplate {
   static async profile(user, userDocument) {
@@ -95,24 +96,24 @@ export default class CanvasTemplate {
 
     // XP Label
     const XP_X = INNER_MARGIN * 5 + AVATAR_SIZE;
-    const XP_Y = CARD_MARGIN * 1 + 100;
+    const XP_Y = CARD_MARGIN * 1 + 110;
 
     ctx.fillStyle = TEXTCOLOR;
-    ctx.write(`${XP}/${TOTAL_XP}`, XP_X + 85, XP_Y, FONTS.XP_LABEL);
+    ctx.write(`${XP}/${TOTAL_XP} XP`, XP_X, XP_Y, FONTS.XP_LABEL);
 
     // XP Bar
     ctx.fillStyle = shade(0.3, favColor);
     const XP_BAR_HEIGHT = 31;
-    const XP_BAR_WIDTH = 460;
+    const XP_BAR_WIDTH = 610;
     const XP_BAR_X = INNER_MARGIN * 5 + AVATAR_SIZE;
     const XP_BAR_Y = CARD_MARGIN - XP_BAR_HEIGHT * 0.5;
-    ctx.fillRect(XP_BAR_X, XP_BAR_Y + 150, XP_BAR_WIDTH, XP_BAR_HEIGHT);
+    ctx.fillRect(XP_BAR_X, XP_BAR_Y + 140, XP_BAR_WIDTH, XP_BAR_HEIGHT);
 
     // XP Bar current
     ctx.fillStyle = favColor;
     ctx.fillRect(
       XP_BAR_X,
-      XP_BAR_Y + 150,
+      XP_BAR_Y + 140,
       XP_FILL * XP_BAR_WIDTH,
       XP_BAR_HEIGHT,
     );
@@ -124,6 +125,9 @@ export default class CanvasTemplate {
     const INFO_HEIGHT = 87;
     const INFO_X = 600;
     const INFO_Y = HEIGHT - INNER_MARGIN;
+
+    const ICON_SIZE = 70;
+    const ICON_Y = INFO_Y + INFO_HEIGHT * 0.5 - ICON_SIZE * 0.5;
 
     // About section
     const ABOUT_WIDTH = 575 - INNER_MARGIN * 2;
@@ -161,12 +165,31 @@ export default class CanvasTemplate {
     // Coins
     const COINS_X = INFO_X + INNER_MARGIN;
     const COINS_Y = INFO_Y - INNER_MARGIN - ABOUT_HEIGHT;
+    const COINS_TEXT_X = COINS_X + SECTION_INNER_MARGIN + ICON_SIZE - 7 + 50;
+    const COINS_TEXT_Y = INFO_X - INNER_MARGIN + 8;
     ctx.fillStyle = shade(0.3, favColor);
     ctx.roundRect(COINS_X, COINS_Y, INFO_WIDTH, INFO_HEIGHT, 30, true, false);
+    ctx.fillStyle = TEXTCOLOR;
+    ctx.write(
+      'Coins',
+      COINS_TEXT_X,
+      COINS_TEXT_Y,
+      FONTS.INFO_LABEL,
+      ALIGN.BOTTOM_LEFT,
+    );
+    ctx.write(
+      money,
+      COINS_TEXT_X,
+      COINS_TEXT_Y + 8,
+      FONTS.INFO_VALUE,
+      ALIGN.TOP_LEFT,
+    );
 
     // Reputation
     const REP_X = INFO_X + INNER_MARGIN;
     const REP_Y = INFO_Y - INNER_MARGIN - ABOUT_HEIGHT;
+    const REP_TEXT_X = REP_X + SECTION_INNER_MARGIN + ICON_SIZE - 7 + 50;
+    const REP_TEXT_Y = INFO_X - INNER_MARGIN + 8;
     ctx.fillStyle = shade(0.3, favColor);
     ctx.roundRect(
       REP_X,
@@ -177,10 +200,27 @@ export default class CanvasTemplate {
       true,
       false,
     );
+    ctx.fillStyle = TEXTCOLOR;
+    ctx.write(
+      'Reputação',
+      REP_TEXT_X,
+      REP_TEXT_Y + INFO_HEIGHT + INNER_MARGIN,
+      FONTS.INFO_LABEL,
+      ALIGN.BOTTOM_LEFT,
+    );
+    ctx.write(
+      rep,
+      REP_TEXT_X,
+      REP_TEXT_Y + 8 + INFO_HEIGHT + INNER_MARGIN,
+      FONTS.INFO_VALUE,
+      ALIGN.TOP_LEFT,
+    );
 
     // Level
     const LEVEL_X = INFO_X + INNER_MARGIN;
     const LEVEL_Y = INFO_Y - INNER_MARGIN - ABOUT_HEIGHT;
+    const LEVEL_TEXT_X = REP_X + SECTION_INNER_MARGIN + ICON_SIZE - 7 + 50;
+    const LEVEL_TEXT_Y = INFO_X - INNER_MARGIN + 8;
     ctx.fillStyle = shade(0.3, favColor);
     ctx.roundRect(
       LEVEL_X,
@@ -190,6 +230,21 @@ export default class CanvasTemplate {
       30,
       true,
       false,
+    );
+    ctx.fillStyle = TEXTCOLOR;
+    ctx.write(
+      'Nível',
+      LEVEL_TEXT_X,
+      LEVEL_TEXT_Y + INFO_HEIGHT * 2 + INNER_MARGIN * 2,
+      FONTS.INFO_LABEL,
+      ALIGN.BOTTOM_LEFT,
+    );
+    ctx.write(
+      level,
+      LEVEL_TEXT_X,
+      LEVEL_TEXT_Y + 8 + INFO_HEIGHT * 2 + INNER_MARGIN * 2,
+      FONTS.INFO_VALUE,
+      ALIGN.TOP_LEFT,
     );
 
     const [
@@ -219,6 +274,34 @@ export default class CanvasTemplate {
       AVATAR_Y,
       AVATAR_SIZE,
       AVATAR_SIZE,
+    );
+
+    // Info section
+    ctx.drawIcon(
+      coinsImage,
+      COINS_X + 40,
+      COINS_Y + 8,
+      ICON_SIZE,
+      ICON_SIZE,
+      TEXTCOLOR,
+    );
+
+    ctx.drawIcon(
+      medalImage,
+      REP_X + 40,
+      REP_Y + 8 + INFO_HEIGHT + INNER_MARGIN,
+      ICON_SIZE,
+      ICON_SIZE,
+      TEXTCOLOR,
+    );
+
+    ctx.drawIcon(
+      levelIamge,
+      LEVEL_X + 40,
+      LEVEL_Y + 8 + INFO_HEIGHT * 2 + INNER_MARGIN * 2,
+      ICON_SIZE,
+      ICON_SIZE,
+      TEXTCOLOR,
     );
 
     // Background image
