@@ -98,12 +98,7 @@ export default class CanvasTemplate {
     const XP_Y = CARD_MARGIN * 1 + 100;
 
     ctx.fillStyle = TEXTCOLOR;
-    ctx.write(
-      `${XP}/${TOTAL_XP}`,
-      XP_X + 85,
-      XP_Y,
-      FONTS.XP_LABEL
-    );
+    ctx.write(`${XP}/${TOTAL_XP}`, XP_X + 85, XP_Y, FONTS.XP_LABEL);
 
     // XP Bar
     ctx.fillStyle = shade(0.3, favColor);
