@@ -46,7 +46,8 @@
     "moment-duration-format": "^2.3.2",
     "mongoose": "^5.10.0",
     "morgan": "^1.10.0",
-    "node-fetch": "^2.6.0"
+    "node-fetch": "^2.6.0",
+    "polished": "^3.6.6"
   },
   "devDependencies": {
     "@babel/cli": "^7.10.5",

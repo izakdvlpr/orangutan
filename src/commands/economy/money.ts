@@ -5,7 +5,7 @@ export default class MoneyCommand extends Command {
   constructor(name: string, client: DiscordClient) {
     super(name, client);
 
-    this.aliases = ['balance'];
+    this.aliases = ['balance', 'coins'];
     this.category = 'economy';
   }
 
@@ -14,7 +14,7 @@ export default class MoneyCommand extends Command {
       ? ctx.message.mentions.users.first()
       : ctx.author;
 
-    if (!mentioned.bot) {
+    if (mentioned.bot === true) {
       return ctx.channel.send(
         new DiscordEmbed(ctx.author).setDescription(
           ctx.t('commands:money.isBot'),

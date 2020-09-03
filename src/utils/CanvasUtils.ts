@@ -7,7 +7,7 @@ import {
 } from 'canvas';
 import path from 'path';
 
-const ALIGN = {
+export const ALIGN = {
   TOP_LEFT: 1,
   TOP_CENTER: 2,
   TOP_RIGHT: 3,

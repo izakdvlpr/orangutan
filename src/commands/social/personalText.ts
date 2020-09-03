@@ -20,6 +20,14 @@ export default class PersonalTextCommand extends Command {
       );
     }
 
+    if (text.length > 300) {
+      return ctx.channel.send(
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:personalText.limit'),
+        ),
+      );
+    }
+
     return await this.client.database.users
       .update(ctx.author.id, {
         personalText: text,

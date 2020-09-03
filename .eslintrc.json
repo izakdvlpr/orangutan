@@ -49,6 +49,7 @@
     "no-use-before-define": "off",
     "no-restricted-globals": "off",
     "no-restricted-properties": "off",
+    "no-bitwise": "off",
 
     "@typescript-eslint/explicit-module-boundary-types": "off",
     "@typescript-eslint/no-var-requires": "off",
@@ -57,7 +58,9 @@
     "@typescript-eslint/no-non-null-assertion": "off",
     "@typescript-eslint/ban-types": "off",
     "@typescript-eslint/no-this-alias": "off",
+    "@typescript-eslint/ban-ts-comment": "off",
 
+    "import/named": "off",
     "import/no-cycle": "off",
     "import/prefer-default-export": "off",
     "import/extensions": ["error", "ignorePackages", { "ts": "never" }],
@@ -69,7 +72,7 @@
         "alphabetize": { "order": "asc", "ignoreCase": true },
         "groups": [
           "module",
-          "/^@(app|command|event)/",          
+          "/^@(app|command|event)/",
           "/^@(structures|utils)/",
           "/^@(interfaces|types)/",
           ["parent", "sibling", "index"]

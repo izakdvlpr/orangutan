@@ -23,6 +23,7 @@
   "avatar": "Imagem do **{{user}}**",
   "personalText": {
     "noArgs": "Informe o texto, para por como descrição do seu perfil.",    
+    "limit": "Você precisa por uma descrição menor que 350 caracteres.",
     "success": "Texto pessoal alterado com sucesso."
   },
   "maintenance": {
@@ -40,7 +41,7 @@
     }
   },
   "money": {
-    "isBot": "Você precisa mencionar um usuário.",
+    "isBot": "Você precisa mencionar um usuário, não um bot.",
     "mention": {
       "yes": "Este usuário possui em mãos **{{coins}} coins**.",
       "no": "Você possui em mãos **{{coins}} coins**."

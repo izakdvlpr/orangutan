@@ -13,8 +13,13 @@ export default class ProfileCommand extends Command {
     this.category = 'social';
   }
 
-  public async command(ctx: CommandContext) {
-    const profile = await CanvasTemplates.profile(ctx.author);
+  public async command(ctx: CommandContext, args: string[]) {
+    const user = await this.getUser(ctx, args);
+    const userDB = await this.client.database.users.get(
+      user.id,
+      'money globalXp globalLevel personalText favColor rep',
+    );
+    const profile = await CanvasTemplates.profile(user, userDB);
 
     return ctx.channel.send(new MessageAttachment(profile, 'profile.jpg'));
   }

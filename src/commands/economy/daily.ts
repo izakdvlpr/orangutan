@@ -33,9 +33,11 @@ export default class DailyCommand extends Command {
       userDB.save();
 
       ctx.channel.send(
-        ctx.t('commands:daily.collected', {
-          money: moneyCount,
-        }),
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:daily.collected', {
+            money: moneyCount,
+          }),
+        ),
       );
     } else {
       return ctx.channel.send(

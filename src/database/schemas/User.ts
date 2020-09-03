@@ -17,7 +17,7 @@ export default new Schema({
   blacklisted: { type: Object, default: { reason: null, blacklister: false } },
   favColor: {
     type: String,
-    default: '#E26000',
+    default: process.env.EMBED_COLOR,
   },
   rep: { type: Number, default: 0 },
   lastRep: { type: Number, default: 0 },

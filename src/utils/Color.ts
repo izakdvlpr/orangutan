@@ -9,7 +9,7 @@ export default class Color {
 
   static HSL_REGEX: any;
 
-  constructor(color) {
+  constructor(color: string | any) {
     this.setColor(color);
   }
 
