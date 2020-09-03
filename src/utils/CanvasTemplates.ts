@@ -99,14 +99,10 @@ export default class CanvasTemplate {
 
     ctx.fillStyle = TEXTCOLOR;
     ctx.write(
-      `${MiscUtils.formatNumberUnit(XP, 'encode')}/${MiscUtils.formatNumberUnit(
-        TOTAL_XP,
-        'encode',
-      )}`,
+      `${XP}/${TOTAL_XP}`,
       XP_X + 85,
       XP_Y,
-      FONTS.XP_LABEL,
-      ALIGN.CENTER,
+      FONTS.XP_LABEL
     );
 
     // XP Bar
@@ -115,7 +111,7 @@ export default class CanvasTemplate {
     const XP_BAR_WIDTH = 460;
     const XP_BAR_X = INNER_MARGIN * 5 + AVATAR_SIZE;
     const XP_BAR_Y = CARD_MARGIN - XP_BAR_HEIGHT * 0.5;
-    ctx.fillRect(XP_BAR_X, XP_BAR_Y + 130, XP_BAR_WIDTH, XP_BAR_HEIGHT);
+    ctx.fillRect(XP_BAR_X, XP_BAR_Y + 150, XP_BAR_WIDTH, XP_BAR_HEIGHT);
 
     // XP Bar current
     ctx.fillStyle = favColor;
