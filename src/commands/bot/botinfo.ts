@@ -23,17 +23,17 @@ export default class BotinfoCommand extends Command {
 
     const developersList = developers
       .map(dev => {
-        return this.client.users.cache.get(dev[0]).tag;
+        return this.client.users.cache.get(dev).tag;
       })
       .join(', ');
-
-    console.log(developersList, developers);
 
     const embed = new DiscordEmbed(ctx.author)
       .setAuthor(this.client.user.username, this.client.user.avatarURL())
       .setDescription(
         ctx.t('commands:botinfo.description', {
           user: ctx.author.username,
+          id: this.client.user.id,
+          permissions: 8,
           guilds: this.client.guilds.cache.size.toLocaleString(),
           users: this.client.users.cache.size.toLocaleString(),
           commands: this.client.commands.size.toLocaleString(),
@@ -48,7 +48,7 @@ export default class BotinfoCommand extends Command {
             prefix: config.prefix,
           }),
           ctx.t('commands:botinfo.principalInformation.developers', {
-            developers: 'a',
+            developers: developersList,
           }),
           ctx.t('commands:botinfo.principalInformation.upTime', {
             emoji: '',

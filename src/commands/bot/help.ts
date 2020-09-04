@@ -46,7 +46,7 @@ export default class HelpCommand extends Command {
           .setAuthor(this.client.user.username, this.client.user.avatarURL())
           .setDescription(
             [
-              ctx.t('commands:help.description', { prefix: ctx.prefix }),
+              ctx.t('commands:help.description'),
               ' ',
               ctx.t('commands:help.support', {
                 link: process.env.SUPPORT_LINK,
