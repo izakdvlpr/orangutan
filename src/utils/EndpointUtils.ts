@@ -5,6 +5,15 @@ import { DiscordClient } from '@app';
 
 const API_URL = 'https://discordapp.com/api';
 
+declare global {
+  namespace Express {
+    interface Request {
+      user?: null;
+      guilds?: null;
+    }
+  }
+}
+
 interface authOptions {
   client: DiscordClient;
 }

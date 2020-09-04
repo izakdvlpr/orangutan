@@ -83,7 +83,7 @@ export default class Guilds extends Route {
 
       if (!guild) return res.status(404).json({ message: 'No guild' });
 
-      const db = await this.client.database.guilds.get(guild.id);
+      const db: any = await this.client.database.guilds.get(guild.id);
 
       return res.status(201).json({ ...db._doc });
     });
