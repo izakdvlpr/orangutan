@@ -74,7 +74,7 @@ export default class ConfigController {
     return user ? user.blacklisted : null;
   }
 
-  async maintenance(_commandName: string, type: boolean) {
+  async maintenance(_commandName, type: boolean) {
     return await this._commands.update(_commandName, { maintenance: type });
   }
 }

@@ -30,15 +30,18 @@ export default class BotinfoCommand extends Command {
     const embed = new DiscordEmbed(ctx.author)
       .setAuthor(this.client.user.username, this.client.user.avatarURL())
       .setDescription(
-        ctx.t('commands:botinfo.description', {
-          user: ctx.author.username,
-          id: this.client.user.id,
-          permissions: 8,
-          guilds: this.client.guilds.cache.size.toLocaleString(),
-          users: this.client.users.cache.size.toLocaleString(),
-          commands: this.client.commands.size.toLocaleString(),
-          channels: this.client.channels.cache.size.toLocaleString(),
-        }),
+        [
+          ctx.t('commands:botinfo.description', {
+            user: ctx.author.username,
+            id: this.client.user.id,
+            permissions: 8,
+            guilds: this.client.guilds.cache.size.toLocaleString(),
+            users: this.client.users.cache.size.toLocaleString(),
+            commands: this.client.commands.size.toLocaleString(),
+            channels: this.client.channels.cache.size.toLocaleString(),
+          }),
+          ' ',
+        ].join('\n'),
       )
       .setThumbnail(this.client.user.avatarURL({ format: 'png' }))
       .addField(

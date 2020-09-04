@@ -10,7 +10,7 @@
       "userBanned": "**{{user}}**, o usuário `{{target}}` perdeu todos meus privilégios, agora ele será condenado."
     },
     "list": {
-      "title": "Lista Negra:",
+      "title": "Lista Negra",
       "description": "Está é a lista que será enviada para papai noel, os individos que estão nela não receberão presentes este ano.",
       "noList": "**{{user}}**, nenhum usuário foi condenado a lista negra ainda."
     },
@@ -72,7 +72,7 @@
   },
   "maintenance": {
     "list": {
-      "title": "Comandos em Manutenção:",
+      "title": "Comandos em Manutenção",
       "description": "Está é a lista dos comandos que serão verificados pela minha equipe de desenvolvimento.",
       "noList": "**{{user}}**, nenhum comando está em manutenção no momento."
     },
