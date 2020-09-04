@@ -1,4 +1,4 @@
-import { DiscordClient } from '@app';
+import { DiscordClient, DiscordEmbed } from '@app';
 import { Command, CommandContext } from '@command';
 
 export default class UnBlacklistCommand extends Command {
@@ -15,22 +15,25 @@ export default class UnBlacklistCommand extends Command {
 
     if (!input)
       return ctx.channel.send(
-        ctx.t('commands:blacklist.unban.noArgs', { user: ctx.author.username }),
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:blacklist.unban.noArgs'),
+        ),
       );
     if (!user)
       return ctx.channel.send(
-        ctx.t('commands:blacklist.unban.userNotFound', {
-          user: ctx.author.username,
-        }),
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:blacklist.unban.userNotFound'),
+        ),
       );
 
     await this.client.controllers.developer.unblacklist(user.id);
 
     return ctx.channel.send(
-      ctx.t('commands:blacklist.unban.unbannedUser', {
-        user: ctx.author.username,
-        target: user.tag,
-      }),
+      new DiscordEmbed(ctx.author).setDescription(
+        ctx.t('commands:blacklist.unban.unbannedUser', {
+          target: user.tag,
+        }),
+      ),
     );
   }
 }

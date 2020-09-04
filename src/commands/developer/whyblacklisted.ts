@@ -5,7 +5,6 @@ export default class WhyBlacklistedCommand extends Command {
   constructor(name: string, client: DiscordClient) {
     super(name, client);
 
-    this.aliases = [];
     this.category = 'developer';
     this.devOnly = true;
   }
@@ -30,7 +29,9 @@ export default class WhyBlacklistedCommand extends Command {
       );
 
     return ctx.channel.send(
-      ctx.t('commands:blacklist.list.noList', { user: ctx.author.username }),
+      new DiscordEmbed(ctx.author).setDescription(
+        ctx.t('commands:blacklist.list.noList'),
+      ),
     );
   }
 }

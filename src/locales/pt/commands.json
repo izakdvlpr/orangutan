@@ -2,22 +2,22 @@
   "ping": "📡 **Ping**: **`{{ms}}ms`**",
   "blacklist": {
     "ban": {
-      "noArgs": "**{{user}}**, diga o usuários que perderá os privilégios.",
-      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",
-      "userIsDev": "**{{user}}**, este usuário é um desenvolvedor.",
-      "bannedBefore": "**{{user}}**, este usuário já foi banido antes.",
-      "noReason": "**{{user}}**, insira uma razão para concluir o banimento.",
-      "userBanned": "**{{user}}**, o usuário `{{target}}` perdeu todos meus privilégios, agora ele será condenado."
+      "noArgs": "Diga o usuários que perderá os privilégios.",
+      "userNotFound": "Não consegui encontrar este usuário.",
+      "userIsDev": "Este usuário é um desenvolvedor.",
+      "bannedBefore": "Este usuário já foi banido antes.",
+      "noReason": "Insira uma razão para concluir o banimento.",
+      "userBanned": "O usuário `{{target}}` perdeu todos meus privilégios, agora ele será condenado."
     },
     "list": {
       "title": "Lista Negra",
       "description": "Está é a lista que será enviada para papai noel, os individos que estão nela não receberão presentes este ano.",
-      "noList": "**{{user}}**, nenhum usuário foi condenado a lista negra ainda."
+      "noList": "Nenhum usuário foi condenado a lista negra ainda."
     },
     "unban": {
-      "noArgs": "**{{user}}**, diga o usuários que terá seus privilégios devolta.",
-      "userNotFound": "**{{user}}**, não consegui encontrar este usuário.",
-      "unbannedUser": "**{{user}}**, o usuário `{{target}}` voltou a ter todos meus privilégios."
+      "noArgs": "Diga o usuários que terá seus privilégios devolta.",
+      "userNotFound": "Não consegui encontrar este usuário.",
+      "unbannedUser": "O usuário `{{target}}` voltou a ter todos meus privilégios."
     }
   },
   "avatar": "Imagem do **{{user}}**",
@@ -74,14 +74,14 @@
     "list": {
       "title": "Comandos em Manutenção",
       "description": "Está é a lista dos comandos que serão verificados pela minha equipe de desenvolvimento.",
-      "noList": "**{{user}}**, nenhum comando está em manutenção no momento."
+      "noList": "Nenhum comando está em manutenção no momento."
     },
     "set": {
-      "noArgs": "**{{user}}**, diga o comando que será condenado a manutenção.",
-      "commandNotFound": "**{{user}}**, esse comando não foi encontrado, tente novamente.",
-      "commandNotVerify": "**{{user}}**, esse comando não foi registrado no banco de dados.",
-      "maintenanceFalse": "**{{user}}**, o comando `{{command}}` saiu da manutenção.",
-      "maintenanceTrue": "**{{user}}**, o comando `{{command}}` entrou para a manutenção."
+      "noArgs": "Diga o comando que será condenado a manutenção.",
+      "commandNotFound": "Esse comando não foi encontrado, tente novamente.",
+      "commandNotVerify": "Esse comando não foi registrado no banco de dados.",
+      "maintenanceFalse": "O comando `{{command}}` saiu da manutenção.",
+      "maintenanceTrue": "O comando `{{command}}` entrou para a manutenção."
     }
   },
   "money": {

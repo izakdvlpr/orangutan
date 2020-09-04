@@ -1,4 +1,4 @@
-import { DiscordClient } from '@app';
+import { DiscordClient, DiscordEmbed } from '@app';
 import { Command, CommandContext } from '@command';
 
 export default class BlacklistCommand extends Command {
@@ -17,13 +17,15 @@ export default class BlacklistCommand extends Command {
 
     if (!input)
       return ctx.channel.send(
-        ctx.t('commands:blacklist.ban.noArgs', { user: ctx.author.username }),
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:blacklist.ban.noArgs'),
+        ),
       );
     if (user === false)
       return ctx.channel.send(
-        ctx.t('commands:blacklist.ban.userNotFound', {
-          user: ctx.author.username,
-        }),
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:blacklist.ban.userNotFound'),
+        ),
       );
 
     const userDefined: any = await this.client.database.users.get(
@@ -33,28 +35,31 @@ export default class BlacklistCommand extends Command {
 
     if (userDefined.blacklisted.blacklister === true)
       return ctx.channel.send(
-        ctx.t('commands:blacklist.ban.bannedBefore', {
-          user: ctx.author.username,
-        }),
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:blacklist.ban.bannedBefore'),
+        ),
       );
     if (userDefined.developer === true)
       return ctx.channel.send(
-        ctx.t('commands:blacklist.ban.userIsDev', {
-          user: ctx.author.username,
-        }),
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:blacklist.ban.userIsDev'),
+        ),
       );
     if (!reason)
       return ctx.channel.send(
-        ctx.t('commands:blacklist.ban.noReason', { user: ctx.author.username }),
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:blacklist.ban.noReason'),
+        ),
       );
 
     await this.client.controllers.developer.blacklist(user.id, reason);
 
     return ctx.channel.send(
-      ctx.t('commands:blacklist.ban.userBanned', {
-        user: ctx.author.username,
-        target: user.tag,
-      }),
+      new DiscordEmbed(ctx.author).setDescription(
+        ctx.t('commands:blacklist.ban.userBanned', {
+          target: user.tag,
+        }),
+      ),
     );
   }
 }
