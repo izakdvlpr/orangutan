@@ -16,7 +16,8 @@ export default new Schema({
       language: process.env.DEFAULT_LANGUAGE,
       level: {
         on: false,
-        message: '**{userName}**, você subiu para o level: `{level}`',
+        id: null,
+        message: '**[user]**, você subiu para o level: `[level]`',
       },
       deleteMessage: false,
       autorole: {
@@ -42,12 +43,12 @@ export default new Schema({
       welcome: {
         on: false,
         id: null,
-        message: '**{userName}**, seja bem vindo ao servidor **{guildName}**.',
+        message: '**[user]**, seja bem vindo ao servidor.',
       },
       leave: {
         on: false,
         id: null,
-        message: '**{userName}**, saiu do servidor espero que volte algum dia.',
+        message: '**[user]**, saiu do servidor.',
       },
     },
   },

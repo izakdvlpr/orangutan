@@ -95,8 +95,8 @@ export default class Listener {
 
           message.channel.send(
             guildDocument.config.level.message
-              .replace(/{userName}/g, `${message.author.username}`)
-              .replace(/{level}/g, `${userDocument.globalLevel}`),
+              .replace('[user]', `${message.author.username}`)
+              .replace('[level]', `${userDocument.globalLevel}`),
           );
         } else {
           userDocument.globalXp += xpRandom;

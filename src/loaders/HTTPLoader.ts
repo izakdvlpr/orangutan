@@ -53,6 +53,7 @@ export default class HTTPLoader {
 
     this.app.use(express.json());
     this.app.use(express.urlencoded({ extended: false }));
+    this.app.use(express.static(path.resolve(__dirname, '..', 'assets')));
 
     this.app.use(
       morgan(

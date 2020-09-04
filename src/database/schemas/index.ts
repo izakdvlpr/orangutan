@@ -1,6 +1,6 @@
-import ClientUtils from './ClientUtils';
-import Command from './Command';
-import Guild from './Guild';
-import User from './User';
+import ClientUtils from './ClientUtilsSchema';
+import Command from './CommandSchema';
+import Guild from './GuildSchema';
+import User from './UserSchema';
 
 export { ClientUtils, Command, Guild, User };

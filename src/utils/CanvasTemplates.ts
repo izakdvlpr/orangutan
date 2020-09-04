@@ -39,6 +39,7 @@ export default class CanvasTemplate {
       globalLevel,
       personalText,
       favColor,
+      background,
       rep,
     } = userDocument;
     const IMAGE_ASSETS = Promise.all([
@@ -46,9 +47,7 @@ export default class CanvasTemplate {
       loadImage(path.resolve(__dirname, '..', Constants.COINS_PNG)),
       loadImage(path.resolve(__dirname, '..', Constants.MEDAL_PNG)),
       loadImage(path.resolve(__dirname, '..', Constants.LEVEL_PNG)),
-      loadImage(
-        path.resolve(__dirname, '..', Constants.DEFAULT_BACKGROUND_PNG),
-      ),
+      loadImage(background),
     ]);
 
     const TEXTCOLOR = '#FFF';

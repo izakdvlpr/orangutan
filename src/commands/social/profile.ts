@@ -17,7 +17,7 @@ export default class ProfileCommand extends Command {
     const user = await this.getUser(ctx, args);
     const userDB = await this.client.database.users.get(
       user.id,
-      'money globalXp globalLevel personalText favColor rep',
+      'money globalXp globalLevel personalText favColor background rep',
     );
     const profile = await CanvasTemplates.profile(ctx.t, user, userDB);
 

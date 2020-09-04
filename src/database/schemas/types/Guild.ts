@@ -8,6 +8,7 @@ export default interface IGuild extends Document {
     language: string;
     level: {
       on: boolean;
+      id: string;
       message: string;
     };
     deleteMessage: boolean;

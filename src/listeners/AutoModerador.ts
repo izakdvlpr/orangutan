@@ -20,12 +20,10 @@ export default class AutoModerator {
 
     if (guildDB.config.welcome.on) {
       if (member.guild.channels.cache.get(guildDB.config.welcome.id)) {
-        const message = guildDB.config.welcome.message
-          .replace(/{user}/g, `<@${member.id}>`)
-          .replace(/{userName}/g, `${member.user.username}`)
-          .replace(/{userTag}/g, `${member.user.tag}`)
-          .replace(/{guildName}/g, `${member.guild.name}`)
-          .replace(/{usersSize}/g, `${member.guild.members.cache.size}`);
+        const message = guildDB.config.welcome.message.replace(
+          '[user]',
+          `<@${member.id}>`,
+        );
 
         return member.guild.channels.cache
           .get(guildDB.config.welcome.id)

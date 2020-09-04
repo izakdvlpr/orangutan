@@ -12,6 +12,7 @@ export default interface IUser extends Document {
   vip: boolean;
   blacklisted: { reason: string; blacklister: boolean };
   favColor: string;
+  background: string;
   rep: number;
   lastRep: number;
 }
