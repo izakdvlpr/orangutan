@@ -7,7 +7,6 @@ import { rgba, shade } from 'polished';
 import CanvasUtils, { ALIGN } from './CanvasUtils';
 import Constants from './Constants';
 import MiscUtils from './MiscUtils';
-import { level } from 'chalk';
 
 export default class CanvasTemplate {
   static async profile(user, userDocument) {
@@ -240,7 +239,7 @@ export default class CanvasTemplate {
       ALIGN.BOTTOM_LEFT,
     );
     ctx.write(
-      level,
+      globalLevel,
       LEVEL_TEXT_X,
       LEVEL_TEXT_Y + 8 + INFO_HEIGHT * 2 + INNER_MARGIN * 2,
       FONTS.INFO_VALUE,
