@@ -27,7 +27,7 @@
     "success": "Texto pessoal alterado com sucesso."
   },
   "botinfo": {
-    "description": "Oiin **{{user}}**! Meu nome é **[`Orangutan`](https://discordapp.com/oauth2/authorize?client_id={{id}}&scope=bot&permissions={{permissions}})**! Sou uma orangotango que gosta de aventuras e diversão. Atualmente estou trabalhando em **{{guilds}}** servidores com **{{users}}** usuários enviando **{{commands}}** comandos em **{{channels}}** canais.",
+    "description": "Oiin **{{user}}**! Meu nome é **[`Orangutan`](https://discordapp.com/oauth2/authorize?client_id={{id}}&scope=bot&permissions={{permissions}})**! Sou uma orangotango que gosta de aventuras e diversão. Atualmente estou trabalhando em **{{guilds}}** servidores com **{{users}}** usuários, enviando **{{commands}}** comandos em **{{channels}}** canais.",
     "principalInformation": {
       "title": "Informações **principais**:",
       "prefix": "{{emoji}} **Prefixo**: `{{prefix}}`",

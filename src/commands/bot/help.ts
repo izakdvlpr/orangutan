@@ -12,6 +12,11 @@ export default class HelpCommand extends Command {
   public async command(ctx: CommandContext, args: string[]) {
     const embed = new DiscordEmbed(ctx.author);
 
+    const { config }: any = await this.client.database.guilds.get(
+      ctx.guild.id,
+      'config',
+    );
+
     const command = args[0]
       ? this.client.commands
           .filter(cmd => cmd.category !== 'Developer')
@@ -46,7 +51,7 @@ export default class HelpCommand extends Command {
           .setAuthor(this.client.user.username, this.client.user.avatarURL())
           .setDescription(
             [
-              ctx.t('commands:help.description'),
+              ctx.t('commands:help.description', { prefix: config.prefix }),
               ' ',
               ctx.t('commands:help.support', {
                 link: process.env.SUPPORT_LINK,
