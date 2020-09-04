@@ -4,12 +4,12 @@ import { createCanvas, loadImage } from 'canvas';
 import path from 'path';
 import { rgba, shade } from 'polished';
 
-import CanvasUtils, { ALIGN } from './CanvasUtils';
+import { ALIGN } from './CanvasUtils';
 import Constants from './Constants';
 import MiscUtils from './MiscUtils';
 
 export default class CanvasTemplate {
-  static async profile(user, userDocument) {
+  static async profile(t, user, userDocument) {
     const WIDTH = 1000;
     const HEIGHT = 900;
 

@@ -42,7 +42,7 @@ export default class MainListener extends Listener {
       },
       {
         activity: {
-          name: process.env.SUPPORT_LINK,
+          name: process.env.SUPPORT_LINK.split('https://')[0],
           type: 'LISTENING',
         },
       },

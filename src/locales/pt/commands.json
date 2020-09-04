@@ -22,9 +22,53 @@
   },
   "avatar": "Imagem do **{{user}}**",
   "personalText": {
-    "noArgs": "Informe o texto, para por como descrição do seu perfil.",    
+    "noArgs": "Informe o texto, para por como descrição do seu perfil.",
     "limit": "Você precisa por uma descrição menor que 350 caracteres.",
     "success": "Texto pessoal alterado com sucesso."
+  },
+  "botinfo": {
+    "description": "Oiin **{{user}}**! Meu nome é **[`Orangutan`]({{url}}/invite)**! Sou uma orangotango que gosta de aventuras e diversão. Atualmente estou trabalhando em **{{guilds}}** servidores com **{{users}}** usuários enviando **{{commands}}** comandos em **{{channels}}** canais.",
+    "principalInformation": {
+      "title": "Informações **principais**:",
+      "prefix": "{{emoji}} **Prefixo**: `{{prefix}}`",
+      "developers": "{{emoji}} **Developers**: {{developers}}",
+      "upTime": "{{emoji}} **Tempo Online**: `{{uptime}}`",
+      "createdAt": "{{emoji}} **Fui criado em**: `{{data}}`"
+    },
+    "otherLinks": {
+      "title": "Outros **Links**:",
+      "invite": "{{emoji}} [`Convite`](https://discordapp.com/oauth2/authorize?client_id={{id}}&scope=bot&permissions={{permissions}})",
+      "dashboard": "{{emoji}} [`Dashboard`]({{url}})",
+      "github": "{{emoji}} [`Repositório`]({{url}})",
+      "support": "{{emoji}} [`Suporte`]({{url}})"
+    }
+  },
+  "help": {
+    "description": "**Use `{{prefix}}` para cada comando**.\nCustumize meu prefixo, use: `{{prefix}}prefix`",
+    "support": "Possui alguma dúvida sobre meus comandos? Entre no meu [suporte]({{link}}) e envie no chat de dúvidas sua dúvida.",
+    "command": {
+      "name": "**Nome**: {{name}}",
+      "usages": "**Usos**: `{{usages}}`",
+      "category": "**Categoria**: {{category}}",
+      "aliases": {
+        "ctx": "**Alternativas**: {{aliases}}",
+        "none": "Nenhuma."
+      },
+      "description": {
+        "ctx": "{{description}}",
+        "none": "Nenhuma."
+      },
+      "usage": {
+        "ctx": "**Utilização**: {{usage}}",
+        "none": "Não Definido"
+      },
+      "needGuild": {
+        "ctx": "**Responde DM**: {{guildOnly}}",
+        "true": "Não",
+        "false": "Sim"
+      }
+    },
+    "footer": "Para mais informações use: {{prefix}}help [nome do comando]"
   },
   "maintenance": {
     "list": {

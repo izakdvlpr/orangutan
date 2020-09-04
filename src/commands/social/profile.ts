@@ -19,7 +19,7 @@ export default class ProfileCommand extends Command {
       user.id,
       'money globalXp globalLevel personalText favColor rep',
     );
-    const profile = await CanvasTemplates.profile(user, userDB);
+    const profile = await CanvasTemplates.profile(ctx.t, user, userDB);
 
     return ctx.channel.send(new MessageAttachment(profile, 'profile.jpg'));
   }
