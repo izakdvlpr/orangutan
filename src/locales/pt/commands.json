@@ -27,6 +27,7 @@
     "success": "Texto pessoal alterado com sucesso."
   },
   "profile": {
+    "isBot": "Você precisa mencionar um usuário, não um bot.",
     "aboutMe": "Sobre mim"
   },
   "botinfo": {

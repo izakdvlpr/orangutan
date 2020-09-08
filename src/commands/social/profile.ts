@@ -1,6 +1,6 @@
 import { MessageAttachment } from 'discord.js';
 
-import { DiscordClient } from '@app';
+import { DiscordClient, DiscordEmbed } from '@app';
 import { Command, CommandContext } from '@command';
 
 import { CanvasTemplates } from '@utils';
@@ -15,6 +15,15 @@ export default class ProfileCommand extends Command {
 
   public async command(ctx: CommandContext, args: string[]) {
     const user = await this.getUser(ctx, args);
+
+    if (user.bot === true) {
+      return ctx.channel.send(
+        new DiscordEmbed(ctx.author).setDescription(
+          ctx.t('commands:profile.isBot'),
+        ),
+      );
+    }
+
     const userDB = await this.client.database.users.get(
       user.id,
       'money globalXp globalLevel personalText favColor background rep',
