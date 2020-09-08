@@ -36,6 +36,7 @@ export default class LanguageLoader {
           'description',
           'categories',
           'permissions',
+          'commons',
         ],
         preload: fs.readdirSync(path.join(__dirname, '..', dirPath)),
         fallbackLng: 'pt',

@@ -23,7 +23,8 @@ export default new Schema({
   },
   personalText: {
     type: String,
-    default: 'Edite está mensagem no dashboard ou usando o comando personaltext.',
+    default:
+      'Edite está mensagem no dashboard ou usando o comando personaltext.',
   },
   usedCommands: {
     type: Number,

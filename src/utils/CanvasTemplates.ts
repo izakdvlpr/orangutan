@@ -125,7 +125,6 @@ export default class CanvasTemplate {
     const INFO_Y = HEIGHT - INNER_MARGIN;
 
     const ICON_SIZE = 70;
-    const ICON_Y = INFO_Y + INFO_HEIGHT * 0.5 - ICON_SIZE * 0.5;
 
     // About section
     const ABOUT_WIDTH = 575 - INNER_MARGIN * 2;
@@ -144,7 +143,7 @@ export default class CanvasTemplate {
 
     ctx.fillStyle = TEXTCOLOR;
     const about = ctx.write(
-      'Sobre mim',
+      t('commands:profile.aboutMe'),
       SECTION_INNER_MARGIN * 4,
       ABOUT_Y + SECTION_INNER_MARGIN * 1.5,
       FONTS.ABOUT_LABEL,
@@ -169,7 +168,7 @@ export default class CanvasTemplate {
     ctx.roundRect(COINS_X, COINS_Y, INFO_WIDTH, INFO_HEIGHT, 30, true, false);
     ctx.fillStyle = TEXTCOLOR;
     ctx.write(
-      'Coins',
+      t('commons:currency_plural'),
       COINS_TEXT_X,
       COINS_TEXT_Y,
       FONTS.INFO_LABEL,
@@ -200,7 +199,7 @@ export default class CanvasTemplate {
     );
     ctx.fillStyle = TEXTCOLOR;
     ctx.write(
-      'Reputação',
+      t('commons:reputation'),
       REP_TEXT_X,
       REP_TEXT_Y + INFO_HEIGHT + INNER_MARGIN,
       FONTS.INFO_LABEL,
@@ -231,7 +230,7 @@ export default class CanvasTemplate {
     );
     ctx.fillStyle = TEXTCOLOR;
     ctx.write(
-      'Nível',
+      t('commons:level'),
       LEVEL_TEXT_X,
       LEVEL_TEXT_Y + INFO_HEIGHT * 2 + INNER_MARGIN * 2,
       FONTS.INFO_LABEL,
