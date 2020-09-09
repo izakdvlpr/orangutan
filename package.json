@@ -47,7 +47,8 @@
     "mongoose": "^5.10.0",
     "morgan": "^1.10.0",
     "node-fetch": "^2.6.0",
-    "polished": "^3.6.6"
+    "polished": "^3.6.6",
+    "puppeteer": "^5.2.1"
   },
   "devDependencies": {
     "@babel/cli": "^7.10.5",
