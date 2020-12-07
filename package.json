@@ -50,11 +50,11 @@
     "polished": "^3.6.6"
   },
   "devDependencies": {
-    "@babel/cli": "7.10.5",
-    "@babel/core": "7.11.4",
-    "@babel/node": "7.10.5",
-    "@babel/preset-env": "7.11.0",
-    "@babel/preset-typescript": "7.10.4",
+    "@babel/cli": "7.12.8",
+    "@babel/core": "7.12.9",
+    "@babel/node": "7.12.6",
+    "@babel/preset-env": "7.12.7",
+    "@babel/preset-typescript": "7.12.7",
     "@types/chalk": "2.2.0",
     "@types/cors": "2.8.7",
     "@types/express": "4.17.7",
